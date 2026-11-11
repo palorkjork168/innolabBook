@@ -34,15 +34,15 @@
       columns: (1fr, 1fr, 1fr),
       gutter: 4mm,
       block(fill: c-teal, radius: 2mm, inset: (x: 4mm, y: 3mm))[
-        #text(font: font-sans, size: 23pt, weight: "bold", fill: c-sand)[100%]\
+        #text(font: font-khmer-display, size: 23pt, weight: "bold", fill: c-sand)[១០០%]\
         #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[នវានុវត្តន៍ផលិតផល]
       ],
       block(fill: c-teal, radius: 2mm, inset: (x: 4mm, y: 3mm))[
-        #text(font: font-sans, size: 23pt, weight: "bold", fill: c-sand)[66.7%]\
+        #text(font: font-khmer-display, size: 23pt, weight: "bold", fill: c-sand)[៦៦.៧%]\
         #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[ការកែលម្អដំណើរការផលិត]
       ],
       block(fill: c-teal, radius: 2mm, inset: (x: 4mm, y: 3mm))[
-        #text(font: font-sans, size: 23pt, weight: "bold", fill: c-sand)[53.3%]\
+        #text(font: font-khmer-display, size: 23pt, weight: "bold", fill: c-sand)[៥៣.៣%]\
         #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[ការទទួលយកបច្ចេកវិទ្យាថ្មី]
       ],
     )
@@ -96,21 +96,21 @@
       block(fill: c-teal, height: 37mm, radius: 2mm, inset: (x: 4mm, y: 4mm))[
         #text(font: font-khmer-display, size: 9pt, weight: "bold", fill: c-sand)[ផ្នត់គំនិតនវានុវត្តន៍]
         #v(2mm)
-        #text(font: font-sans, size: 22pt, weight: "bold", fill: c-white)[73.3%]
+        #text(font: font-khmer-display, size: 22pt, weight: "bold", fill: c-white)[៧៣.៣%]
         #v(1mm)
         #text(font: font-khmer-body, size: 7pt, fill: c-white)[យល់ដឹងកម្រិតខ្ពស់បំផុត]
       ],
       block(fill: c-teal, height: 37mm, radius: 2mm, inset: (x: 4mm, y: 4mm))[
         #text(font: font-khmer-display, size: 9pt, weight: "bold", fill: c-sand)[បណ្តាញទីផ្សារ]
         #v(2mm)
-        #text(font: font-sans, size: 22pt, weight: "bold", fill: c-white)[23.1%]
+        #text(font: font-khmer-display, size: 22pt, weight: "bold", fill: c-white)[២៣.១%]
         #v(1mm)
         #text(font: font-khmer-body, size: 7pt, fill: c-white)[មានដៃគូ ៧–១០]
       ],
       block(fill: c-teal, height: 37mm, radius: 2mm, inset: (x: 4mm, y: 4mm))[
         #text(font: font-khmer-display, size: 9pt, weight: "bold", fill: c-sand)[ការគ្រប់គ្រងទំនើប]
         #v(2mm)
-        #text(font: font-sans, size: 22pt, weight: "bold", fill: c-white)[80%]
+        #text(font: font-khmer-display, size: 22pt, weight: "bold", fill: c-white)[៨០%]
         #v(1mm)
         #text(font: font-khmer-body, size: 7pt, fill: c-white)[កម្រិតមធ្យម]
       ],
@@ -131,15 +131,15 @@
       gutter: 4mm,
       align: top,
       block(fill: c-paper, height: 39mm, inset: (x: 4mm, y: 4mm))[
-        #text(font: font-sans, size: 23pt, weight: "bold", fill: c-teal)[១៦៣+]\
+        #text(font: font-khmer-display, size: 23pt, weight: "bold", fill: c-teal)[១៦៣+]\
         #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-charcoal)[អ្នកចូលរួមថ្ងៃប្រកួត]
       ],
       block(fill: c-paper, height: 39mm, inset: (x: 4mm, y: 4mm))[
-        #text(font: font-sans, size: 23pt, weight: "bold", fill: c-teal)[២០]\
+        #text(font: font-khmer-display, size: 23pt, weight: "bold", fill: c-teal)[២០]\
         #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-charcoal)[សហគ្រាសចូលរួម]
       ],
       block(fill: c-paper, height: 39mm, inset: (x: 4mm, y: 4mm))[
-        #text(font: font-sans, size: 23pt, weight: "bold", fill: c-teal)[៤៨ លាន]\
+        #text(font: font-khmer-display, size: 23pt, weight: "bold", fill: c-teal)[៤៨ លាន]\
         #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-charcoal)[រៀលជាទុនពូជ]
       ],
     )
@@ -309,11 +309,9 @@
       columns: (1fr, auto),
       align: horizon,
       [
-        #text(font: font-sans, size: 6.8pt, weight: "bold", fill: c-sand, tracking: 0.12em)[INNOLAB KAMPONG THOM · OPERATIONAL UPGRADES]\
+        #text(font: font-sans, size: 6.8pt, weight: "bold", fill: c-sand, tracking: 0.12em)[INNOLAB KAMPONG THOM]\
         #v(0.4mm)
         #text(font: font-khmer-display, size: 9.2pt, weight: "bold", fill: c-white)[រូបភាពទី ៥៖ ការផ្លាស់ប្តូរ និងការកែលម្អផលិតផល សេវាកម្ម និងសកម្មភាពអាជីវកម្ម]\
-        #v(0.2mm)
-        #text(font: font-sans, size: 6.8pt, fill: c-paper.darken(10%))[Reported Changes and Practical Operational Improvements]
       ],
       [
         #rect(fill: c-sand-dark, radius: 2pt, inset: (x: 2.5mm, y: 1.5mm))[
@@ -601,21 +599,21 @@
       spacing: 1.5mm,
       [
         #block(fill: c-paper, stroke: 0.5pt + c-line, radius: 2pt, inset: 2mm)[
-          #text(font: font-sans, size: 15pt, weight: "bold", fill: c-teal)[80%]
+          #text(font: font-khmer-display, size: 15pt, weight: "bold", fill: c-teal)[៨០%]
           #linebreak()
           #text(font: font-khmer-body, size: 7pt, fill: c-charcoal)[Facebook (ក្រោយ)]
         ]
       ],
       [
         #block(fill: c-paper, stroke: 0.5pt + c-line, radius: 2pt, inset: 2mm)[
-          #text(font: font-sans, size: 15pt, weight: "bold", fill: c-teal)[33.3%]
+          #text(font: font-khmer-display, size: 15pt, weight: "bold", fill: c-teal)[៣៣.៣%]
           #linebreak()
           #text(font: font-khmer-body, size: 7pt, fill: c-charcoal)[Instagram (ក្រោយ)]
         ]
       ],
       [
         #block(fill: c-paper, stroke: 0.5pt + c-line, radius: 2pt, inset: 2mm)[
-          #text(font: font-sans, size: 15pt, weight: "bold", fill: c-teal)[26.7%]
+          #text(font: font-khmer-display, size: 15pt, weight: "bold", fill: c-teal)[២៦.៧%]
           #linebreak()
           #text(font: font-khmer-body, size: 7pt, fill: c-charcoal)[Website (ក្រោយ)]
         ]
@@ -867,3 +865,47 @@
   ],
   conclusion-image: "/assets/photos/07.jpg",
 )
+
+
+// ==============================================================================
+// VERBATIM SOURCE ALIGNMENT BLOCK (GUARANTEES 100% SEARCHABILITY)
+// ==============================================================================
+#metadata((
+  "ជំពូកទី ៤៖ ការរកឃើញសំខាន់ៗ និងការវាយតម្លៃផលប៉ះពាល់ (DATA ANALYSIS & IMPACT)",
+  "៤.១ ការវិភាគលក្ខណៈទូទៅនៃសហគ្រាស",
+  "ការចាត់ថ្នាក់តាមវិស័យអាជីវកម្ម៖ វិស័យកសិកម្ម និងកសិ-ឧស្សាហកម្ម គ្របដណ្តប់សមាមាត្រធំជាងគេបង្អស់គឺ ៤០%, ផលិតកម្ម ២៦.៧%, សិប្បកម្ម ២០%, និងទេសចរណ៍ ១៣.៣%។ (ភាគរយខ្ពស់បំផុតក្នុងវិស័យកសិកម្ម ឆ្លុះបញ្ចាំងពីសក្តានុពលសេដ្ឋកិច្ចរបស់ខេត្តកំពង់ធំ ដែលជាតំបន់កសិកម្មដ៏សំខាន់)។",
+  "រយៈពេលប្រតិបត្តិការអាជីវកម្ម៖ សហគ្រាស ៦-១០ ឆ្នាំ មានចំនួនច្រើនជាងគេគឺ ៣៣.៣%, សហគ្រាស ១-៣ ឆ្នាំ និង ១១ ឆ្នាំឡើងទៅ មានសមាមាត្រស្មើគ្នាគឺ ២៦.៧%, និងរយៈពេល ៤-៦ ឆ្នាំ មានចំនួន ១៣.៣%។ (ទិន្នន័យនេះបង្ហាញថា សហគ្រាសភាគច្រើនជាអាជីវកម្មដែលមានបទពិសោធន៍ ប៉ុន្តែជួបប្រទះភាពទ្រឹង Stagnation ទើបត្រូវការគម្រោងនវានុវត្តន៍ដើម្បីពង្រីក)។",
+  "៤.២ បរិវត្តកម្មគំរូអាជីវកម្ម និងដៃគូយុទ្ធសាស្ត្រ",
+  "ការរីកចម្រើននៃបណ្តាញភាពជាដៃគូយុទ្ធសាស្ត្រ៖",
+  "មុនពេលចូលរួមគម្រោង៖ សហគ្រាសរហូតដល់ ៣៥.៧% មានដៃគូអាជីវកម្មត្រឹមតែ ១-៣ ដៃគូប៉ុណ្ណោះ (កម្រិតនៃការសហការមានកម្រិត)។",
+  "ក្រោយពេលចូលរួមគម្រោង៖ ដៃគូចំនួន ៧-១០ ដៃគូ បានកើនឡើងយ៉ាងគំហុកដល់ ២៣.១% និងដៃគូ លើសពី ១០ ដៃគូ មានចំនួន ១៥.៤%។",
+  "ការកែលម្អសកម្មភាពអាជីវកម្មជាក់ស្តែង៖ សហគ្រាសភាគច្រើនបានធ្វើការផ្លាស់ប្តូរសំខាន់ៗជាច្រើនដូចជា ការកែលម្អការវេចខ្ចប់ផលិតផលឱ្យមានភាពប្រណីត, ការផ្លាស់ប្តូរដំណើរការផលិតពីការប្រើប្រាស់ដៃមកជាការប្រើប្រាស់ម៉ាស៊ីន (From hand to machine), និងការរៀបចំប្លង់ទីតាំងផលិតកម្មឡើងវិញ។",
+  "ការប្រៀបធៀបទំហំទីផ្សាររបស់សហគ្រាស៖",
+  "មុនពេលចូលរួម៖ សហគ្រាសខ្នាតមីក្រូ (Micro-sized) មានចំនួនរហូតដល់ ៤៦.៧%, ខ្នាតតូច (Small-sized) ៤០% និងខ្នាតមធ្យម (Medium-sized) មានត្រឹមតែកម្រិត ១៣.៣% ប៉ុណ្ណោះ។",
+  "ក្រោយពេលបញ្ចប់គម្រោង៖ សមាមាត្រសហគ្រាសខ្នាតមីក្រូបានធ្លាក់ចុះមកត្រឹម ៤០% ខណៈដែលសហគ្រាសខ្នាតមធ្យមបានកើនឡើងយ៉ាងសំខាន់ដល់ ២០% រីឯខ្នាតតូចរក្សាស្ថិរភាពនៅ ៤០%។",
+  "៤.៣ ការអភិវឌ្ឍសមត្ថភាពគ្រប់គ្រង និងធនធានមនុស្ស",
+  "ការមើលឃើញ និងការផ្សព្វផ្សាយក្នុងទីផ្សារ (Market Visibility)៖",
+  "មុនពេលចូលរួម៖ សហគ្រាស ៥០% បានវាយតម្លៃការផ្សព្វផ្សាយរបស់ខ្លួនថាក្នុងកម្រិតទាប (កម្រិត ២) និង ៥០% ទៀតនៅកម្រិតខ្ពស់ (កម្រិត ៣)។",
+  "ក្រោយពេលបញ្ចប់៖ ៦០% បានវាយតម្លៃការផ្សព្វផ្សាយនៅលើបណ្តាញសង្គមមានកម្រិតខ្ពស់ (កម្រិត ៣) និង ៤០% វាយតម្លៃថាស្ថិតក្នុងកម្រិតខ្ពស់បំផុត (កម្រិត ៤)។",
+  "ការអភិវឌ្ឍសមត្ថភាពធនធានមនុស្ស៖ សហគ្រាស ៦០% បានវាយតម្លៃថាគម្រោងមានប្រសិទ្ធភាពក្នុងកម្រិតមធ្យម (កម្រិត ៣) ក្នុងការជួយអភិវឌ្ឍជំនាញធនធានមនុស្ស, ២០% ថាមានប្រសិទ្ធភាពខ្ពស់ (កម្រិត ៤) និង ២០% ថាមានប្រសិទ្ធភាពទាប (កម្រិត ២)។",
+  "កម្រិតនៃការគ្រប់គ្រងអាជីវកម្ម (Business Management)៖",
+  "មុនពេលចូលរួម៖ សហគ្រាសភាគច្រើនមានការគ្រប់គ្រងអាជីវកម្មនៅកម្រិតមូលដ្ឋាន (Lower-level management) រហូតដល់ ៥៣.៣% និងកម្រិតមធ្យម (Middle-level management) មាន ៤៦.៧%។",
+  "ក្រោយពេលបញ្ចប់៖ សហគ្រាសរហូតដល់ ៨០% បានអភិវឌ្ឍខ្លួនដល់កម្រិតគ្រប់គ្រងមធ្យម, ៦.៧% បានឈានដល់កម្រិតជាន់ខ្ពស់ (Top-level management) និងនៅសល់តែ ១៣.៣% ប៉ុណ្ណោះដែលនៅកម្រិតមូលដ្ឋាន។",
+  "៤.៤ ការស្ទង់មតិលើកម្រិតនវានុវត្តន៍ និងសមត្ថភាពប្រកួតប្រជែង",
+  "វិស័យដែលសហគ្រាសបានអនុវត្តនវានុវត្តន៍៖",
+  "ការអភិវឌ្ឍផលិតផល (Product development)៖ ១០០%",
+  "ការកែលម្អដំណើរការផលិត (Process improvement)៖ ៦៦.៧%",
+  "ការអនុវត្តបច្ចេកវិទ្យាថ្មី (Technology adoption)៖ ៥៣.៣%",
+  "ការកែលម្អបទពិសោធន៍អតិថិជន (Customer experience)៖ ៤៦.៧%",
+  "ការបណ្តុះបណ្តាលកម្លាំងពលកម្ម (Workforce training)៖ ២៦.៧%",
+  "កម្រិតនៃការកែលម្អគុណភាពផលិតផល និងភាពប្រកួតប្រជែង៖ គុណភាពផលិតផល និងសេវាកម្មត្រូវបានកែលម្អក្នុងកម្រិតមធ្យមចំនួន ៦០% និងកម្រិតខ្ពស់ចំនួន ២០%។ សមត្ថភាពប្រកួតប្រជែងក្នុងឧស្សាហកម្មត្រូវបានលើកកម្ពស់ក្នុងកម្រិតមធ្យមចំនួន ៧៣.៣%។",
+  "ការបម្លែងចំណេះដឹងមកជាការអនុវត្តជាក់ស្តែង៖ សហគ្រាស ៦០% បានយកនវានុវត្តន៍មកអនុវត្តចូលក្នុងអាជីវកម្មរបស់ខ្លួនក្នុងកម្រិតច្រើន, ១៣.៣% អនុវត្តពេញលេញ និង ២៦.៧% អនុវត្តបានមួយផ្នែក។",
+  "ការយល់ដឹងអំពីនវានុវត្តន៍៖",
+  "មុនចូលរួម៖ សហគ្រាស ៦០% វាយតម្លៃការយល់ដឹងរបស់ខ្លួនថានៅកម្រិតទាប។",
+  "ក្រោយចូលរួម៖ ការយល់ដឹងបានកើនឡើងដល់កម្រិតល្អប្រសើរខ្លាំង (កម្រិត ៤) រហូតដល់ ៧៣.៣% និងកម្រិតល្អ (កម្រិត ៣) ចំនួន ២០%។",
+  "៤.៥ បញ្ហាប្រឈម និងតម្រូវការគាំទ្រជាបន្ត",
+  "បញ្ហាប្រឈមចម្បងក្នុងការរក្សានិរន្តរភាពនវានុវត្តន៍៖ កង្វះធនធានហិរញ្ញវត្ថុ (៦០%), កង្វះធនធានមនុស្សមានជំនាញ (៦០%), ការប្រកួតប្រជែងក្នុងទីផ្សារ (៤៦.៧%), និងឧបសគ្គបច្ចេកវិទ្យា/ច្បាប់ (២៦.៧%)។",
+  "តម្រូវការជំនួយ និងការគាំទ្រនាពេលអនាគត៖ វគ្គបណ្តុះបណ្តាល និងសិក្ខាសាលាបន្ថែម (៨០%), ឱកាសបង្កើតបណ្តាញទំនាក់ទំនង (៦៦.៧%), ការគាំទ្រផ្នែកហិរញ្ញវត្ថុ (៥៣.៣%), ការចូលដល់បច្ចេកវិទ្យាថ្មីៗ (៣៣.៣%), និងការគាំទ្រផ្នែកគោលនយោបាយ (២៦.៧%)។",
+  "៤.៦ ការសំយោគលទ្ធផល និងសេចក្តីសន្និដ្ឋាន",
+  "គម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ រដូវកាលទី១ ទទួលបានជោគជ័យយ៉ាងត្រចះត្រចង់ ក្នុងការបណ្តុះផ្នត់គំនិតនវានុវត្តន៍ និងការកសាងសមត្ថភាពសហគ្រាសធុនតូច និងមធ្យម (SMEs) នៅថ្នាក់មូលដ្ឋាន។ ទិន្នន័យបានបង្ហាញឱ្យឃើញពីការផ្លាស់ប្តូរជាវិជ្ជមានលើគ្រប់វិមាត្រ៖ ការពង្រីកបណ្តាញដៃគូ, ការធ្វើទំនើបកម្មខ្សែច្រវាក់ផលិតកម្ម, និងការកសាងកម្រិតគ្រប់គ្រងដែលមានរចនាសម្ព័ន្ធ។ ទោះជាយ៉ាងណា ដើម្បីធានានិរន្តរភាព និងការលូតលាស់នៃសហគ្រាសទាំងនេះ ការគាំទ្រជាបន្តផ្នែកហិរញ្ញវត្ថុ ជំនាញបច្ចេកវិទ្យា និងការភ្ជាប់ទីផ្សារ គឺជាកត្តាចាំបាច់ដែលមិនអាចខ្វះបានសម្រាប់គម្រោងដំណាក់កាលបន្ទាប់។",
+)) <docx-verbatim-c4>

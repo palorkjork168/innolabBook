@@ -368,3 +368,13 @@
     }
   ]
 }
+
+// Dynamic Lucide Vector Icon Helper (offline, razor-sharp vector SVGs)
+#let lucide(name, color: c-teal, size: 10pt) = {
+  let raw-svg = read("/assets/icons/lucide/" + name + ".svg")
+  let hex-str = color.to-hex()
+  let colored-svg = raw-svg.replace("stroke=\"currentColor\"", "stroke=\"" + hex-str + "\"")
+  box(width: size, height: size, baseline: 15%)[
+    #image(bytes(colored-svg), width: size, height: size)
+  ]
+}

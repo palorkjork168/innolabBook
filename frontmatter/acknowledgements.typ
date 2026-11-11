@@ -48,7 +48,7 @@
                 #stack(spacing: 2.5mm)[
                   #rect(fill: c-sand.lighten(60%), radius: 100pt, width: 14mm, height: 14mm)[
                     #align(center + horizon)[
-                      #text(size: 16pt)[👤]
+                      #lucide("user", color: c-sand-dark, size: 22pt)
                     ]
                   ]
                   #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-teal)[

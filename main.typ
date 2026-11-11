@@ -33,8 +33,6 @@
 
 #include "chapters/chapter-01.typ"
 
-#pagebreak()
-
 #include "chapters/chapter-02.typ"
 
 #pagebreak()

@@ -1,23 +1,32 @@
-# Typst generated/output files
+# Typst generated / compiled document outputs
 *.pdf
-*.pdf*
 output_*.pdf
 test_compile.pdf
+main.pdf
 
-# Local Typst binary/download
+# Local Typst download / binary
 typst.zip
-typst-x86_64-pc-windows-msvc/
+typst-x86_64-*/
 
-# Temporary files
+# Temporary & backup files
 *.tmp
 *.bak
+*.bak*
 *.swp
 *~
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Editor/cache/build folders
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Editor & workspace state
 .vscode/
 .idea/
 .cache/
@@ -26,9 +35,9 @@ dist/
 out/
 tmp/
 scratch/
-scripts/
 node_modules/
 npm-debug.log*
 
-# Temporary render/preview images in root
-/*.png
+# Root image renders (preserve official assets in assets/)
+/*.png
+/*.jpg

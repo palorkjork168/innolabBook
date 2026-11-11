@@ -264,14 +264,16 @@
     width: 100%,
     fill: bg,
     stroke: border,
-    radius: 3pt,
-    inset: (x: 3.5mm, y: 3.2mm),
+    radius: 3.5pt,
+    inset: (x: 2mm, y: 3.2mm),
   )[
-    #text(font: font-sans, size: 18pt, weight: "bold", fill: num-fill)[#num]\
-    #v(0.8mm)
-    #text(font: font-khmer-display, size: 7.8pt, weight: "bold", fill: label-fill)[#label-km]
-    #if label-en != none [
-      \ #text(font: font-sans, size: 6pt, fill: en-fill)[#upper(label-en)]
+    #align(center + horizon)[
+      #text(font: font-khmer-display, size: 14pt, weight: "bold", fill: num-fill)[#num]\
+      #v(0.8mm)
+      #text(font: font-khmer-display, size: 7.6pt, weight: "bold", fill: label-fill)[#label-km]
+      #if label-en != none [
+        \ #text(font: font-sans, size: 6pt, fill: en-fill)[#upper(label-en)]
+      ]
     ]
   ]
 }
@@ -451,7 +453,13 @@
   let badge-block = [
     #if award != none [
       #rect(fill: c-sand-dark, inset: (x: 2mm, y: 0.9mm), radius: 2pt)[
-        #text(font: font-khmer-display, size: 6.5pt, weight: "bold", fill: c-white)[★ #award]
+        #grid(
+          columns: (auto, auto),
+          gutter: 1.2mm,
+          align: horizon,
+          lucide("award", color: c-white, size: 7.5pt),
+          text(font: font-khmer-display, size: 6.5pt, weight: "bold", fill: c-white)[#award],
+        )
       ]
       #h(1.5mm)
     ]
@@ -619,7 +627,13 @@
       [
         #if award != none [
           #rect(fill: c-sand.lighten(15%), radius: 3pt, inset: (x: 3.5mm, y: 2mm))[
-            #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-charcoal)[★ #award]
+            #grid(
+              columns: (auto, auto),
+              gutter: 1.5mm,
+              align: horizon,
+              lucide("award", color: c-teal, size: 9pt),
+              text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-charcoal)[#award],
+            )
           ]
         ]
       ]
@@ -863,7 +877,7 @@
           inset: (x: 3mm, y: 1.8mm),
         )[
           #align(center)[
-            #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-teal)[★ #kpi-badge]
+            #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-teal)[#lucide("award", color: c-teal, size: 7.5pt) #award]
           ]
         ]
       ]
@@ -1281,7 +1295,6 @@
   petal-1: (
     num: "០១",
     title: [កសិកម្មទំនើប និងធាតុចូល],
-    subtitle: "AgriTech & Modern Agriculture",
     enterprises: [
       - ក្រុមហ៊ុន ខេ អេស ស៊ីដ ឯ.ក\
       - កសិដ្ឋាន ម៉ៅ សៃ\
@@ -1293,7 +1306,6 @@
   petal-2: (
     num: "០២",
     title: [កែច្នៃចំណីអាហារ និងភេសជ្ជៈ],
-    subtitle: "Food Processing & Value Addition",
     enterprises: [
       - សិប្បកម្មផលិតប្រេងសណ្ដែកផ្កាយ\
       - LCDC Eco Green\
@@ -1305,7 +1317,6 @@
   petal-3: (
     num: "០៣",
     title: [អេកូទេសចរណ៍ & បដិសណ្ឋារកិច្ច],
-    subtitle: "Eco-Tourism & Hospitality",
     enterprises: [
       - សហគមន៍ទេសចរណ៍សំបូរព្រៃគុក\
       - ហាងទាអូ ជំនោរស្ទឹងសែន\
@@ -1315,7 +1326,6 @@
   petal-4: (
     num: "០៤",
     title: [សិប្បកម្មកែច្នៃ & ចក្រា],
-    subtitle: "Creative Handicrafts & Upcycling",
     enterprises: [
       - សម្បុកកំប្លោក (Floating Creations)\
       - សិប្បកម្មផលិតត្រីងៀតបឹងទន្លេសាប\
@@ -1421,8 +1431,6 @@
             #text(font: font-khmer-display, size: 20pt, weight: "bold", fill: c-sand)[#p.num]\
             #v(0.8mm)
             #text(font: font-khmer-display, size: 10pt, weight: "bold", fill: c-white)[#p.title]\
-            #v(0.3mm)
-            #text(font: font-sans, size: 6.8pt, style: "italic", fill: c-white.transparentize(25%))[#p.subtitle]
             #v(2.5mm)
             #set par(leading: 5.2pt)
             #text(font: font-khmer-body, size: 7.6pt, fill: c-white.transparentize(10%))[#p.enterprises]
@@ -2443,17 +2451,17 @@
     #v(4mm)
 
     #grid(
-      columns: (48mm, 1fr),
-      gutter: 6mm,
-      align: top,
+      columns: (52mm, auto, 1fr),
+      column-gutter: (7mm, 7mm),
+      align: (top, top, top),
       [
-        #set par(leading: 6pt, justify: true)
-        #text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[#intro-lead]
+        #set par(leading: 6.2pt, justify: true)
+        #text(font: font-khmer-body, size: 8.2pt, fill: c-charcoal)[#intro-lead]
         #v(3mm)
         #box(
           width: 100%,
-          height: 60mm,
-          radius: 4pt,
+          height: 64mm,
+          radius: 3pt,
           clip: true,
           stroke: 0.5pt + c-line,
         )[
@@ -2461,9 +2469,16 @@
         ]
       ],
       [
-        #set par(leading: 6.5pt, justify: true)
+        #line(
+          start: (0pt, 0pt),
+          end: (0pt, 96mm),
+          stroke: 0.8pt + brand-accent.transparentize(25%),
+        )
+      ],
+      [
+        #set par(leading: 6.6pt, justify: true)
         #text(font: font-khmer-body, size: 8.5pt, fill: c-charcoal)[#body-p1]
-        #v(3mm)
+        #v(3.5mm)
         #text(font: font-khmer-body, size: 8.5pt, fill: c-charcoal)[#body-p2]
       ]
     )
@@ -2472,28 +2487,29 @@
 
     #rect(
       width: 100%,
-      radius: 8pt,
+      radius: 6pt,
       stroke: 0.8pt + brand-primary.lighten(60%),
-      inset: (x: 5mm, y: 4.5mm),
+      inset: (x: 6mm, y: 5.5mm),
       fill: c-paper,
     )[
       #grid(
         columns: (1fr, 1fr, 1fr),
-        column-gutter: 5mm,
-        row-gutter: 4mm,
-        ..stats.map(s => [
+        column-gutter: 6mm,
+        row-gutter: 4.5mm,
+        align: center + horizon,
+        ..stats.map(s => align(center)[
           #text(
             font: "Kdam Thmor Pro",
-            size: 15pt,
+            size: 15.5pt,
             weight: "bold",
             fill: brand-primary,
-          )[#s.num]          #v(0.5mm)
+          )[#s.num]          #v(0.8mm)
           #text(
             font: font-khmer-display,
-            size: 8pt,
+            size: 8.2pt,
             weight: "bold",
             fill: brand-accent,
-          )[#s.label]          #v(0.3mm)
+          )[#s.label]          #v(0.5mm)
           #text(
             font: font-khmer-body,
             size: 7.2pt,
