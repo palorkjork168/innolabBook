@@ -349,35 +349,143 @@
 }
 
 // ------------------------------------------------------------------------------
-// 5. ACTIVITY BANNER (Chapter 2)
+// 5. ACTIVITY BANNER (Chapter 2 Architectural Zero-Box Header)
 // ------------------------------------------------------------------------------
-#let activity-banner(num, title, date: none) = {
-  v(6mm)
-  rect(
-    width: 100%,
-    fill: c-teal,
-    radius: 3pt,
-    inset: (x: 5mm, y: 3.5mm),
-  )[
+#let activity-banner(num, title, date: none, kicker: "ដំណាក់កាលប្រតិបត្តិការគម្រោង · ជំពូក ០២") = {
+  v(2mm)
+  block(width: 100%)[
+    // Top Archival Kicker
     #grid(
-      columns: (auto, 1fr, auto),
+      columns: (1fr, auto),
       align: horizon,
-      gutter: 3.5mm,
-      [
-        #rect(fill: c-sand, inset: (x: 2.5mm, y: 1.5mm), radius: 2pt)[
-          #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-teal)[#num]
-        ]
-      ],
-      [
-        #set par(leading: 9pt)
-        #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-white)[#title]
+      text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-sand-dark, tracking: 0.04em)[
+        #kicker
       ],
       if date != none [
-        #text(font: font-sans, size: 7.5pt, fill: c-sand-light)[#date]
+        #text(font: font-sans, size: 7.2pt, fill: c-muted)[#date]
       ]
     )
+    #v(1.2mm)
+    
+    // Main Typographic Header: Sculptural Numeral + Full Khmer Title
+    #grid(
+      columns: (auto, 1fr),
+      gutter: 3.5mm,
+      align: top + left,
+      [
+        #text(font: font-khmer-display, size: 14pt, weight: "bold", fill: c-sand-dark)[#num]
+      ],
+      [
+        #set par(leading: 6pt, justify: false)
+        #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-teal)[#title]
+      ]
+    )
+    
+    #v(1.8mm)
+    // Double Architectural Baseline
+    #line(length: 100%, stroke: 0.8pt + c-sand)
+    #v(0.6mm)
+    #line(length: 100%, stroke: 0.3pt + c-line)
   ]
-  v(3mm)
+  v(2.5mm)
+}
+
+// ------------------------------------------------------------------------------
+// 5B. BIBLIOGRAPHIC FOLIO STRIP (Zero-Box Metadata Strip)
+// ------------------------------------------------------------------------------
+#let metadata-strip(items) = {
+  v(1mm)
+  block(
+    width: 100%,
+    stroke: (top: 0.5pt + c-sand.lighten(20%), bottom: 0.5pt + c-sand.lighten(20%)),
+    inset: (top: 2.2mm, bottom: 2.2mm),
+  )[
+    #grid(
+      columns: items.map(_ => 1fr),
+      gutter: 4mm,
+      align: horizon,
+      ..items.map(item => [
+        #text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-sand-dark)[#item.label]\
+        #v(0.5mm)
+        #text(font: font-khmer-body, size: 7.8pt, weight: "bold", fill: c-teal)[#item.value]
+      ])
+    )
+  ]
+  v(2mm)
+}
+
+// ------------------------------------------------------------------------------
+// 5C. OPEN EDITORIAL METRIC SPLIT (Zero-Box Comparison Display)
+// ------------------------------------------------------------------------------
+#let editorial-metric-split(
+  content-title,
+  content-body,
+  metric-title,
+  pre-val,
+  post-val,
+  bullets: (),
+) = {
+  v(2mm)
+  grid(
+    columns: (1.2fr, 1fr),
+    gutter: 6mm,
+    align: top,
+    
+    // Left: Open Narrative Typography
+    [
+      #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-teal)[#content-title]
+      #v(0.8mm)
+      #line(length: 100%, stroke: 0.5pt + c-sand.lighten(30%))
+      #v(1.8mm)
+      #set par(leading: 5.4pt, justify: false)
+      #text(font: font-khmer-body, size: 7.5pt, fill: c-charcoal)[#content-body]
+    ],
+    
+    // Right: Open Progression Metric Display
+    [
+      #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand-dark)[#metric-title]
+      #v(0.8mm)
+      #line(length: 100%, stroke: 0.5pt + c-sand.lighten(30%))
+      #v(2mm)
+      
+      // Horizontal Progression: Pre -> Post Score
+      #grid(
+        columns: (auto, auto, auto),
+        gutter: 3mm,
+        align: horizon,
+        [
+          #text(font: font-sans, size: 13pt, weight: "bold", fill: c-muted)[#pre-val]
+          #h(1mm)
+          #text(font: font-khmer-body, size: 6.5pt, fill: c-muted)[(មុន)]
+        ],
+        [
+          #text(font: font-sans, size: 10pt, fill: c-sand-dark)[───→]
+        ],
+        [
+          #text(font: font-sans, size: 14pt, weight: "bold", fill: c-teal)[#post-val]
+          #h(1mm)
+          #text(font: font-khmer-body, size: 6.8pt, weight: "bold", fill: c-teal)[(ក្រោយ)]
+        ],
+      )
+      
+      #v(1.8mm)
+      #line(length: 100%, stroke: 0.35pt + c-line)
+      #v(1.5mm)
+      
+      // Typographic Bullets
+      #set par(leading: 4.8pt, justify: false)
+      #for b in bullets [
+        #grid(
+          columns: (auto, 1fr),
+          gutter: 1.5mm,
+          text(font: font-khmer-display, size: 7pt, fill: c-sand-dark)[•],
+          text(font: font-khmer-body, size: 7.2pt, fill: c-charcoal)[#b]
+        )
+        #v(0.8mm)
+      ]
+    ]
+  )
+  v(2mm)
 }
 
 // ------------------------------------------------------------------------------

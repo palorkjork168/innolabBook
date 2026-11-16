@@ -109,399 +109,446 @@
   )
 ]
 
-#pagebreak()
-
 // ==============================================================================
-// PAGE 10: SECTION 1.2 (SPREAD 2 LEFT)
+// PAGE 10: SECTION 1.2 (SPREAD 2 LEFT) - FULL BLEED CINEMATIC BACKGROUND
+// ART-DIRECTED SYMMETRICAL BILATERAL ORBITAL SYSTEM (1-TOP + 2-LEFT + 2-RIGHT)
 // ==============================================================================
-#text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand-dark)[គុណតម្លៃយុទ្ធសាស្ត្រនៃនវានុវត្តន៍]#v(0.8mm)
-#text(font: font-khmer-display, size: 13.5pt, weight: "bold", fill: c-teal)[១.២ គុណតម្លៃ និងសារៈសំខាន់យុទ្ធសាស្ត្រទាំង ៥ នៃនវានុវត្តន៍]#v(1mm)
-
-#set par(leading: 5.6pt, justify: true)
-#text(font: font-khmer-body, size: 8.4pt, fill: c-charcoal)[
-  នវានុវត្តន៍ មិនមែនគ្រាន់តែជាការធ្វើឱ្យប្រសើរឡើងនូវបច្ចេកទេសប៉ុណ្ណោះទេ ប៉ុន្តែវាគឺជាយន្តការមូលដ្ឋាន ដែលចាំបាច់ក្នុងការធ្វើឱ្យសេដ្ឋកិច្ចខេត្តកំពង់ធំ ផ្លាស់ប្តូរពីការចិញ្ចឹមជីវិត ទៅជាការចូលរួមក្នុងទីផ្សារ ដែលមានតម្លៃខ្ពស់៖
-]
-
-#v(2mm)
-
-// 100% NATIVE TYPST INFOGRAPHIC CHART (THE 5 STRATEGIC VALUES)
-// Clean open layout with InnoLab Brand Color Code & no outer border
-#let chart-node(
-  num: "១",
-  title: "",
-  bullet-1: "",
-  bullet-2: "",
-  badge-color: c-teal,
-  icon-name: "trending-up",
-  width: 76mm,
-) = block(
-  width: width,
-  stroke: 0.6pt + badge-color.transparentize(65%),
-  radius: 6pt,
-  fill: c-white,
-  inset: (x: 4.2mm, top: 3.2mm, bottom: 3.8mm),
+#page(
+  margin: (top: 18mm, bottom: 16mm, inside: 18mm, outside: 18mm),
+  header: none,
+  footer: none,
+  background: place(top + left)[
+    #image("/assets/photos/03.jpg", width: 100%, height: 100%, fit: "cover")
+    #place(top + left)[
+      #rect(
+        width: 100%,
+        height: 100%,
+        fill: gradient.linear(
+          c-teal.darken(82%).transparentize(8%),
+          c-teal.darken(72%).transparentize(14%),
+          angle: 140deg,
+        ),
+      )
+    ]
+  ],
 )[
-  #set align(left)
-  #grid(
-    columns: (auto, 1fr, auto),
-    gutter: 2.2mm,
-    align: (left + horizon, left + horizon, right + horizon),
-    circle(radius: 3.5mm, fill: badge-color)[
-      #align(center + horizon)[#text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[#num]]
-    ],
-    text(font: font-khmer-display, size: 9.6pt, weight: "bold", fill: badge-color)[#title],
-    lucide(icon-name, color: badge-color, size: 12pt),
-  )
-  #v(1mm)
-  #line(length: 100%, stroke: 0.5pt + c-line)
-  #v(1mm)
-  #set par(leading: 5.4pt, justify: true)
-  #text(font: font-khmer-body, size: 8.6pt, fill: c-charcoal)[
-    • #bullet-1
-    #v(1mm)
-    • #bullet-2
-  ]
-]
-
-#block(
-  width: 100%,
-  height: 195mm,
-  inset: 0pt,
-)[
-  // Connecting decorative background radiating lines (InnoLab Palette)
-  #place(top + left, dx: 85mm, dy: 90mm)[
-    #place(line(start: (0mm, 0mm), end: (-45mm, -45mm), stroke: 1.2pt + c-teal.transparentize(80%)))
-    #place(line(start: (0mm, 0mm), end: (45mm, -45mm), stroke: 1.2pt + c-sand-dark.transparentize(75%)))
-    #place(line(start: (0mm, 0mm), end: (45mm, 15mm), stroke: 1.2pt + c-sand.transparentize(70%)))
-    #place(line(start: (0mm, 0mm), end: (-45mm, 15mm), stroke: 1.2pt + c-teal-dark.transparentize(80%)))
-    #place(line(start: (0mm, 0mm), end: (0mm, 42mm), stroke: 1.2pt + c-teal.transparentize(80%)))
-  ]
-
-  // CARD 1: TOP LEFT (InnoLab Teal)
-  #place(top + left, dx: 3mm, dy: 10mm)[
-    #chart-node(
-      num: "១",
-      title: "ការបន្ថែមតម្លៃសេដ្ឋកិច្ច",
-      icon-name: "trending-up",
-      bullet-1: [ផ្លាស់ប្តូរពីការនាំចេញផលិតផលឆៅ (ដូចជាគ្រាប់ស្វាយចន្ទី ឬត្នោតឆៅ) ទៅជាទំនិញដែលបានកែច្នៃ និងមានម៉ាកយីហោ],
-      bullet-2: [រក្សាទុកប្រាក់ចំណេញបាននៅក្នុងមូលដ្ឋាន និងបង្កើតឱកាសការងារដែលមានគុណភាពខ្ពស់],
-      badge-color: c-teal,
-      width: 76mm,
+  // Top Header (White & Sand)
+  #block(width: 100%, inset: (bottom: 2mm))[
+    #grid(
+      columns: (1fr, auto),
+      text(font: font-khmer-body, size: 7.5pt, fill: c-white.transparentize(30%))[INNOLAB KAMPONG THOM របាយការណ៍គម្រោង],
+      text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-sand)[ជំពូក ០១],
     )
+    #v(0.6mm)
+    #line(length: 100%, stroke: 0.35pt + c-white.transparentize(70%))
   ]
+  
+  #v(2mm)
 
-  // CARD 2: TOP RIGHT (InnoLab Sand Dark)
-  #place(top + right, dx: -3mm, dy: 10mm)[
-    #chart-node(
-      num: "២",
-      title: "និរន្តរភាពទីផ្សារ",
-      icon-name: "store",
-      bullet-1: [បំពេញតាមស្តង់ដារអនាម័យ និងការវេចខ្ចប់ដ៏តឹងរ៉ឹង ដែលតម្រូវដោយទីផ្សារទីក្រុងទំនើបៗ],
-      bullet-2: [តភ្ជាប់គម្លាតរវាងការផលិតនៅជនបទ និងតម្រូវការរបស់អ្នកប្រើប្រាស់],
-      badge-color: c-sand-dark,
-      width: 76mm,
-    )
-  ]
-
-  // CENTER HUB (THE CORE INNOVATION ENGINE - InnoLab Teal & Gold)
-  #place(top + left, dx: 58mm, dy: 65mm)[
-    #block(
-      width: 54mm,
-      height: 54mm,
-      fill: c-teal,
-      radius: 27mm,
-      stroke: 2.2pt + c-sand,
-      inset: (x: 3mm, y: 5mm),
-    )[
-      #align(center + horizon)[
-        #box(fill: c-sand.lighten(30%), radius: 10pt, inset: (x: 3.5mm, y: 1.5mm))[
-          #lucide("cog", color: c-teal-dark, size: 10pt)
-        ]
-        #v(1mm)
-        #text(font: font-khmer-display, size: 13pt, weight: "bold", fill: c-white)[នវានុវត្តន៍]
-        #v(0.8mm)
-        #text(font: font-khmer-body, size: 7.5pt, fill: c-sand-light)[យន្តការស្នូលសម្រាប់សេដ្ឋកិច្ចខេត្តកំពង់ធំ]
-        #v(0.5mm)
-        #line(length: 30mm, stroke: 0.6pt + c-sand.transparentize(40%))
-        #v(0.5mm)
-        #text(font: font-khmer-body, size: 7pt, weight: "bold", fill: c-white)[«ពីការចិញ្ចឹមជីវិត ទៅទីផ្សារតម្លៃខ្ពស់»]
+  // TITLE BLOCK - 100% CENTERED
+  #align(center)[
+    #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand)[គុណតម្លៃយុទ្ធសាស្ត្រនៃនវានុវត្តន៍]\
+    #v(0.8mm)
+    #text(font: font-khmer-display, size: 14pt, weight: "bold", fill: c-white)[១.២ គុណតម្លៃ និងសារៈសំខាន់យុទ្ធសាស្ត្រទាំង ៥ នៃនវានុវត្តន៍]\
+    #v(1.2mm)
+    #block(width: 145mm)[
+      #set par(leading: 5.2pt, justify: false)
+      #text(font: font-khmer-body, size: 8.2pt, fill: c-white.transparentize(15%))[
+        នវានុវត្តន៍ មិនមែនគ្រាន់តែជាការធ្វើឱ្យប្រសើរឡើងនូវបច្ចេកទេសប៉ុណ្ណោះទេ ប៉ុន្តែវាគឺជាយន្តការមូលដ្ឋាន ដែលចាំបាច់ក្នុងការធ្វើឱ្យសេដ្ឋកិច្ចខេត្តកំពង់ធំ ផ្លាស់ប្តូរពីការចិញ្ចឹមជីវិត ទៅជាការចូលរួមក្នុងទីផ្សារ ដែលមានតម្លៃខ្ពស់៖
       ]
     ]
   ]
 
-  // CARD 5: MIDDLE-BOTTOM LEFT (InnoLab Dark Teal)
-  #place(top + left, dx: 2mm, dy: 67mm)[
-    #chart-node(
-      num: "៥",
-      title: [និរន្តរភាពស្ថាប័ន \ #v(-0.4mm) រយៈពេលវែង],
-      icon-name: "landmark",
-      bullet-1: [ដើរតួជាស្ពានតភ្ជាប់ទៅនឹងការតម្រង់ទិសគោលនយោបាយជាតិ ដូចជាសន្តិសុខស្បៀង],
-      bullet-2: [ធ្វើទំនើបកម្មរចនាសម្ព័ន្ធ ក្លាយជាសហគ្រាសមានការរៀបចំត្រឹមត្រូវ និងគោរពច្បាប់],
-      badge-color: c-teal-dark,
-      width: 54mm,
-    )
+  #v(2mm)
+
+  // ==============================================================================
+  // SYMMETRICAL BILATERAL ORBITAL SYSTEM (100% OPTICAL & GEOMETRIC EQUILIBRIUM)
+  // Page Usable Width = 174mm | Center Axis = 87mm | Hub Center = (87mm, 102mm)
+  // Left Column: 0mm - 58mm | Right Column: 116mm - 174mm
+  // ==============================================================================
+  #let cw = 174mm
+  #let ch = 192mm
+  #let cx = 87mm
+  #let cy = 102mm
+
+  #block(width: cw, height: ch)[
+    // 1. Orbital Ring Guides centered at (cx, cy)
+    #place(top + left, dx: cx - 52mm, dy: cy - 52mm)[
+      #circle(radius: 52mm, stroke: 0.45pt + c-sand.transparentize(65%), fill: none)
+    ]
+    #place(top + left, dx: cx - 36mm, dy: cy - 36mm)[
+      #circle(radius: 36mm, stroke: 0.35pt + c-sand.transparentize(80%), fill: none)
+    ]
+
+    // 2. Horizontal & Vertical Axis Accent Markers (Hairline Geometry)
+    #place(top + left)[
+      // Upper Connector to Node 01
+      #line(start: (cx, cy - 26mm), end: (cx, 36mm), stroke: 0.6pt + c-sand)
+      #place(circle(radius: 1mm, fill: c-sand), dx: cx - 1mm, dy: 36mm - 1mm)
+
+      // Left Horizontal Connectors
+      #line(start: (cx - 26mm, cy - 14mm), end: (58mm, 58mm), stroke: 0.5pt + c-sand)
+      #place(circle(radius: 1mm, fill: c-sand), dx: 58mm - 1mm, dy: 58mm - 1mm)
+      #line(start: (cx - 26mm, cy + 18mm), end: (58mm, 126mm), stroke: 0.5pt + c-sand)
+      #place(circle(radius: 1mm, fill: c-sand), dx: 58mm - 1mm, dy: 126mm - 1mm)
+
+      // Right Horizontal Connectors
+      #line(start: (cx + 26mm, cy - 14mm), end: (116mm, 58mm), stroke: 0.5pt + c-sand)
+      #place(circle(radius: 1mm, fill: c-sand), dx: 116mm - 1mm, dy: 58mm - 1mm)
+      #line(start: (cx + 26mm, cy + 18mm), end: (116mm, 126mm), stroke: 0.5pt + c-sand)
+      #place(circle(radius: 1mm, fill: c-sand), dx: 116mm - 1mm, dy: 126mm - 1mm)
+    ]
+
+    // 3. CENTRAL CORE CATALYST (Frosted Deep Teal & Gold Dial)
+    #place(top + left, dx: cx - 26mm, dy: cy - 26mm)[
+      #circle(
+        radius: 26mm,
+        fill: c-teal.darken(50%).transparentize(15%),
+        stroke: 1.2pt + c-sand,
+      )[
+        #align(center + horizon)[
+          #block(
+            fill: c-sand,
+            radius: 2pt,
+            inset: (x: 2.2mm, y: 0.8mm),
+            text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-teal-dark)[យន្តការស្នូល]
+          )
+          #v(1mm)
+          #text(font: font-khmer-display, size: 13.5pt, weight: "bold", fill: c-white)[នវានុវត្តន៍]
+          #v(0.4mm)
+          #text(font: font-khmer-body, size: 7pt, fill: c-sand-light)[សេដ្ឋកិច្ចខេត្តកំពង់ធំ]
+          #v(0.6mm)
+          #line(length: 22mm, stroke: 0.45pt + c-sand.transparentize(40%))
+          #v(0.6mm)
+          #text(font: font-khmer-body, size: 6.2pt, weight: "bold", fill: c-white.transparentize(10%))[«ពីការចិញ្ចឹមជីវិត\ ទៅទីផ្សារតម្លៃខ្ពស់»]
+        ]
+      ]
+    ]
+
+    // Card Builder Functions (Left-Aligned Clean Editorial Styling)
+    #let node-card(num, title, b1, b2, badge-color: c-sand) = block(
+      width: 58mm,
+      inset: (bottom: 1.5mm),
+    )[
+      #grid(
+        columns: (auto, 1fr),
+        gutter: 2.2mm,
+        align: top,
+        block(
+          width: 6.2mm,
+          height: 6.2mm,
+          radius: 3.1mm,
+          fill: badge-color,
+          align(center + horizon)[
+            #text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-teal-dark)[#num]
+          ]
+        ),
+        [
+          #text(font: font-khmer-display, size: 8.2pt, weight: "bold", fill: c-white)[#title]
+          #v(0.4mm)
+          #set par(leading: 4.2pt, justify: false)
+          #text(font: font-khmer-body, size: 6.6pt, fill: c-white.transparentize(15%))[
+            • #b1\
+            #v(0.3mm)
+            • #b2
+          ]
+          #v(0.8mm)
+          #line(length: 100%, stroke: 0.35pt + c-white.transparentize(80%))
+        ]
+      )
+    ]
+
+    // 4. TOP CENTER MASTER NODE (Node 01: Economic Value Addition)
+    #place(top + left, dx: cx - 46mm, dy: 0mm)[
+      #block(
+        width: 92mm,
+        fill: c-teal.darken(55%).transparentize(25%),
+        stroke: (left: 2pt + c-sand),
+        radius: (right: 3pt),
+        inset: (x: 3.5mm, y: 2.2mm),
+      )[
+        #grid(
+          columns: (auto, 1fr),
+          gutter: 2.5mm,
+          align: top,
+          block(
+            width: 6.5mm,
+            height: 6.5mm,
+            radius: 3.25mm,
+            fill: c-sand,
+            align(center + horizon)[
+              #text(font: font-khmer-display, size: 7pt, weight: "bold", fill: c-teal-dark)[០១]
+            ]
+          ),
+          [
+            #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[ការបន្ថែមតម្លៃសេដ្ឋកិច្ច (Economic Value Addition)]
+            #v(0.4mm)
+            #set par(leading: 4.2pt, justify: false)
+            #text(font: font-khmer-body, size: 6.6pt, fill: c-white.transparentize(15%))[
+              • ផ្លាស់ប្តូរពីការនាំចេញផលិតផលឆៅ ទៅជាទំនិញកែច្នៃមានម៉ាកយីហោត្រឹមត្រូវ\
+              • រក្សាទុកប្រាក់ចំណេញក្នុងមូលដ្ឋាន និងបង្កើតការងារប្រកបដោយគុណភាព
+            ]
+          ]
+        )
+      ]
+    ]
+
+    // 5. LEFT COLUMN NODES (Symmetrically balanced with Right Column)
+    // Node 02 (Left Upper)
+    #place(top + left, dx: 0mm, dy: 44mm)[
+      #node-card("០២", "និរន្តរភាពទីផ្សារ\n(Market Sustainability)", [បំពេញស្តង់ដារអនាម័យ និងការវេចខ្ចប់តម្រូវដោយទីផ្សារទំនើប], [តភ្ជាប់គម្លាតរវាងការផលិតជនបទ និងតម្រូវការទីផ្សារជាតិ], badge-color: c-white)
+    ]
+    // Node 04 (Left Lower)
+    #place(top + left, dx: 0mm, dy: 112mm)[
+      #node-card("០៤", "ភាពធន់ផ្អែកលើទិន្នន័យ\n(Data-Driven Resilience)", [ប្រើប្រាស់ឧបករណ៍ឌីជីថល និងការគ្រប់គ្រងគម្រោងរចនាសម្ព័ន្ធ], [ធ្វើការសម្រេចចិត្តផ្លាស់ប្តូរយុទ្ធសាស្ត្រ ផ្អែកលើទិន្នន័យជាក់ស្តែង])
+    ]
+
+    // 6. RIGHT COLUMN NODES (Symmetrically balanced with Left Column)
+    // Node 03 (Right Upper)
+    #place(top + left, dx: 116mm, dy: 44mm)[
+      #node-card("០៣", "ប្រសិទ្ធភាពធនធានចក្រា\n(Circular Efficiency)", [ការកែច្នៃសំណល់ឡើងវិញ (Upcycling) កសិកម្ម], [កាត់បន្ថយការចំណាយប្រតិបត្តិការ និងបង្កើតចំណូលថ្មី])
+    ]
+    // Node 05 (Right Lower)
+    #place(top + left, dx: 116mm, dy: 112mm)[
+      #node-card("០៥", "និរន្តរភាពស្ថាប័ន\n(Institutional Long-Term)", [ជាស្ពានតភ្ជាប់ការតម្រង់ទិសគោលនយោបាយជាតិ ដូចជាសន្តិសុខស្បៀង], [ធ្វើទំនើបកម្មរចនាសម្ព័ន្ធ ក្លាយជាសហគ្រាសមានការរៀបចំត្រឹមត្រូវ], badge-color: c-white)
+    ]
+
+    // 7. BOTTOM ANCHOR (Strategic Horizon Pill)
+    #place(top + left, dx: cx - 45mm, dy: cy + 36mm)[
+      #block(
+        width: 90mm,
+        stroke: 0.4pt + c-sand.transparentize(50%),
+        radius: 2pt,
+        inset: (x: 3mm, y: 1.8mm),
+      )[
+        #align(center)[
+          #text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-sand)[គោលដៅចក្ខុវិស័យខេត្តកំពង់ធំ ឆ្នាំ២០២៩]\
+          #text(font: font-khmer-body, size: 6.2pt, fill: c-white.transparentize(20%))[មជ្ឈមណ្ឌលកសិឧស្សាហកម្មឈានមុខ និងសេដ្ឋកិច្ចតម្លៃបន្ថែម]
+        ]
+      ]
+    ]
   ]
 
-  // CARD 3: MIDDLE-BOTTOM RIGHT (InnoLab Sand Dark)
-  #place(top + right, dx: -2mm, dy: 67mm)[
-    #chart-node(
-      num: "៣",
-      title: [ប្រសិទ្ធភាព \ #v(-0.4mm) ធនធានចក្រា],
-      icon-name: "recycle",
-      bullet-1: [ការកែច្នៃសំណល់ឡើងវិញ (Upcycling) — បំប្លែងសំណល់កសិកម្មទៅជាផលិតផលបន្ទាប់បន្សំ],
-      bullet-2: [កាត់បន្ថយការចំណាយប្រតិបត្តិការ កាត់បន្ថយផលប៉ះពាល់បរិស្ថាន និងបង្កើតចំណូលថ្មី],
-      badge-color: c-sand-dark,
-      width: 54mm,
-    )
-  ]
+  #v(1fr)
 
-  // CARD 4: BOTTOM SPANNING CARD (InnoLab Teal)
-  #place(top + center, dy: 132mm)[
-    #chart-node(
-      num: "៤",
-      title: "ភាពធន់ផ្អែកលើទិន្នន័យ",
-      icon-name: "bar-chart-3",
-      bullet-1: [ការប្រើប្រាស់ឧបករណ៍ឌីជីថល និងការគ្រប់គ្រងគម្រោងដែលមានរចនាសម្ព័ន្ធច្បាស់លាស់],
-      bullet-2: [ធ្វើការសម្រេចចិត្តផ្លាស់ប្តូរយុទ្ធសាស្ត្រ ដោយផ្អែកលើចិត្តសាស្ត្រអ្នកប្រើប្រាស់ និងមតិត្រឡប់ពីទីផ្សារជាក់ស្តែង ជាជាងការសន្មត់ ឬការស្មាន],
-      badge-color: c-teal,
-      width: 136mm,
+  // Bottom Footer (White & Sand)
+  #block(width: 100%, inset: (top: 2mm))[
+    #line(length: 100%, stroke: 0.35pt + c-white.transparentize(70%))
+    #v(1mm)
+    #grid(
+      columns: (1fr, auto),
+      text(font: font-khmer-body, size: 7pt, fill: c-white.transparentize(35%))[បរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ចខេត្តកំពង់ធំ],
+      text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand)[០៤],
     )
-  ]
-
-  // Bottom caption note
-  #place(bottom + center, dy: -2mm)[
-    #text(font: font-khmer-body, size: 7pt, fill: c-muted)[ប្រភព៖ ក្របខ័ណ្ឌយុទ្ធសាស្ត្រគម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom)]
   ]
 ]
-
-#pagebreak()
 
 // ==============================================================================
 // PAGE 11: SECTION 1.3 PART 1 (SPREAD 2 RIGHT)
 // ==============================================================================
-#text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand-dark)[ការតម្រង់ទិសគោលនយោបាយ]#v(0.5mm)
-#text(font: font-khmer-display, size: 12.5pt, weight: "bold", fill: c-teal)[១.៣ គម្រោង InnoLab Kampong Thom និងការផ្សារភ្ជាប់យុទ្ធសាស្ត្របញ្ចកោណ]#v(0.6mm)
-#set par(leading: 5pt, justify: true)
-#text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[
-  មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom) គឺជាមជ្ឈមណ្ឌលកណ្ដាល ដែលបង្កើតឡើងដើម្បីជំរុញសហគ្រាសធុនតូច និងមធ្យមឱ្យមានការបង្កើតថ្មីប្រកបដោយនវានុវត្តន៍ភាពទៅលើផលិតផល ឬសេវាកម្ម និងផ្សារភ្ជាប់សហគ្រិនជាប្រព័ន្ធអេកូឡូស៊ីមួយនៅខេត្តកំពង់ធំ ដោយផ្តោតលើវិស័យធំៗចំនួន ៤ រួមមាន៖ ទេសចរណ៍ កម្មន្តសាល កសិកម្ម និងសិប្បកម្ម ក្រោមពាក្យស្លោក «ផ្សារភ្ជាប់សហគ្រាស និងនវានុវត្តន៍ភាព (Connect SMEs, Connect Innovations)»។
-]
+#text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand-dark)[ការតម្រង់ទិសគោលនយោបាយ]#v(0.6mm)
+#text(font: font-khmer-display, size: 13.5pt, weight: "bold", fill: c-teal)[១.៣ គម្រោង InnoLab Kampong Thom និងការផ្សារភ្ជាប់យុទ្ធសាស្ត្របញ្ចកោណ]#v(1mm)
 
-#v(0.8mm)
-#align(center)[
-  #block(
-    width: 82%,
-    radius: 4pt,
-    clip: true,
-    stroke: 0.5pt + c-teal.transparentize(50%),
-  )[
-    #image("/assets/photos/innolabPoster.jpg", width: 100%)
-  ]
-]
-#v(0.8mm)
-
-#text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[
-គម្រោងនេះស្របតាមចក្ខុវិស័យប្រទាក់ក្រឡាគ្នារបស់ខេត្តកំពង់ធំ ក្រោមការដឹកនាំរបស់ ឯកឧត្តម វង្សី វិស្សុត ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ រដ្ឋមន្ត្រីទទួលបន្ទុកទីស្តីការគណៈរដ្ឋមន្ត្រី ដោយមានគោលបំណង «ប្រែក្លាយខេត្តកំពង់ធំឱ្យទៅជាមជ្ឈមណ្ឌលកសិឧស្សាហកម្មឈានមុខនៅក្នុងប្រទេសកម្ពុជាមុនឆ្នាំ២០២៩» រួមជាមួយបេសកកម្មក្នុងការលើកកម្ពស់ផលិតភាព និងសមត្ថភាពប្រកួតប្រជែងរបស់សហគ្រិន និងសហគមន៍ខេត្តកំពង់ធំឱ្យទទួលបានជោគជ័យនៅលើទីផ្សារជាតិ និងអន្តរជាតិ។
-]
-#v(0.6mm)
-#text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[
-  គម្រោងត្រូវបានរៀបចំឡើងដើម្បីបម្រើឱ្យសសរស្តម្ភសំខាន់ៗនៃយុទ្ធសាស្ត្របញ្ចកោណ រួមមាន៖
-]
-#v(0.8mm)
-
-// Macro for Side Pillar Cards
-#let pillar-card-p11(num, line1, line2, body, badge-color: c-teal, width: 57mm) = block(
-  width: width,
-  stroke: 0.5pt + badge-color.transparentize(65%),
-  radius: 4pt,
-  fill: c-white,
-  inset: (x: 2.5mm, top: 1.8mm, bottom: 2mm),
-)[
-  #set align(left)
-  #grid(
-    columns: (auto, 1fr),
-    gutter: 1.8mm,
-    align: horizon,
-    circle(radius: 2.8mm, fill: badge-color)[
-      #align(center + horizon)[#text(font: font-khmer-display, size: 7pt, weight: "bold", fill: c-white)[#num]]
-    ],
-    [
-      #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: badge-color)[#line1]
-      #if line2 != "" [ \ #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: badge-color)[#line2] ]
+// Upper Split Block: Photo + Context Narrative
+#grid(
+  columns: (42mm, 1fr),
+  gutter: 4.5mm,
+  align: top,
+  [
+    #block(
+      width: 100%,
+      height: 33mm,
+      radius: 3pt,
+      clip: true,
+      stroke: 0.5pt + c-line,
+    )[
+      #image("/assets/photos/innolabPoster.jpg", width: 100%, height: 100%, fit: "cover")
     ]
-  )
+  ],
+  [
+    #set par(leading: 4.6pt, justify: false)
+    #text(font: font-khmer-body, size: 7.6pt, fill: c-charcoal)[
+      មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom) គឺជាមជ្ឈមណ្ឌលកណ្ដាល ដែលបង្កើតឡើងដើម្បីជំរុញសហគ្រាសធុនតូច និងមធ្យមឱ្យមានការបង្កើតថ្មីប្រកបដោយនវានុវត្តន៍ភាពទៅលើផលិតផល ឬសេវាកម្ម និងផ្សារភ្ជាប់សហគ្រិនជាប្រព័ន្ធអេកូឡូស៊ីមួយនៅខេត្តកំពង់ធំ ដោយផ្តោតលើវិស័យធំៗចំនួន ៤ រួមមាន៖ ទេសចរណ៍ កម្មន្តសាល កសិកម្ម និងសិប្បកម្ម ក្រោមពាក្យស្លោក «ផ្សារភ្ជាប់សហគ្រាស និងនវានុវត្តន៍ភាព»។
+    ]
+    #v(0.6mm)
+    #text(font: font-khmer-body, size: 7.4pt, fill: c-charcoal)[
+      គម្រោងនេះស្របតាមចក្ខុវិស័យប្រទាក់ក្រឡាគ្នារបស់ខេត្តកំពង់ធំ ក្រោមការដឹកនាំរបស់ ឯកឧត្តម វង្សី វិស្សុត ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ រដ្ឋមន្ត្រីទទួលបន្ទុកទីស្តីការគណៈរដ្ឋមន្ត្រី «ប្រែក្លាយខេត្តកំពង់ធំឱ្យទៅជាមជ្ឈមណ្ឌលកសិឧស្សាហកម្មឈានមុខមុនឆ្នាំ២០២៩»។
+    ]
+  ]
+)
+
+#v(1.8mm)
+#line(length: 100%, stroke: 0.35pt + c-line)
+#v(1.4mm)
+
+// Subtitle / Narrative Kicker
+#align(center)[
+  #text(font: font-khmer-display, size: 9.5pt, weight: "bold", fill: c-teal)[សសរស្តម្ភសំខាន់ៗទាំង ៥ នៃយុទ្ធសាស្ត្របញ្ចកោណ ដែលគម្រោងបម្រើឱ្យ]\
   #v(0.3mm)
-  #line(length: 100%, stroke: 0.3pt + c-line)
-  #v(0.3mm)
-  #set par(leading: 4pt, justify: false)
-  #text(font: font-khmer-body, size: 6.8pt, fill: c-charcoal)[#body]
+  #text(font: font-khmer-body, size: 7pt, fill: c-muted)[ការតម្រង់ទិសគោលនយោបាយជាតិ ឆ្ពោះទៅការលើកកម្ពស់ផលិតភាព និងភាពប្រកួតប្រជែង]
 ]
 
-// Macro for Top Center Card
-#let top-pillar-card-p11(num, title, body, badge-color: c-sand-dark, width: 74mm) = block(
-  width: width,
-  stroke: 0.5pt + badge-color.transparentize(60%),
-  radius: 4pt,
-  fill: c-white,
-  inset: (x: 2.8mm, top: 1.8mm, bottom: 2mm),
-)[
-  #set align(center)
-  #grid(
-    columns: (auto, auto),
-    gutter: 1.8mm,
-    align: horizon,
-    circle(radius: 2.8mm, fill: badge-color)[
-      #align(center + horizon)[#text(font: font-khmer-display, size: 7pt, weight: "bold", fill: c-white)[#num]]
-    ],
-    text(font: font-khmer-display, size: 7.8pt, weight: "bold", fill: badge-color)[#title]
-  )
-  #v(0.3mm)
-  #line(length: 60%, stroke: 0.3pt + c-line)
-  #v(0.3mm)
-  #set par(leading: 4pt, justify: true)
-  #text(font: font-khmer-body, size: 6.8pt, fill: c-charcoal)[#body]
-]
+#v(2.5mm)
 
-// Compact Pentagon Chart with Flow Arrows ALWAYS IN FRONT of boxes
-#let pentagon-cycle-chart-p11() = block(
+// ==============================================================================
+// MATHEMATICALLY BALANCED 5-CORE STRATEGY ORBIT (GENEROUS BREATHING DISTANCE)
+// Canvas: Width = 170mm, Height = 112mm | Center = (85mm, 57mm)
+// Clearance between Center Hub and Nodes: 16mm lateral, 27mm top!
+// ==============================================================================
+#let pentagon-strategy-orbit() = block(
   width: 100%,
-  height: 72mm,
+  height: 112mm,
   inset: 0pt,
 )[
+  #let cw = 170mm
+  #let ch = 112mm
   #let cx = 85mm
-  #let cy = 37mm
+  #let cy = 57mm
 
-  // Layer 1: Center Pentagon Shape (Back)
+  // 1. Concentric Orbit Guide Rings (Sleek & Unobtrusive)
+  #place(top + left, dx: cx - 22mm, dy: cy - 22mm)[
+    #circle(radius: 22mm, stroke: (paint: c-sand.transparentize(45%), dash: "dotted", thickness: 0.8pt), fill: none)
+  ]
+  #place(top + left, dx: cx - 29mm, dy: cy - 29mm)[
+    #circle(radius: 29mm, stroke: (paint: c-teal.transparentize(70%), dash: "dashed", thickness: 0.5pt), fill: none)
+  ]
+
+  // 2. Connecting Spokes with Generous Distance (Clear Spacing of 16mm+)
+  // Spoke 1: Top (to Node 01)
+  #place(top + left, line(start: (cx, cy - 15mm), end: (cx, 16mm), stroke: (paint: c-sand-dark, dash: "dotted", thickness: 1pt)))
+  #place(top + left, circle(radius: 1.2mm, fill: c-sand-dark), dx: cx - 1.2mm, dy: 16mm - 1.2mm)
+
+  // Spoke 2: Top-Right (to Node 02)
+  #place(top + left, line(start: (99.3mm, 52.4mm), end: (116mm, 32mm), stroke: (paint: c-teal, dash: "dotted", thickness: 1pt)))
+  #place(top + left, circle(radius: 1.2mm, fill: c-teal), dx: 116mm - 1.2mm, dy: 32mm - 1.2mm)
+
+  // Spoke 3: Bottom-Right (to Node 03)
+  #place(top + left, line(start: (93.8mm, 69.1mm), end: (116mm, 76mm), stroke: (paint: c-sand-dark, dash: "dotted", thickness: 1pt)))
+  #place(top + left, circle(radius: 1.2mm, fill: c-sand-dark), dx: 116mm - 1.2mm, dy: 76mm - 1.2mm)
+
+  // Spoke 4: Bottom-Left (to Node 04)
+  #place(top + left, line(start: (76.2mm, 69.1mm), end: (54mm, 76mm), stroke: (paint: c-teal, dash: "dotted", thickness: 1pt)))
+  #place(top + left, circle(radius: 1.2mm, fill: c-teal), dx: 54mm - 1.2mm, dy: 76mm - 1.2mm)
+
+  // Spoke 5: Top-Left (to Node 05)
+  #place(top + left, line(start: (70.7mm, 52.4mm), end: (54mm, 32mm), stroke: (paint: c-sand-dark, dash: "dotted", thickness: 1pt)))
+  #place(top + left, circle(radius: 1.2mm, fill: c-sand-dark), dx: 54mm - 1.2mm, dy: 32mm - 1.2mm)
+
+  // 3. Central Core Hub (Refined Radius = 15mm: Gives 16mm+ Clearance to Nodes)
   #place(top + left, dx: cx - 15mm, dy: cy - 15mm)[
-    #box(width: 30mm, height: 30mm)[
-      #place(polygon(
-        fill: c-paper,
-        stroke: 1.8pt + c-sand,
-        (15mm + 0mm, 15mm - 14.5mm),
-        (15mm + 13.8mm, 15mm - 4.5mm),
-        (15mm + 8.5mm, 15mm + 11.7mm),
-        (15mm - 8.5mm, 15mm + 11.7mm),
-        (15mm - 13.8mm, 15mm - 4.5mm),
-      ))
-
-      #place(center + horizon)[
-        #box(fill: c-sand.lighten(35%), radius: 8pt, inset: (x: 2mm, y: 0.8mm))[
-          #lucide("lightbulb", color: c-sand-dark, size: 8.5pt)
-        ]
-        #v(0.2mm)
-        #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-teal)[យុទ្ធសាស្ត្របញ្ចកោណ]
-        #v(0.1mm)
-        #text(font: font-khmer-body, size: 5.2pt, fill: c-sand-dark)[ចំណុចតម្រង់ទិស]
+    #circle(
+      radius: 15mm,
+      fill: gradient.radial(c-teal.darken(35%), c-teal.darken(75%), center: (50%, 50%), radius: 100%),
+      stroke: 1.5pt + c-sand,
+    )[
+      #align(center + horizon)[
+        #block(
+          fill: c-sand,
+          radius: 2pt,
+          inset: (x: 2.2mm, y: 0.6mm),
+          text(font: font-khmer-display, size: 5.5pt, weight: "bold", fill: c-teal-dark)[ស្នូលយុទ្ធសាស្ត្រ]
+        )
+        #v(0.6mm)
+        #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[យុទ្ធសាស្ត្រ\ បញ្ចកោណ]
+        #v(0.4mm)
+        #line(length: 14mm, stroke: 0.4pt + c-sand.transparentize(35%))
+        #v(0.3mm)
+        #text(font: font-khmer-body, size: 5.5pt, fill: c-sand-light)[ដំណាក់កាលទី ១]
       ]
     ]
   ]
 
-  // Layer 2: All 5 Pillar Cards (Middle)
-  // NODE 1: TOP CENTER
-  #place(top + center, dy: 0mm)[
-    #top-pillar-card-p11(
-      "១",
-      "ការអភិវឌ្ឍធនធានមនុស្ស",
-      [បំពាក់បំប៉នជំនាញសតវត្សរ៍ទី២១ ដល់ម្ចាស់អាជីវកម្ម និងបុគ្គលិកមូលដ្ឋាន។],
-      badge-color: c-sand-dark,
-      width: 74mm,
-    )
-  ]
-
-  // NODE 2: TOP RIGHT
-  #place(top + right, dx: 0mm, dy: 21mm)[
-    #pillar-card-p11(
-      "២",
-      "ការធ្វើពិពិធកម្មសេដ្ឋកិច្ច",
-      "និងបង្កើនភាពប្រកួតប្រជែង",
-      [លើកកម្ពស់ផលិតផលក្នុងស្រុកឱ្យប្រកួតប្រជែងជាមួយទំនិញនាំចូល។],
-      badge-color: c-teal,
-      width: 57mm,
-    )
-  ]
-
-  // NODE 3: BOTTOM RIGHT
-  #place(top + right, dx: 0mm, dy: 49mm)[
-    #pillar-card-p11(
-      "៣",
-      "ការអភិវឌ្ជាក់វិស័យឯកជន",
-      "និងការងារ",
-      [ពង្រឹងភាពរឹងមាំរបស់សហគ្រាសធុនតូច និងមធ្យម ដើម្បីបង្កើតការងារប្រកបដោយគុណភាព។],
-      badge-color: c-sand-dark,
-      width: 57mm,
-    )
-  ]
-
-  // NODE 4: BOTTOM LEFT
-  #place(top + left, dx: 0mm, dy: 49mm)[
-    #pillar-card-p11(
-      "៤",
-      "ការអភិវឌ្ឍប្រកបដោយ",
-      "ចីរភាព និងបរិយាបន្ន",
-      [លើកទឹកចិត្តដល់ការប្រើប្រាស់បច្ចេកវិទ្យាបៃតង និងការការពារបរិស្ថាន។],
-      badge-color: c-teal,
-      width: 57mm,
-    )
-  ]
-
-  // NODE 5: TOP LEFT
-  #place(top + left, dx: 0mm, dy: 21mm)[
-    #pillar-card-p11(
-      "៥",
-      "ការអភិវឌ្ឍសេដ្ឋកិច្ច",
-      "និងសង្គមឌីជីថល",
-      [ជំរុញការប្រើប្រាស់ឧបករណ៍ឌីជីថលក្នុងការគ្រប់គ្រង និងទីផ្សារ។],
-      badge-color: c-teal-dark,
-      width: 57mm,
-    )
-  ]
-
-  // Layer 3: Flow Direction Arrow Badges (FRONT - rendered ON TOP of boxes)
-  // Arrow 1 -> 2 (Top-Right: pointing down-right)
-  #place(top + left, dx: cx + 16mm, dy: cy - 17mm)[
-    #circle(radius: 3.4mm, fill: c-sand-dark, stroke: 1.3pt + c-white)[
-      #align(center + horizon)[#rotate(35deg)[#lucide("arrow-right", color: c-white, size: 6pt)]]
+  // Node Card Helper: Compact & Breathable
+  #let orbit-node(num, title, body, accent-color: c-teal, width: 54mm, is-center: false) = block(
+    width: width,
+    fill: c-white,
+    stroke: 0.6pt + accent-color.transparentize(45%),
+    radius: 4pt,
+    inset: (x: 3mm, y: 2.2mm),
+  )[
+    #if is-center [
+      #align(center)[
+        #grid(
+          columns: (auto, auto),
+          gutter: 2mm,
+          align: horizon,
+          block(
+            width: 5.5mm,
+            height: 5.5mm,
+            radius: 2.75mm,
+            fill: accent-color,
+            align(center + horizon)[
+              #text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-white)[#num]
+            ]
+          ),
+          text(font: font-khmer-display, size: 8.2pt, weight: "bold", fill: accent-color)[#title]
+        )
+        #v(0.4mm)
+        #line(length: 70%, stroke: 0.35pt + c-line)
+        #v(0.4mm)
+        #set par(leading: 4.2pt, justify: false)
+        #text(font: font-khmer-body, size: 6.8pt, fill: c-charcoal)[#body]
+      ]
+    ] else [
+      #grid(
+        columns: (auto, 1fr),
+        gutter: 2.2mm,
+        align: top,
+        block(
+          width: 5.5mm,
+          height: 5.5mm,
+          radius: 2.75mm,
+          fill: accent-color,
+          align(center + horizon)[
+            #text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-white)[#num]
+          ]
+        ),
+        [
+          #text(font: font-khmer-display, size: 7.8pt, weight: "bold", fill: accent-color)[#title]
+          #v(0.3mm)
+          #set par(leading: 4.2pt, justify: false)
+          #text(font: font-khmer-body, size: 6.6pt, fill: c-charcoal)[#body]
+        ]
+      )
     ]
   ]
 
-  // Arrow 2 -> 3 (Right vertical: pointing down)
-  #place(top + left, dx: cx + 20mm, dy: cy + 6mm)[
-    #circle(radius: 3.4mm, fill: c-teal, stroke: 1.3pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-down", color: c-white, size: 6pt)]
-    ]
+  // 4. THE 5 STRATEGY ORBIT NODES (Generous Breathing Room: 16mm to 27mm!)
+  // Node 1: Top Center (Pillar 1: Human Resources)
+  #place(top + left, dx: cx - 39mm, dy: 0mm)[
+    #orbit-node("០១", "ការអភិវឌ្ឍធនធានមនុស្ស", [បំពាក់បំប៉នជំនាញសតវត្សរ៍ទី២១ ដល់ម្ចាស់អាជីវកម្ម និងបុគ្គលិកមូលដ្ឋាន], accent-color: c-sand-dark, width: 78mm, is-center: true)
   ]
 
-  // Arrow 3 -> 4 (Bottom horizontal: pointing left)
-  #place(top + left, dx: cx - 3.4mm, dy: cy + 18mm)[
-    #circle(radius: 3.4mm, fill: c-sand-dark, stroke: 1.3pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-left", color: c-white, size: 6pt)]
-    ]
+  // Node 2: Top Right (Pillar 2: Economic Diversification)
+  #place(top + left, dx: 116mm, dy: 22mm)[
+    #orbit-node("០២", "ពិពិធកម្មសេដ្ឋកិច្ច", [លើកកម្ពស់ផលិតផលក្នុងស្រុក និងបង្កើនភាពប្រកួតប្រជែងលើទីផ្សារ], accent-color: c-teal, width: 54mm)
   ]
 
-  // Arrow 4 -> 5 (Left vertical: pointing up)
-  #place(top + left, dx: cx - 26mm, dy: cy + 6mm)[
-    #circle(radius: 3.4mm, fill: c-teal, stroke: 1.3pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-up", color: c-white, size: 6pt)]
-    ]
+  // Node 3: Bottom Right (Pillar 3: Private Sector & Jobs)
+  #place(top + left, dx: 116mm, dy: 66mm)[
+    #orbit-node("០៣", "វិស័យឯកជន និងការងារ", [ពង្រឹងភាពរឹងមាំសហគ្រាសធុនតូច-មធ្យម ដើម្បីបង្កើតការងារប្រកបដោយគុណភាព], accent-color: c-sand-dark, width: 54mm)
   ]
 
-  // Arrow 5 -> 1 (Top-Left: pointing up-right)
-  #place(top + left, dx: cx - 22mm, dy: cy - 17mm)[
-    #circle(radius: 3.4mm, fill: c-teal-dark, stroke: 1.3pt + c-white)[
-      #align(center + horizon)[#rotate(-35deg)[#lucide("arrow-right", color: c-white, size: 6pt)]]
-    ]
+  // Node 4: Bottom Left (Pillar 4: Sustainability & Inclusion)
+  #place(top + left, dx: 0mm, dy: 66mm)[
+    #orbit-node("០៤", "ចីរភាព និងបរិយាបន្ន", [លើកទឹកចិត្តបច្ចេកវិទ្យាបៃតង និងការការពារបរិស្ថានប្រកបដោយចីរភាព], accent-color: c-teal, width: 54mm)
+  ]
+
+  // Node 5: Top Left (Pillar 5: Digital Economy & Society)
+  #place(top + left, dx: 0mm, dy: 22mm)[
+    #orbit-node("០៥", "សេដ្ឋកិច្ច និងសង្គមឌីជីថល", [ជំរុញការប្រើប្រាស់ឧបករណ៍ឌីជីថលក្នុងការគ្រប់គ្រង និងទីផ្សារ], accent-color: c-sand-dark, width: 54mm)
   ]
 ]
 
-#pentagon-cycle-chart-p11()
+#pentagon-strategy-orbit()
 
-#v(1.5mm)
+#v(2.5mm)
 
-// Cohort 1 Highlights
+// Cohort 1 Highlights (Refined Zero-Box Metric Strip)
 #block(
   width: 100%,
-  stroke: 0.6pt + c-teal.transparentize(70%),
-  radius: 4pt,
-  fill: c-white,
+  stroke: (top: 0.6pt + c-teal.transparentize(60%), bottom: 0.6pt + c-sand.transparentize(60%)),
+  fill: c-paper,
   inset: (x: 4mm, y: 2mm),
 )[
   #grid(
@@ -509,19 +556,19 @@
     gutter: 2.5mm,
     align: center,
     [
-      #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-teal)[១១១]\
+      #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-teal)[១១១]\
       #text(font: font-khmer-body, size: 6.5pt, fill: c-muted)[បេក្ខជនដាក់ពាក្យ]
     ],
     [
-      #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-sand-dark)[២០]\
+      #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-sand-dark)[២០]\
       #text(font: font-khmer-body, size: 6.5pt, fill: c-muted)[សហគ្រាសជម្រុះ]
     ],
     [
-      #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-teal)[៣ វគ្គ]\
+      #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-teal)[៣ វគ្គ]\
       #text(font: font-khmer-body, size: 6.5pt, fill: c-muted)[បណ្តុះបណ្តាលស្នូល]
     ],
     [
-      #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-sand-dark)[១០០%]\
+      #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-sand-dark)[១០០%]\
       #text(font: font-khmer-body, size: 6.5pt, fill: c-muted)[នវានុវត្តន៍ផលិតផល]
     ],
   )
@@ -570,158 +617,158 @@
 
 #v(1.5mm)
 
-// Macro for 4-Quadrant Ecosystem Node
-#let eco-quadrant-node(num, title, body, color: c-teal, icon-name: "globe", width: 71mm) = block(
+// Macro for 4-Quadrant Ecosystem Node (Slimmed to 62mm with generous breathing space)
+#let eco-quadrant-node(num, title, body, color: c-teal, icon-name: "globe", width: 62mm) = block(
   width: width,
-  stroke: 0.6pt + color.transparentize(65%),
-  radius: 5pt,
+  stroke: 0.6pt + color.transparentize(60%),
+  radius: 4.5pt,
   fill: c-white,
-  inset: (x: 3.5mm, top: 3mm, bottom: 3.2mm),
+  inset: (x: 3mm, top: 2.5mm, bottom: 2.5mm),
 )[
   #set align(left)
   #grid(
     columns: (auto, 1fr, auto),
-    gutter: 2.2mm,
+    gutter: 2mm,
     align: (left + horizon, left + horizon, right + horizon),
-    rect(fill: color, radius: 2.5pt, inset: (x: 2.4mm, y: 1.2mm))[
-      #text(font: font-khmer-display, size: 7.8pt, weight: "bold", fill: c-white)[#num]
+    rect(fill: color, radius: 2pt, inset: (x: 2mm, y: 1mm))[
+      #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-white)[#num]
     ],
-    text(font: font-khmer-display, size: 8.6pt, weight: "bold", fill: color)[#title],
-    lucide(icon-name, color: color, size: 11pt),
+    text(font: font-khmer-display, size: 8pt, weight: "bold", fill: color)[#title],
+    lucide(icon-name, color: color, size: 9.5pt),
   )
-  #v(0.6mm)
-  #line(length: 100%, stroke: 0.4pt + c-line)
-  #v(0.6mm)
-  #set par(leading: 4.8pt, justify: false)
-  #text(font: font-khmer-body, size: 7.6pt, fill: c-charcoal)[#body]
+  #v(0.4mm)
+  #line(length: 100%, stroke: 0.35pt + c-line)
+  #v(0.4mm)
+  #set par(leading: 4.4pt, justify: false)
+  #text(font: font-khmer-body, size: 7pt, fill: c-charcoal)[#body]
 ]
 
-// 100% NATIVE 4-QUADRANT PROVINCIAL-NATIONAL ECOSYSTEM INFOGRAPHIC
+// 100% NATIVE 4-QUADRANT PROVINCIAL-NATIONAL ECOSYSTEM INFOGRAPHIC (GENEROUS SPACING)
 #let ecosystem-quadrant-chart() = block(
   width: 100%,
-  height: 138mm,
+  height: 134mm,
   inset: 0pt,
 )[
   // Chart Title
   #place(top + center, dy: 0mm)[
-    #text(font: font-khmer-display, size: 10pt, weight: "bold", fill: c-teal)[រចនាសម្ព័ន្ធប្រព័ន្ធអេកូឡូស៊ីសេដ្ឋកិច្ចខេត្ត-ជាតិ សម្រាប់គម្រោងអភិវឌ្ឍន៍ប្រកបដោយចីរភាព]
-    #v(0.5mm)
-    #rect(width: 25mm, height: 1.5pt, fill: c-sand)
+    #text(font: font-khmer-display, size: 9.5pt, weight: "bold", fill: c-teal)[រចនាសម្ព័ន្ធប្រព័ន្ធអេកូឡូស៊ីសេដ្ឋកិច្ចខេត្ត-ជាតិ សម្រាប់គម្រោងអភិវឌ្ឍន៍ប្រកបដោយចីរភាព]
+    #v(0.4mm)
+    #rect(width: 25mm, height: 1.2pt, fill: c-sand)
   ]
 
   #let cx = 85mm
-  #let cy = 72mm
+  #let cy = 68mm
 
-  // Layer 1: Center Circle Hub
-  #place(top + left, dx: cx - 21mm, dy: cy - 21mm)[
+  // Layer 1: Center Circle Hub (Radius 14mm: Left=71mm, Right=99mm. Clear space of 9mm to cards!)
+  #place(top + left, dx: cx - 14mm, dy: cy - 14mm)[
     #circle(
-      radius: 21mm,
+      radius: 14mm,
       fill: c-paper,
-      stroke: 2.2pt + c-teal,
+      stroke: 1.8pt + c-teal,
     )[
       #align(center + horizon)[
-        #box(fill: c-teal.lighten(85%), radius: 10pt, inset: (x: 2.8mm, y: 1.5mm))[
-          #lucide("layers", color: c-teal, size: 11pt)
+        #box(fill: c-teal.lighten(85%), radius: 8pt, inset: (x: 2.2mm, y: 1mm))[
+          #lucide("layers", color: c-teal, size: 9.5pt)
         ]
-        #v(0.6mm)
-        #text(font: font-khmer-display, size: 8.2pt, weight: "bold", fill: c-teal)[ប្រព័ន្ធអេកូឡូស៊ីសេដ្ឋកិច្ច]
+        #v(0.4mm)
+        #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-teal)[ប្រព័ន្ធអេកូឡូស៊ី]
         #v(0.2mm)
-        #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-sand-dark)[ទ្រទ្រង់គ្នាទៅវិញទៅមក]
-        #v(0.6mm)
-        #rect(fill: c-teal-dark, radius: 2pt, inset: (x: 2.5mm, y: 1.2mm))[
-          #text(font: font-khmer-body, size: 6pt, fill: c-white)[កំពង់ធំ ⇄ រាជធានីភ្នំពេញ]
+        #text(font: font-khmer-display, size: 6.2pt, weight: "bold", fill: c-sand-dark)[សេដ្ឋកិច្ច]
+        #v(0.4mm)
+        #rect(fill: c-teal-dark, radius: 2pt, inset: (x: 2mm, y: 0.8mm))[
+          #text(font: font-khmer-body, size: 5.2pt, fill: c-white)[កំពង់ធំ ⇄ ភ្នំពេញ]
         ]
       ]
     ]
   ]
 
-  // Layer 2: All 4 Quadrant Cards
-  // QUADRANT 1: TOP-LEFT
-  #place(top + left, dx: 0mm, dy: 14mm)[
+  // Layer 2: All 4 Quadrant Cards with generous clearance
+  // QUADRANT 1: TOP-LEFT (dx: 0mm to 62mm -> 9mm gap to circle)
+  #place(top + left, dx: 0mm, dy: 10mm)[
     #eco-quadrant-node(
       "១",
       "ការតភ្ជាប់ពីថ្នាក់ខេត្តទៅថ្នាក់ជាតិ",
       [ធ្វើសមាហរណកម្ម SMEs ក្នុងស្រុកទៅក្នុងបណ្តាញពាណិជ្ជកម្មជាតិ លុបបំបាត់ភាពឯកោនៃទីផ្សារសេដ្ឋកិច្ច និងធានានូវលំហូរនៃកសិផលទៅកាន់តំបន់មានតម្រូវការខ្ពស់។],
       color: c-teal,
-      width: 70mm,
+      width: 62mm,
     )
   ]
 
-  // QUADRANT 2: TOP-RIGHT
-  #place(top + right, dx: 0mm, dy: 14mm)[
+  // QUADRANT 2: TOP-RIGHT (dx: 108mm to 170mm -> 9mm gap to circle)
+  #place(top + left, dx: 108mm, dy: 10mm)[
     #eco-quadrant-node(
       "២",
       "អភិបាលកិច្ច និងសហប្រតិបត្តិការ",
       icon-name: "landmark",
       [យន្តការអភិបាលកិច្ចមួយដែលបង្រួបបង្រួមរវាងមន្ទីរជំនាញខេត្ត និងថ្នាក់ជាតិ បានកាត់បន្ថយឧបសគ្គបច្ចេកទេស និងគាំទ្រយ៉ាងពេញលេញដល់សហគ្រាសក្នុងតំបន់។],
       color: c-sand-dark,
-      width: 70mm,
+      width: 62mm,
     )
   ]
 
-  // QUADRANT 3: BOTTOM-RIGHT
-  #place(top + right, dx: 0mm, dy: 80mm)[
+  // QUADRANT 3: BOTTOM-RIGHT (dy: 90mm -> 8mm gap below circle)
+  #place(top + left, dx: 108mm, dy: 90mm)[
     #eco-quadrant-node(
       "៣",
       "ការរួមបញ្ចូលគ្នាដើម្បីនិរន្តរភាព",
       icon-name: "recycle",
       [ការរួមបញ្ចូលគ្នានៃធនធាន និងការតភ្ជាប់ជាមួយ "ធនាគារស្បៀងកម្ពុជា" ដើម្បីធានានូវសន្តិសុខស្បៀង ជំរុញសេដ្ឋកិច្ចចក្រា និងកាត់បន្ថយការខ្ជះខ្ជាយ។],
       color: c-sand,
-      width: 70mm,
+      width: 62mm,
     )
   ]
 
-  // QUADRANT 4: BOTTOM-LEFT
-  #place(top + left, dx: 0mm, dy: 80mm)[
+  // QUADRANT 4: BOTTOM-LEFT (dy: 90mm -> 8mm gap below circle)
+  #place(top + left, dx: 0mm, dy: 90mm)[
     #eco-quadrant-node(
       "៤",
       "ភាពធន់នៃប្រព័ន្ធអេកូឡូស៊ី",
       icon-name: "trending-up",
       [ការបណ្តុះបណ្តាលសហគ្រិនឱ្យមានភាពធន់ អនុវត្តវិធីសាស្ត្ររួមមាន Design Thinking និង Agile Management ដើម្បីឆ្លើយតបទៅនឹងទីផ្សារជាតិ។],
       color: c-teal-dark,
-      width: 70mm,
+      width: 62mm,
     )
   ]
 
-  // Layer 3: Flow Direction Arrow Badges (ALWAYS IN FRONT - rendered ON TOP)
+  // Layer 3: Flow Direction Arrow Badges in the Open Channels (Completely Clear of Any Overlap!)
   // Arrow 1 -> 2 (Top horizontal: pointing right)
-  #place(top + left, dx: cx - 4.5mm, dy: cy - 25.5mm)[
-    #circle(radius: 4.5mm, fill: c-teal, stroke: 1.4pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-right", color: c-white, size: 7.5pt)]
+  #place(top + left, dx: cx - 3.5mm, dy: 24mm)[
+    #circle(radius: 3.5mm, fill: c-teal, stroke: 1.2pt + c-white)[
+      #align(center + horizon)[#lucide("arrow-right", color: c-white, size: 6pt)]
     ]
   ]
 
   // Arrow 2 -> 3 (Right vertical: pointing down)
-  #place(top + left, dx: cx + 21mm, dy: cy - 4.5mm)[
-    #circle(radius: 4.5mm, fill: c-sand-dark, stroke: 1.4pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-down", color: c-white, size: 7.5pt)]
+  #place(top + left, dx: 139mm - 3.5mm, dy: 66mm)[
+    #circle(radius: 3.5mm, fill: c-sand-dark, stroke: 1.2pt + c-white)[
+      #align(center + horizon)[#lucide("arrow-down", color: c-white, size: 6pt)]
     ]
   ]
 
   // Arrow 3 -> 4 (Bottom horizontal: pointing left)
-  #place(top + left, dx: cx - 4.5mm, dy: cy + 21mm)[
-    #circle(radius: 4.5mm, fill: c-sand, stroke: 1.4pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-left", color: c-white, size: 7.5pt)]
+  #place(top + left, dx: cx - 3.5mm, dy: 104mm)[
+    #circle(radius: 3.5mm, fill: c-sand, stroke: 1.2pt + c-white)[
+      #align(center + horizon)[#lucide("arrow-left", color: c-white, size: 6pt)]
     ]
   ]
 
   // Arrow 4 -> 1 (Left vertical: pointing up)
-  #place(top + left, dx: cx - 30mm, dy: cy - 4.5mm)[
-    #circle(radius: 4.5mm, fill: c-teal-dark, stroke: 1.4pt + c-white)[
-      #align(center + horizon)[#lucide("arrow-up", color: c-white, size: 7.5pt)]
+  #place(top + left, dx: 31mm - 3.5mm, dy: 66mm)[
+    #circle(radius: 3.5mm, fill: c-teal-dark, stroke: 1.2pt + c-white)[
+      #align(center + horizon)[#lucide("arrow-up", color: c-white, size: 6pt)]
     ]
   ]
 
   // Bottom Central Goal Banner
-  #place(bottom + center, dy: -1mm)[
+  #place(bottom + center, dy: 0mm)[
     #rect(
       fill: c-paper,
       stroke: 0.6pt + c-teal.transparentize(60%),
       radius: 4pt,
-      inset: (x: 5mm, y: 2.2mm),
+      inset: (x: 5mm, y: 2mm),
     )[
-      #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-teal)[គោលដៅ៖]
-      #text(font: font-khmer-body, size: 7.2pt, fill: c-charcoal)[ បង្កើតសេដ្ឋកិច្ចខេត្តរឹងមាំ តភ្ជាប់ទៅថ្នាក់ជាតិ និងមាននិរន្តរភាពយូរអង្វែង]
+      #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-teal)[គោលដៅ៖]
+      #text(font: font-khmer-body, size: 7pt, fill: c-charcoal)[ បង្កើតសេដ្ឋកិច្ចខេត្តរឹងមាំ តភ្ជាប់ទៅថ្នាក់ជាតិ និងមាននិរន្តរភាពយូរអង្វែង]
     ]
   ]
 ]
