@@ -5,6 +5,7 @@
 
 #let c-teal = rgb("#114554")
 #let c-teal-dark = rgb("#0B2C36")
+#let c-teal-soft = rgb("#1B5A6B")
 #let c-paper = rgb("#F7F7F3")
 #let c-charcoal = rgb("#202627")
 #let c-sand = rgb("#D8B86C")
@@ -342,8 +343,8 @@
 // ------------------------------------------------------------------------------
 #let catalogue-folio(
   pg-num,
-  header-left: "INNOLAB KAMPONG THOM",
-  header-right: "REPORT SEASON 1",
+  header-left: "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ",
+  header-right: "របាយការណ៍សមិទ្ធផល រដូវកាលទី ១",
   color: c-charcoal.lighten(40%),
   folio-color: c-teal,
   side: "right", // "left" or "right"
@@ -356,13 +357,13 @@
         columns: (auto, 1fr),
         align: (left + horizon, right + horizon),
         text(font: font-khmer-display, size: 9.5pt, weight: "bold", fill: folio-color)[#kh-num],
-        text(font: font-sans, size: 7pt, fill: color, tracking: 0.12em)[#header-left]
+        text(font: font-khmer-body, size: 7pt, fill: color)[#header-left]
       )
     } else {
       grid(
         columns: (1fr, auto),
         align: (left + horizon, right + horizon),
-        text(font: font-sans, size: 7pt, fill: color, tracking: 0.12em)[#header-right],
+        text(font: font-khmer-body, size: 7pt, fill: color)[#header-right],
         text(font: font-khmer-display, size: 9.5pt, weight: "bold", fill: folio-color)[#kh-num]
       )
     }

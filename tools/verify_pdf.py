@@ -3,7 +3,7 @@
 tools/verify_pdf.py
 Verifies PDF page count using pure Python standard library (regex parsing of PDF cross-reference / page tree)
 with an optional fallback to pypdf if available.
-Validates the output against the expected pre-press page count (default: 74).
+Validates the output against the expected pre-press page count (default: 106).
 """
 
 import os
@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-EXPECTED_PAGE_COUNT = 74
+EXPECTED_PAGE_COUNT = 106
 
 def get_pdf_page_count_pure(pdf_path: Path) -> int:
     """Pure Python regex-based PDF page count extractor."""

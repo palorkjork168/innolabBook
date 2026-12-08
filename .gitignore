@@ -41,3 +41,9 @@ npm-debug.log*
 # Root image renders (preserve official assets in assets/)
 /*.png
 /*.jpg
+
+# Heavy source Word documents & generated preview outputs (keep repo lightweight for GitHub)
+*.docx
+output/
+test_*.typ
+*_original.jpg

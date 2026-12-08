@@ -142,7 +142,7 @@
   // 20 SME CASE STUDIES (19–38) — Mapped to Actual SME Photography
   // ----------------------------------------------------------
   "19": (
-    src: "/assets/20SME/1songSeng.webp",
+    src: "/assets/20SME-bgRemove/1songSeng.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -150,7 +150,7 @@
     description: "សមាគមសួស្តីកម្ពុជា · សិប្បកម្មផលិតប្រេងសណ្ដែកផ្កាយ",
   ),
   "20": (
-    src: "/assets/20SME/2lonChaung.webp",
+    src: "/assets/20SME-bgRemove/2lonChaung.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -158,7 +158,7 @@
     description: "សហគមន៍ទេសចរណ៍សំបូរព្រៃគុក",
   ),
   "21": (
-    src: "/assets/20SME/3maoSai.webp",
+    src: "/assets/20SME-bgRemove/3maoSai.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -166,7 +166,7 @@
     description: "កសិដ្ឋាន ម៉ៅ សៃ · ចិញ្ចឹមមាន់ និងកសិកម្ម",
   ),
   "22": (
-    src: "/assets/20SME/4anLihian.webp",
+    src: "/assets/20SME-bgRemove/4anLihian.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -174,7 +174,7 @@
     description: "LCDC Eco Green · ជីកំប៉ុស្តិ៍ និងកែច្នៃកាកសំណល់",
   ),
   "23": (
-    src: "/assets/20SME/5saoBunO.webp",
+    src: "/assets/20SME-bgRemove/5saoBunO.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -182,7 +182,7 @@
     description: "អាហារដ្ឋាន តាអូជំនោរស្ទឹងសែន",
   ),
   "24": (
-    src: "/assets/20SME/6oulChomNab.webp",
+    src: "/assets/20SME-bgRemove/6oulChomNab.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -190,7 +190,7 @@
     description: "បច្ចេកវិទ្យាគ្រឿងយន្ដ 007 AI",
   ),
   "25": (
-    src: "/assets/20SME/7ponSreyNeang.webp",
+    src: "/assets/20SME-bgRemove/7ponSreyNeang.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -198,7 +198,7 @@
     description: "សហគ្រាសធុនតូចមេគង្គអូឌឺ",
   ),
   "26": (
-    src: "/assets/20SME/8sangSokkhieng.webp",
+    src: "/assets/20SME-bgRemove/8sangSokkhieng.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -206,7 +206,7 @@
     description: "សិប្បកម្មកែច្នៃចន្ទី អេសអេស ខេអេច",
   ),
   "27": (
-    src: "/assets/20SME/9lokKienSry.webp",
+    src: "/assets/20SME-bgRemove/9lokKienSry.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -214,7 +214,7 @@
     description: "ក្រុមហ៊ុន ខេ អេស ស៊ីដ ឯ.ក · គ្រាប់ពូជកសិកម្ម",
   ),
   "28": (
-    src: "/assets/20SME/10limSaphea.webp",
+    src: "/assets/20SME-bgRemove/10limSaphea.png",
     aspect: "landscape",
     fit: "cover",
     height: 65mm,
@@ -222,7 +222,7 @@
     description: "សិប្បកម្ម ស្រេង ហ៊ុន · កែច្នៃម្ហូបអាហារ",
   ),
   "29": (
-    src: "/assets/20SME/11thongKuy.webp",
+    src: "/assets/20SME-bgRemove/11thongKuy.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -230,7 +230,7 @@
     description: "សហគមន៍កសិកម្មទំនើបស្វាយចន្ទីទំរឹង",
   ),
   "30": (
-    src: "/assets/20SME/12vonVong.webp",
+    src: "/assets/20SME-bgRemove/12vonVong.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -238,7 +238,7 @@
     description: "ផលិតជីធម្មជាតិ ១០០% ប្រាសាទសាមគ្គី",
   ),
   "31": (
-    src: "/assets/20SME/13nhibSarun.webp",
+    src: "/assets/20SME-bgRemove/13nhibSarun-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -246,7 +246,7 @@
     description: "សហគ្រាសសហគមន៍សណ្ដាន់សាមគ្គី",
   ),
   "32": (
-    src: "/assets/20SME/14somSitha.webp",
+    src: "/assets/20SME-bgRemove/14somSitha-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -254,7 +254,7 @@
     description: "សិប្បកម្មកែច្នៃ និងវេចខ្ចប់កសិផល តាំង ក្រូច",
   ),
   "33": (
-    src: "/assets/20SME/15chemThida.webp",
+    src: "/assets/20SME-bgRemove/15chemThida-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -262,7 +262,7 @@
     description: "Khmer Pantry · អាហារ និងគ្រឿងទេសធម្មជាតិ",
   ),
   "34": (
-    src: "/assets/20SME/16inLaihout.webp",
+    src: "/assets/20SME-bgRemove/16inLaihout-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -270,7 +270,7 @@
     description: "សិប្បកម្មកែច្នៃស្វាយចន្ទីជ័យសំបូរ",
   ),
   "35": (
-    src: "/assets/20SME/17pinPhirom.webp",
+    src: "/assets/20SME-bgRemove/17pinPhirom-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -278,7 +278,7 @@
     description: "សិប្បកម្មសុវណ្ណភូមិ · សិប្បកម្មកែច្នៃ",
   ),
   "36": (
-    src: "/assets/20SME/18ouongChanThorn.webp",
+    src: "/assets/20SME-bgRemove/18ouongChanThorn-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -286,7 +286,7 @@
     description: "សិប្បកម្មផលិតផលកំប្លោក និងអាហារដ្ឋានបណ្ដែតទឹក",
   ),
   "37": (
-    src: "/assets/20SME/19youSokunThea.webp",
+    src: "/assets/20SME-bgRemove/19youSokunThea-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,
@@ -294,7 +294,7 @@
     description: "ជីទឹកកសិករយើង",
   ),
   "38": (
-    src: "/assets/20SME/20suongSophorn.webp",
+    src: "/assets/20SME-bgRemove/20suongSophorn-Photoroom.png",
     aspect: "portrait",
     fit: "cover",
     height: 65mm,

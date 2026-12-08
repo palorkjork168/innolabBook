@@ -35,6 +35,8 @@ def validate_typst_build():
         
         file_size = temp_pdf.stat().st_size if temp_pdf.exists() else 0
         print(f"[SUCCESS] Typst compilation succeeded ({file_size:,} bytes).")
+        if temp_pdf.exists():
+            temp_pdf.unlink()
         return 0
     except FileNotFoundError:
         print("[ERROR] 'typst' CLI is not found on PATH.", file=sys.stderr)

@@ -62,8 +62,8 @@
         #grid(
           columns: (1fr, 1fr),
           align: (left, right),
-          text(font: font-sans, size: 7.5pt, weight: "bold", fill: c-teal, tracking: 0.18em)[INNOLAB KAMPONG THOM · COHORT 2025],
-          text(font: font-sans, size: 7pt, weight: "bold", fill: c-sand-dark, tracking: 0.16em)[SME PROFILE · CASE #number],
+          text(font: font-khmer-body, size: 7.5pt, weight: "bold", fill: c-teal)[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំនាន់ ២០២៥],
+          text(font: font-khmer-body, size: 7pt, weight: "bold", fill: c-sand-dark)[កម្រងព័ត៌មានសហគ្រាស · ករណី #number],
         )
       ]
     )
@@ -553,9 +553,9 @@
       dx: 24mm,
       dy: 274mm,
       if folio-side == "left" {
-        catalogue-folio(page-num, header-left: "INNOLAB KAMPONG THOM · CHAPTER 06", side: "left")
+        catalogue-folio(page-num, header-left: "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០៣", side: "left")
       } else {
-        catalogue-folio(page-num, header-right: "INNOLAB KAMPONG THOM · REPORT SEASON 1", side: "right")
+        catalogue-folio(page-num, header-right: "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · របាយការណ៍សមិទ្ធផល រដូវកាលទី ១", side: "right")
       }
     )
   ]

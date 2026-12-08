@@ -25,17 +25,26 @@
   if res == "" { "01" } else { res }
 }
 
-#let chapter-opener(
+// ------------------------------------------------------------------------------
+// CHAPTER OPENER — OPTION A: ARCHITECTURAL DEEP TEAL MONOGRAPH
+// ------------------------------------------------------------------------------
+#let chapter-opener-a(
   num: "០១",
   title: "",
+  kicker-en: none,
+  kicker-kh: "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · រដូវកាលទី ១",
+  intro: none,
+  index-title: none,
+  index-left: (),
+  index-right: (),
   hero-image: none,
-  apply-gradient: true,
+  hero-kicker: none,
+  hero-title: none,
+  hero-caption: none,
   label-id: none,
-  latin-num: none, // backwards compatibility
-  subtitle: none,  // backwards compatibility
-  kicker: none,    // backwards compatibility
+  folio: none,
 ) = {
-  // Page 1: Left Opener Typography (Exact Figma Proportions & Kdam Thmor Pro)
+  // Page 1: Left Opener Verso (Deep Teal Monograph)
   page(
     paper: "a4",
     margin: (top: 0mm, bottom: 0mm, left: 0mm, right: 0mm),
@@ -47,27 +56,69 @@
     #if label-id != none [
       #metadata(title) #label(label-id)
     ]
-    #place(top + center, dy: 45mm)[
-      #text(font: "Kdam Thmor Pro", size: 36pt, fill: c-white)[ជំពូក]
-    ]
-
-    #place(top + center, dy: 92mm)[
-      #text(font: "Kdam Thmor Pro", size: 165pt, fill: c-sand)[#num]
-    ]
-
-    #place(top + center, dy: 178mm, block(width: 80%)[
-      #align(center)[
-        #set par(leading: 24pt)
-        #text(font: "Kdam Thmor Pro", size: 24pt, fill: c-white)[#title]
+    // Top Architectural Running Header
+    #place(top + left, dx: 22mm, dy: 18mm)[
+      #block(width: 166mm)[
+        #grid(
+          columns: (1fr, auto),
+          align: horizon,
+          text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-sand)[#if kicker-kh != none { kicker-kh } else { "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ" }],
+          text(font: font-khmer-body, size: 7.5pt, fill: c-white.transparentize(30%))[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ],
+        )
+        #v(2.5mm)
+        #line(length: 100%, stroke: 0.4pt + c-white.transparentize(75%))
       ]
-    ])
+    ]
 
-    #place(top + center, dy: 245mm)[
-      #line(length: 60mm, stroke: 2pt + c-sand)
+    // Main Architectural Group
+    #place(top + left, dx: 22mm, dy: 38mm)[
+      #block(width: 166mm)[
+        #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-sand)[ជំពូក]
+        #v(-3mm)
+        #text(font: font-khmer-display, size: 86pt, weight: "bold", fill: c-sand)[#num]
+        #v(1mm)
+        #line(length: 44mm, stroke: 2pt + c-sand)
+        #v(7mm)
+        #set par(leading: 18pt, justify: false)
+        #text(font: font-khmer-display, size: 25pt, weight: "bold", fill: c-white)[#title]
+        
+        #if intro != none [
+          #v(7mm)
+          #set par(leading: 11.5pt, justify: false)
+          #text(font: font-khmer-body, size: 9.2pt, fill: c-paper.transparentize(8%))[#intro]
+        ]
+
+        #if index-left.len() > 0 or index-right.len() > 0 [
+          #v(8mm)
+          #line(length: 100%, stroke: 0.4pt + c-white.transparentize(80%))
+          #v(5mm)
+          #if index-title != none [
+            #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand)[#index-title]
+            #v(3.5mm)
+          ]
+          #grid(
+            columns: (82mm, 82mm),
+            gutter: 4mm,
+            stack(
+              spacing: 2.8mm,
+              ..index-left,
+            ),
+            stack(
+              spacing: 2.8mm,
+              ..index-right,
+            ),
+          )
+        ]
+      ]
+    ]
+
+    // Folio Footer
+    #place(bottom + left, dx: 22mm, dy: -16mm)[
+      #text(font: font-khmer-body, size: 7.2pt, fill: c-sand)[#if folio != none { folio } else { [ជំពូក #num · ទំព័របើក] }]
     ]
   ]
 
-  // Page 2: Right Hero Photo Spread Page with Brand Teal Gradient
+  // Page 2: Right Hero Photo Spread Page (Deep Teal Editorial Framing)
   if hero-image != none [
     #page(
       paper: "a4",
@@ -76,22 +127,249 @@
       footer: none,
       fill: c-teal,
     )[
-      #place(top + left, rect(width: 100%, height: 100%, fill: c-teal))
-      #place(top + left, image(hero-image, width: 100%, height: 100%, fit: "cover"))
-      #if apply-gradient [
-        #place(top + left, rect(
+      #place(top + left)[
+        #block(width: 100%, height: 100%, clip: true)[
+          #image(hero-image, width: 100%, height: 100%, fit: "cover")
+        ]
+      ]
+      // Multi-stop Calibrated Editorial Scrim
+      #place(top + left)[
+        #rect(
           width: 100%,
           height: 100%,
           fill: gradient.linear(
-            c-teal.transparentize(70%),
-            c-teal.transparentize(50%),
-            c-teal.transparentize(15%),
+            (c-teal-dark.transparentize(35%), 0%),
+            (c-teal-dark.transparentize(85%), 30%),
+            (c-teal-dark.transparentize(78%), 65%),
+            (c-teal-dark.transparentize(10%), 88%),
+            (c-teal-dark, 100%),
             angle: 90deg,
           )
-        ))
+        )
+      ]
+      #if hero-kicker != none [
+        #place(top + right, dx: -22mm, dy: 18mm)[
+          #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-sand)[#hero-kicker]
+        ]
+      ]
+      #place(bottom + left, dx: 22mm, dy: -22mm)[
+        #block(width: 166mm)[
+          #line(length: 32mm, stroke: 2pt + c-sand)
+          #v(4mm)
+          #if hero-title != none [
+            #text(font: font-khmer-display, size: 20pt, weight: "bold", fill: c-white)[#hero-title]
+            #v(3mm)
+          ]
+          #if hero-caption != none [
+            #set par(leading: 9pt, justify: false)
+            #text(font: font-khmer-body, size: 8.8pt, fill: c-sand-light)[#hero-caption]
+          ]
+        ]
       ]
     ]
   ]
+}
+
+// ------------------------------------------------------------------------------
+// CHAPTER OPENER — OPTION B: ASYMMETRICAL HORIZON / DUAL-TONE (PAPER CREAM & TEAL)
+// ------------------------------------------------------------------------------
+#let chapter-opener-b(
+  num: "០២",
+  title: "",
+  kicker-en: none,
+  kicker-kh: "ជំពូក ០២ · រដូវកាលទី ១",
+  intro: none,
+  metrics: (), // list of (value, unit, desc)
+  hero-image: none,
+  hero-kicker: none,
+  hero-title: none,
+  hero-caption: none,
+  label-id: none,
+  folio: none,
+) = {
+  // Page 1: Left Opener Verso (Clean Paper Cream with Watermark)
+  page(
+    paper: "a4",
+    margin: (top: 0mm, bottom: 0mm, left: 0mm, right: 0mm),
+    header: none,
+    footer: none,
+    fill: c-paper,
+  )[
+    #place(top + left, rect(width: 100%, height: 100%, fill: c-paper))
+    #if label-id != none [
+      #metadata(title) #label(label-id)
+    ]
+    // Watermark Sculptural Numeral in background
+    #place(top + right, dx: -18mm, dy: 35mm)[
+      #text(font: font-khmer-display, size: 125pt, weight: "bold", fill: c-sand.transparentize(84%))[#num]
+    ]
+
+    // Top Running Header
+    #place(top + left, dx: 22mm, dy: 18mm)[
+      #block(width: 166mm)[
+        #grid(
+          columns: (1fr, auto),
+          align: horizon,
+          text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-teal)[#if kicker-kh != none { kicker-kh } else { "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ" }],
+          text(font: font-khmer-body, size: 7.5pt, fill: c-sand-dark)[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ],
+        )
+        #v(2.5mm)
+        #line(length: 100%, stroke: 0.8pt + c-sand)
+      ]
+    ]
+
+    // Main Content Block
+    #place(top + left, dx: 22mm, dy: 44mm)[
+      #block(width: 166mm)[
+        #text(font: font-khmer-display, size: 13pt, weight: "bold", fill: c-sand-dark)[ជំពូក #num]
+        #v(1.5mm)
+        #line(length: 36mm, stroke: 2pt + c-sand)
+        #v(5mm)
+        #set par(leading: 18pt, justify: false)
+        #text(font: font-khmer-display, size: 26pt, weight: "bold", fill: c-teal)[#title]
+        
+        #if intro != none [
+          #v(6mm)
+          #block(
+            stroke: (left: 2.5pt + c-sand),
+            inset: (left: 4.5mm),
+          )[
+            #set par(leading: 11pt, justify: false)
+            #text(font: font-khmer-body, size: 9pt, fill: c-charcoal)[#intro]
+          ]
+        ]
+
+        #if metrics.len() > 0 [
+          #v(10mm)
+          #line(length: 100%, stroke: 0.5pt + c-sand.transparentize(50%))
+          #v(8mm)
+          #grid(
+            columns: metrics.map(_ => 1fr),
+            gutter: 4mm,
+            ..metrics.map(m => [
+              #text(font: font-khmer-display, size: 20pt, weight: "bold", fill: c-teal)[#m.at(0)]#if m.len() > 1 and m.at(1) != none and m.at(1) != "" [#text(font: font-khmer-body, size: 8pt, fill: c-sand-dark)[ #m.at(1)]]\
+              #v(1.5mm)
+              #set par(leading: 7.2pt, justify: false)
+              #text(font: font-khmer-body, size: 7.8pt, fill: c-muted)[#m.at(2)]
+            ])
+          )
+        ]
+      ]
+    ]
+
+    // Bottom Folio
+    #place(bottom + left, dx: 22mm, dy: -16mm)[
+      #text(font: font-khmer-body, size: 7.2pt, fill: c-muted)[#if folio != none { folio } else { [មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក #num] }]
+    ]
+  ]
+
+  // Page 2: Right Hero Photo Spread Page (Deep Teal Editorial Framing)
+  if hero-image != none [
+    #page(
+      paper: "a4",
+      margin: (top: 0mm, bottom: 0mm, left: 0mm, right: 0mm),
+      header: none,
+      footer: none,
+      fill: c-teal,
+    )[
+      #place(top + left)[
+        #block(width: 100%, height: 100%, clip: true)[
+          #image(hero-image, width: 100%, height: 100%, fit: "cover")
+        ]
+      ]
+      #place(top + left)[
+        #rect(
+          width: 100%,
+          height: 100%,
+          fill: gradient.linear(
+            (c-teal.transparentize(40%), 0%),
+            (c-teal.transparentize(85%), 35%),
+            (c-teal.transparentize(70%), 65%),
+            (c-teal.transparentize(15%), 88%),
+            (c-teal, 100%),
+            angle: 90deg,
+          )
+        )
+      ]
+      #if hero-kicker != none [
+        #place(top + right, dx: -22mm, dy: 18mm)[
+          #text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-white.transparentize(20%))[#hero-kicker]
+        ]
+      ]
+      #place(bottom + left, dx: 22mm, dy: -22mm)[
+        #block(width: 166mm)[
+          #rect(width: 28mm, height: 3pt, fill: c-sand)
+          #v(4mm)
+          #if hero-title != none [
+            #text(font: font-khmer-display, size: 21pt, weight: "bold", fill: c-white)[#hero-title]
+            #v(2.5mm)
+          ]
+          #if hero-caption != none [
+            #set par(leading: 9pt, justify: false)
+            #text(font: font-khmer-body, size: 8.8pt, fill: c-paper.transparentize(15%))[#hero-caption]
+          ]
+        ]
+      ]
+    ]
+  ]
+}
+
+// Universal Dispatcher (Defaults to Option A or switches based on variant)
+#let chapter-opener(
+  num: "០១",
+  title: "",
+  hero-image: none,
+  apply-gradient: true,
+  label-id: none,
+  variant: "a",
+  kicker-en: none,
+  kicker-kh: none,
+  intro: none,
+  index-title: none,
+  index-left: (),
+  index-right: (),
+  metrics: (),
+  hero-kicker: none,
+  hero-title: none,
+  hero-caption: none,
+  folio: none,
+  latin-num: none, // backwards compatibility
+  subtitle: none,  // backwards compatibility
+  kicker: none,    // backwards compatibility
+) = {
+  if variant == "b" {
+    chapter-opener-b(
+      num: num,
+      title: title,
+      kicker-en: if kicker-en != none { kicker-en } else { "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ទិដ្ឋភាពទូទៅនៃយុទ្ធសាស្ត្រ" },
+      kicker-kh: if kicker-kh != none { kicker-kh } else { [ជំពូក #num · រដូវកាលទី ១] },
+      intro: intro,
+      metrics: metrics,
+      hero-image: hero-image,
+      hero-kicker: hero-kicker,
+      hero-title: hero-title,
+      hero-caption: hero-caption,
+      label-id: label-id,
+      folio: folio,
+    )
+  } else {
+    chapter-opener-a(
+      num: num,
+      title: title,
+      kicker-en: if kicker-en != none { kicker-en } else { "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ប្រព័ន្ធអេកូឡូស៊ីខេត្ត" },
+      kicker-kh: if kicker-kh != none { kicker-kh } else { [មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក #num] },
+      intro: intro,
+      index-title: index-title,
+      index-left: index-left,
+      index-right: index-right,
+      hero-image: hero-image,
+      hero-kicker: hero-kicker,
+      hero-title: hero-title,
+      hero-caption: hero-caption,
+      label-id: label-id,
+      folio: folio,
+    )
+  }
 }
 
 // ------------------------------------------------------------------------------
@@ -159,7 +437,7 @@
       #rect(width: 24mm, height: 4.5mm, radius: 2.2pt, fill: accent-color)
 
       #v(8mm)
-      #set par(leading: 8pt, justify: true)
+      #set par(leading: 8pt, justify: false)
       #text(
         font: font-khmer-body,
         size: 10pt,
@@ -190,7 +468,7 @@
 
     // Secondary Narrative / Mission Kicker
     #place(bottom + right, dx: -28mm, dy: -125mm, block(width: 105mm)[
-      #set par(leading: 7.2pt, justify: true)
+      #set par(leading: 7.2pt, justify: false)
       #text(
         font: font-khmer-display,
         size: 11.5pt,
@@ -228,9 +506,7 @@
       gutter: 3mm,
       align: horizon,
       if num != none [
-        #rect(fill: c-teal, inset: (x: 2.5mm, y: 1.5mm), radius: 2pt)[
-          #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-white)[#num]
-        ]
+        #text(font: font-khmer-display, size: 14pt, weight: "bold", fill: c-sand-dark)[#num]
       ],
       [
         #text(font: font-khmer-display, size: 12.5pt, weight: "bold", fill: c-teal)[#title]
@@ -254,27 +530,18 @@
   variant: "default", // "default", "primary"
 ) = {
   let is-primary = variant == "primary"
-  let bg = if fill-bg != none { fill-bg } else if is-primary { c-teal } else { c-paper }
-  let border = if is-primary { none } else { 0.5pt + c-sand.transparentize(30%) }
-  let num-fill = if is-primary { c-sand } else { c-teal }
-  let label-fill = if is-primary { c-white } else { c-teal.lighten(15%) }
-  let en-fill = if is-primary { c-sand-light } else { c-muted }
-
-  rect(
+  let num-fill = if is-primary { c-sand-dark } else { c-teal }
+  block(
     width: 100%,
-    fill: bg,
-    stroke: border,
-    radius: 3.5pt,
-    inset: (x: 2mm, y: 3.2mm),
+    stroke: (top: 1.2pt + c-sand),
+    inset: (top: 3mm, bottom: 2mm),
   )[
-    #align(center + horizon)[
-      #text(font: font-khmer-display, size: 14pt, weight: "bold", fill: num-fill)[#num]\
-      #v(0.8mm)
-      #text(font: font-khmer-display, size: 7.6pt, weight: "bold", fill: label-fill)[#label-km]
+    #text(font: font-khmer-display, size: 22pt, weight: "bold", fill: num-fill)[#num]
+    #v(1mm)
+    #text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-teal)[#label-km]
       #if label-en != none [
-        \ #text(font: font-sans, size: 6pt, fill: en-fill)[#upper(label-en)]
+        \ #text(font: font-sans, size: 6pt, fill: c-muted)[#upper(label-en)]
       ]
-    ]
   ]
 }
 
@@ -303,16 +570,14 @@
           #text(font: font-khmer-display, size: 9.5pt, weight: "bold", fill: c-teal)[#title]
         ],
         if badge != none [
-          #rect(fill: border-color, inset: (x: 2mm, y: 1mm), radius: 2pt)[
-            #text(font: font-sans, size: 6.5pt, weight: "bold", fill: c-white)[#badge]
-          ]
+          #text(font: font-sans, size: 7pt, weight: "bold", fill: border-color)[#badge]
         ]
       )
       #v(1.5mm)
       #line(length: 100%, stroke: 0.5pt + c-line)
       #v(2mm)
     ]
-    #set par(leading: 6.8pt, justify: true)
+    #set par(leading: 6.8pt, justify: false)
     #text(font: font-khmer-body, size: 8.8pt, fill: c-charcoal)[#body-content]
   ]
   v(2mm)
@@ -332,12 +597,10 @@
     gutter: 3.5mm,
     align: top,
     [
-      #rect(
-        fill: tag-color,
-        radius: 2pt,
-        inset: (x: 2.8mm, y: 1.4mm),
-      )[
-        #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-white)[#tag]
+      #block(width: 18mm)[
+        #text(font: font-khmer-display, size: 10pt, weight: "bold", fill: tag-color)[#tag]
+        #v(1mm)
+        #line(length: 12mm, stroke: 1.2pt + c-sand)
       ]
     ],
     [
@@ -493,14 +756,12 @@
 // ------------------------------------------------------------------------------
 #let documentary-photo(path, caption: none, height: 60mm) = {
   v(2.5mm)
-  box(
+  block(
     width: 100%,
     height: height,
-    radius: 3pt,
-    stroke: 0.6pt + c-sand.lighten(20%),
     clip: true,
   )[
-    #image(path, width: 100%, height: 100%, fit: "cover")
+    #place(top + center)[#image(path, width: 100%, height: 100%, fit: "cover")]
   ]
   if caption != none [
     #v(1.8mm)
@@ -545,6 +806,130 @@
 // ------------------------------------------------------------------------------
 // 6. SME PROFILE CARD (Chapter 3) — DYNAMIC EDITORIAL VARIANTS
 // ------------------------------------------------------------------------------
+// APPROVED INTERIOR SYSTEM — OPEN DIAGRAMS AND DATA STORIES
+#let open-stat(value, label, accent: c-teal) = {
+  block(width: 100%, stroke: (top: 1.2pt + c-sand), inset: (top: 3mm, bottom: 2mm))[
+    #text(font: font-khmer-display, size: 24pt, weight: "bold", fill: accent)[#value]
+    #v(1mm)
+    #set par(justify: false)
+    #text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[#label]
+  ]
+}
+
+#let proportion-bar(left, right, left-label: none, right-label: none) = {
+  grid(
+    columns: (left * 1fr, right * 1fr),
+    gutter: 0pt,
+    block(height: 5mm, fill: c-teal),
+    block(height: 5mm, fill: c-sand),
+  )
+  if left-label != none or right-label != none [
+    #v(1.5mm)
+    #grid(
+      columns: (1fr, 1fr),
+      text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-teal)[#left-label],
+      align(right)[#text(font: font-khmer-display, size: 8pt, weight: "bold", fill: c-sand-dark)[#right-label]],
+    )
+  ]
+}
+
+#let minimal-bar-chart(values, labels: (), highlights: ()) = {
+  let peak = if values.len() == 0 { 1 } else { calc.max(..values) }
+  grid(
+    columns: values.map(_ => 1fr),
+    gutter: 3mm,
+    align: bottom,
+    ..values.enumerate().map(pair => {
+      let i = pair.first()
+      let value = pair.last()
+      let bar-color = if highlights.contains(i) { c-sand } else { c-teal }
+      let bar-height = if peak == 0 { 2mm } else { 12mm + (value / peak) * 30mm }
+      align(center + bottom)[
+        #text(font: font-khmer-display, size: 7pt, weight: "bold", fill: bar-color)[#value]
+        #v(1mm)
+        #block(width: 8mm, height: bar-height, fill: bar-color)
+        #v(1.5mm)
+        #if i < labels.len() [#text(font: font-khmer-body, size: 6.5pt, fill: c-muted)[#labels.at(i)]]
+      ]
+    }),
+  )
+  line(length: 100%, stroke: 0.5pt + c-line)
+}
+
+#let relationship-diagram(center-title, nodes, note: none) = {
+  let node(idx) = if idx < nodes.len() { nodes.at(idx) } else { (num: "", title: []) }
+  let open-node(item) = align(center)[
+    #circle(radius: 5mm, fill: c-sand)[
+      #align(center + horizon)[#text(font: font-khmer-display, size: 7.5pt, weight: "bold", fill: c-white)[#item.num]]
+    ]
+    #v(1.5mm)
+    #set par(justify: false, leading: 5.5pt)
+    #text(font: font-khmer-body, size: 7.5pt, fill: c-charcoal)[#item.title]
+  ]
+  block(width: 100%)[
+    #grid(columns: (1fr, 1fr), gutter: 30mm, open-node(node(0)), open-node(node(1)))
+    #v(-3mm)
+    #align(center)[
+      #circle(radius: 23mm, fill: c-teal, stroke: 1.2pt + c-sand)[
+        #align(center + horizon)[
+          #block(width: 36mm)[
+            #set par(justify: false, leading: 7pt)
+            #align(center)[#text(font: font-khmer-display, size: 9pt, weight: "bold", fill: c-white)[#center-title]]
+          ]
+        ]
+      ]
+    ]
+    #v(-3mm)
+    #grid(columns: (1fr, 1fr), gutter: 30mm, open-node(node(2)), open-node(node(3)))
+    #if note != none [
+      #v(4mm)
+      #block(stroke: (left: 1.5pt + c-sand), inset: (left: 3mm))[
+        #set par(justify: false)
+        #text(font: font-khmer-body, size: 7.5pt, fill: c-muted)[#note]
+      ]
+    ]
+  ]
+}
+
+#let data-story(
+  title,
+  primary-value,
+  primary-label,
+  comparison: none,
+  values: (),
+  labels: (),
+  highlights: (),
+  note: none,
+) = {
+  block(width: 100%)[
+    #text(font: font-khmer-display, size: 13pt, weight: "bold", fill: c-teal)[#title]
+    #v(2mm)
+    #line(length: 100%, stroke: 1pt + c-sand)
+    #v(5mm)
+    #open-stat(primary-value, primary-label)
+    #if comparison != none [
+      #v(4mm)
+      #proportion-bar(
+        comparison.left,
+        comparison.right,
+        left-label: comparison.at("left-label", default: none),
+        right-label: comparison.at("right-label", default: none),
+      )
+    ]
+    #if values.len() > 0 [
+      #v(6mm)
+      #minimal-bar-chart(values, labels: labels, highlights: highlights)
+    ]
+    #if note != none [
+      #v(4mm)
+      #block(stroke: (left: 1.5pt + c-sand), inset: (left: 3mm))[
+        #set par(justify: false)
+        #text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[#note]
+      ]
+    ]
+  ]
+}
+
 #let sme-profile(
   num: "០១",
   founder-name: "",
@@ -552,142 +937,77 @@
   photo-path: none,
   body-paras: (),
   sector: "កសិកម្ម និងកែច្នៃ",
-  layout: "left", // "left", "right", "banner", "spotlight"
+  layout: "left", // "left", "right"
   award: none, // e.g. "ជ័យលាភីលេខ ១"
   innovation-title: "ដំណោះស្រាយនវានុវត្តន៍៖",
 ) = {
-  v(1.5mm)
+  let accent = if layout == "right" { c-sand-dark } else { c-teal }
 
-  let badge-block = [
-    #if award != none [
-      #rect(fill: c-sand-dark, inset: (x: 2mm, y: 0.9mm), radius: 2pt)[
-        #grid(
-          columns: (auto, auto),
-          gutter: 1.2mm,
-          align: horizon,
-          lucide("award", color: c-white, size: 7.5pt),
-          text(font: font-khmer-display, size: 6.5pt, weight: "bold", fill: c-white)[#award],
-        )
+  let portrait-col = [
+    // Approved Swiss Minimalist Studio Arch (v3-03b — ZERO bottom stroke, clean paper arch)
+    #align(center)[
+      #block(
+        width: 46mm,
+        height: 54mm,
+        radius: (top: 23mm, bottom: 0pt),
+        fill: c-paper,
+        clip: true,
+      )[
+        #if photo-path != none [
+          #align(bottom + center)[
+            #image(photo-path, height: 52mm, fit: "contain")
+          ]
+        ]
       ]
-      #h(1.5mm)
-    ]
-    #rect(fill: c-teal.lighten(15%), inset: (x: 2mm, y: 0.9mm), radius: 2pt)[
-      #text(font: font-khmer-body, size: 6.5pt, weight: "bold", fill: c-white)[#sector]
+      #v(2.2mm)
+      #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-teal)[#founder-name]
+      #v(0.8mm)
+      #set par(leading: 5.5pt, justify: false)
+      #text(font: font-khmer-body, size: 6.6pt, fill: c-muted)[#sector]
     ]
   ]
 
-  let photo-box(w: 38mm, h: 48mm) = [
-    #if photo-path != none [
-      #box(
-        width: w,
-        height: h,
-        stroke: 0.8pt + c-sand,
-        radius: 3pt,
-        clip: true,
-      )[
-        #image(photo-path, width: w, height: h, fit: "cover")
-      ]
-    ] else [
-      #rect(
-        width: w,
-        height: h,
-        fill: c-line,
-        radius: 3pt,
-      )
+  let text-col = [
+    // Approved Swiss Minimalist Header (v3-03b — ZERO underline, sculptural gold numeral)
+    #grid(
+      columns: (auto, 1fr),
+      gutter: 3.5mm,
+      align: horizon,
+      text(font: font-khmer-display, size: 19pt, weight: "bold", fill: c-sand)[#num],
+      [
+        #if award != none [
+          #text(font: font-khmer-display, size: 6.8pt, weight: "bold", fill: c-sand-dark)[★ #award]\
+        ]
+        #set par(leading: 8.5pt, justify: false)
+        #text(font: font-khmer-display, size: 11pt, weight: "bold", fill: c-teal)[#enterprise-name]
+      ],
+    )
+    #v(2.5mm)
+    #if body-paras.len() >= 1 [
+      #set par(leading: 7.4pt, justify: false)
+      #text(font: font-khmer-body, size: 7.6pt, fill: c-charcoal)[#body-paras.at(0)]
     ]
-    #v(0.8mm)
-    #align(center)[
-      #text(font: font-sans, size: 5.6pt, weight: "bold", fill: c-muted, tracking: 0.08em)[SME #num · INNOLAB]
+    #if body-paras.len() >= 2 [
+      #v(2.8mm)
+      // Approved Innovation Solution Box (v3-03b — ZERO left bar! Paper Cream field with gold title)
+      #block(
+        width: 100%,
+        fill: c-paper,
+        inset: (x: 4.5mm, y: 3.5mm),
+      )[
+        #text(font: font-khmer-display, size: 7.8pt, weight: "bold", fill: c-sand-dark)[#innovation-title]
+        #v(1.4mm)
+        #set par(leading: 7.2pt, justify: false)
+        #text(font: font-khmer-body, size: 7.4pt, fill: c-charcoal)[#body-paras.at(1)]
+      ]
     ]
   ]
 
   block(width: 100%)[
-    #grid(
-      columns: (1fr, auto),
-      align: horizon,
-      [
-        #grid(
-          columns: (auto, 1fr),
-          gutter: 2.5mm,
-          align: horizon,
-          [
-            #rect(fill: c-teal, radius: 2pt, inset: (x: 2.2mm, y: 1.2mm))[
-              #text(font: font-sans, size: 6.8pt, weight: "bold", fill: c-white)[#num]
-            ]
-          ],
-          [
-            #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-teal)[#founder-name]
-            #h(2mm)
-            #text(font: font-khmer-display, size: 8.5pt, weight: "bold", fill: c-sand-dark)[#enterprise-name]
-          ]
-        )
-      ],
-      badge-block
-    )
-    #v(1mm)
-    #line(length: 100%, stroke: 0.4pt + c-sand.lighten(30%))
-    #v(2mm)
-
     #if layout == "right" [
-      #grid(
-        columns: (1fr, 38mm),
-        gutter: 5mm,
-        align: top,
-        [
-          #set par(leading: 5.8pt, justify: false)
-          #if body-paras.len() >= 1 [
-            #text(font: font-khmer-body, size: 7.9pt, fill: c-charcoal)[#body-paras.at(0)]
-          ]
-          #if body-paras.len() >= 2 [
-            #v(1.5mm)
-            #rect(
-              width: 100%,
-              fill: c-paper.lighten(30%),
-              stroke: (left: 2.5pt + c-sand),
-              radius: (right: 2pt),
-              inset: (x: 3mm, y: 2mm),
-            )[
-              #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-sand-dark)[#innovation-title]\
-              #v(0.3mm)
-              #set par(leading: 5.6pt, justify: false)
-              #text(font: font-khmer-body, size: 7.6pt, fill: c-charcoal)[#body-paras.at(1)]
-            ]
-          ]
-        ],
-        [
-          #photo-box(w: 38mm, h: 48mm)
-        ]
-      )
+      #grid(columns: (1fr, 48mm), gutter: 7mm, align: top, text-col, portrait-col)
     ] else [
-      #grid(
-        columns: (38mm, 1fr),
-        gutter: 5mm,
-        align: top,
-        [
-          #photo-box(w: 38mm, h: 48mm)
-        ],
-        [
-          #set par(leading: 5.8pt, justify: false)
-          #if body-paras.len() >= 1 [
-            #text(font: font-khmer-body, size: 7.9pt, fill: c-charcoal)[#body-paras.at(0)]
-          ]
-          #if body-paras.len() >= 2 [
-            #v(1.5mm)
-            #rect(
-              width: 100%,
-              fill: c-paper.lighten(30%),
-              stroke: (left: 2.5pt + c-teal),
-              radius: (right: 2pt),
-              inset: (x: 3mm, y: 2mm),
-            )[
-              #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-teal)[#innovation-title]\
-              #v(0.3mm)
-              #set par(leading: 5.6pt, justify: false)
-              #text(font: font-khmer-body, size: 7.6pt, fill: c-charcoal)[#body-paras.at(1)]
-            ]
-          ]
-        ]
-      )
+      #grid(columns: (48mm, 1fr), gutter: 7mm, align: top, portrait-col, text-col)
     ]
   ]
   v(3mm)
@@ -797,13 +1117,13 @@
           #v(2.5mm)
           #line(length: 100%, stroke: 0.4pt + c-line)
           #v(2mm)
-          #text(font: font-sans, size: 6.8pt, weight: "bold", fill: c-muted)[ENTERPRISE (EN)]\
+          #text(font: font-khmer-body, size: 6.8pt, weight: "bold", fill: c-muted)[ឈ្មោះជាឡាតាំង]\
           #v(0.6mm)
           #text(font: font-sans, size: 8.5pt, weight: "bold", fill: c-charcoal)[#enterprise-en]
         ]
         #v(3mm)
         #rect(fill: c-paper, radius: 2pt, inset: (x: 3mm, y: 1.8mm))[
-          #text(font: font-sans, size: 6.5pt, weight: "bold", fill: c-teal)[INNOLAB KAMPONG THOM · COHORT 1 FINALIST]
+          #text(font: font-khmer-body, size: 6.5pt, weight: "bold", fill: c-teal)[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជ័យលាភីរដូវកាលទី ១]
         ]
       ]
     )
@@ -874,7 +1194,7 @@
     // 2. Running headers
     #place(top + left, dx: 16mm, dy: 13mm)[
       #text(font: font-khmer-display, size: 7.2pt, weight: "bold", fill: c-teal)[
-        INNOLAB KAMPONG THOM · របាយការណ៍គម្រោង
+        មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · របាយការណ៍គម្រោង
       ]
     ]
     #place(top + right, dx: -16mm, dy: 13mm)[
@@ -1021,12 +1341,7 @@
     #if layout-mode == "stacked" [
       #if image-path != none [
         #align(center)[
-          #rect(
-            fill: c-white,
-            stroke: 0.5pt + c-line,
-            radius: 3pt,
-            inset: 2.5mm,
-          )[
+          #block(width: 100%)[
             #image(image-path, width: 92%, fit: "contain")
           ]
         ]
@@ -1038,7 +1353,7 @@
       ]
       #if analysis-paras.len() > 0 [
         #v(2.5mm)
-        #set par(leading: 6.8pt, justify: true)
+        #set par(leading: 6.8pt, justify: false)
         #for p in analysis-paras [
           #text(font: font-khmer-body, size: 8.8pt, fill: c-charcoal)[#p]
           #v(1.8mm)
@@ -1051,12 +1366,7 @@
         align: top,
         [
           #if image-path != none [
-            #rect(
-              fill: c-white,
-              stroke: 0.5pt + c-line,
-              radius: 3pt,
-              inset: 2mm,
-            )[
+            #block(width: 100%)[
               #image(image-path, width: 100%, fit: "contain")
             ]
             #v(1.5mm)
@@ -1067,7 +1377,7 @@
           ]
         ],
         [
-          #set par(leading: 6.8pt, justify: true)
+          #set par(leading: 6.8pt, justify: false)
           #for p in analysis-paras [
             #text(font: font-khmer-body, size: 8.8pt, fill: c-charcoal)[#p]
             #v(1.8mm)
@@ -1255,7 +1565,7 @@
           #v(3mm)
           #text(font: font-khmer-display, size: 12.5pt, weight: "bold", fill: if col1-is-teal { c-white } else { c-teal })[#item-col1.title]
           #v(3.5mm)
-          #set par(leading: 6.8pt, justify: true)
+          #set par(leading: 6.8pt, justify: false)
           #text(font: font-khmer-body, size: 8.8pt, fill: if col1-is-teal { c-white.transparentize(12%) } else { c-charcoal })[#item-col1.body]
         ]
       ]
@@ -1282,7 +1592,7 @@
           #v(3mm)
           #text(font: font-khmer-display, size: 12.5pt, weight: "bold", fill: if col1-is-teal { c-white } else { c-teal })[#item-col1.title]
           #v(3.5mm)
-          #set par(leading: 6.8pt, justify: true)
+          #set par(leading: 6.8pt, justify: false)
           #text(font: font-khmer-body, size: 8.8pt, fill: if col1-is-teal { c-white.transparentize(12%) } else { c-charcoal })[#item-col1.body]
         ]
       ]
@@ -1305,7 +1615,7 @@
           #v(3mm)
           #text(font: font-khmer-display, size: 12.5pt, weight: "bold", fill: if col2-is-teal { c-white } else { c-teal })[#item-col2.title]
           #v(3.5mm)
-          #set par(leading: 6.8pt, justify: true)
+          #set par(leading: 6.8pt, justify: false)
           #text(font: font-khmer-body, size: 8.8pt, fill: if col2-is-teal { c-white.transparentize(12%) } else { c-charcoal })[#item-col2.body]
         ]
       ]
@@ -1332,7 +1642,7 @@
           #v(3mm)
           #text(font: font-khmer-display, size: 12.5pt, weight: "bold", fill: if col2-is-teal { c-white } else { c-teal })[#item-col2.title]
           #v(3.5mm)
-          #set par(leading: 6.8pt, justify: true)
+          #set par(leading: 6.8pt, justify: false)
           #text(font: font-khmer-body, size: 8.8pt, fill: if col2-is-teal { c-white.transparentize(12%) } else { c-charcoal })[#item-col2.body]
         ]
       ]
@@ -1435,7 +1745,7 @@
     num: "០៤",
     title: [សិប្បកម្មកែច្នៃ & ចក្រា],
     enterprises: [
-      - សម្បុកកំប្លោក (Floating Creations)\
+      - សម្បុកកំប្លោក\
       - សិប្បកម្មផលិតត្រីងៀតបឹងទន្លេសាប\
       - កសិដ្ឋានចិញ្ចឹមចង្រិតសំបូរព្រៃគុក\
       - កសិដ្ឋានចិញ្ចឹមមាន់ និងកែច្នៃស៊ុតមាន់ធម្មជាតិ
@@ -1488,7 +1798,7 @@
       #v(6.5mm)
       
       #block(width: 170mm)[
-        #set par(leading: 7pt, justify: true)
+        #set par(leading: 7pt, justify: false)
         #text(font: font-khmer-body, size: 9.2pt, fill: c-charcoal)[#desc]
       ]
       
@@ -1680,7 +1990,7 @@
     
     #place(top + left, dx: margin-outer + col-w + gutter, dy: margin-top)[
       #block(width: col-w, height: 102mm)[
-        #set par(leading: 7pt, justify: true)
+        #set par(leading: 7pt, justify: false)
         #text(font: font-khmer-body, size: 9.2pt, fill: c-charcoal)[#left-top-text]
       ]
     ]
@@ -1695,7 +2005,7 @@
       )[
         #text(font: font-khmer-display, size: 11.5pt, weight: "bold", fill: c-sand)[#left-dark-title]\
         #v(3mm)
-        #set par(leading: 6.8pt, justify: true)
+        #set par(leading: 6.8pt, justify: false)
         #text(font: font-khmer-body, size: 8.8pt, fill: c-white.transparentize(10%))[#left-dark-text]
       ]
     ]
@@ -1726,7 +2036,7 @@
         #v(5mm)
         #line(length: 30mm, stroke: 2pt + c-sand)
         #v(5mm)
-        #set par(leading: 7.2pt, justify: true)
+        #set par(leading: 7.2pt, justify: false)
         #text(font: font-khmer-body, size: 9.2pt, fill: c-charcoal)[#right-body-text]
       ]
     ]
@@ -1744,7 +2054,7 @@
           #v(1.5mm)
           #text(font: font-khmer-display, size: 10pt, weight: "bold", fill: c-white)[#right-stat-label]
           #v(2.5mm)
-          #set par(leading: 5.8pt, justify: true)
+          #set par(leading: 5.8pt, justify: false)
           #text(font: font-khmer-body, size: 8pt, fill: c-white.transparentize(15%))[#right-stat-desc]
         ]
       ]
@@ -1828,7 +2138,7 @@
         radius: 2pt,
         inset: (x: 6.5mm, y: 8mm),
       )[
-        #set par(leading: 5.8pt, justify: true)
+          #set par(leading: 5.8pt, justify: false)
         #text(font: font-khmer-body, size: 8.0pt, fill: c-white.transparentize(10%))[#left-dark-text]
       ]
     ]
@@ -1902,7 +2212,7 @@
         inset: (x: 10mm, y: 7mm),
       )[
         #align(horizon)[
-          #set par(leading: 7pt, justify: true)
+          #set par(leading: 7pt, justify: false)
           #text(font: font-khmer-body, size: 9pt, fill: c-white.transparentize(12%))[#bottom-banner-text]
         ]
       ]
@@ -1935,7 +2245,7 @@
   client-name: "សហគ្រាសធុនតូច និងមធ្យម ២០ ក្នុងខេត្តកំពង់ធំ",
   objective-title: "គោលបំណងនៃគម្រោង ៖",
   objective-body: [
-    គម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ មានគោលបំណងចម្បងក្នុងការជួយពង្រឹងសមត្ថភាពសហគ្រិនក្នុងស្រុក តាមរយៈការផ្ទេរចំណេះដឹងនវានុវត្តន៍ ការរៀបចំគំរូអាជីវកម្ម (Business Model Canvas) និងការស្វែងយល់ស៊ីជម្រៅពីដំណើរអតិថិជន (Customer Journey)។
+    គម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ មានគោលបំណងចម្បងក្នុងការជួយពង្រឹងសមត្ថភាពសហគ្រិនក្នុងស្រុក តាមរយៈការផ្ទេរចំណេះដឹងនវានុវត្តន៍ ការរៀបចំគំរូអាជីវកម្ម និងការស្វែងយល់ស៊ីជម្រៅពីដំណើរអតិថិជន។
 
     គោលដៅយុទ្ធសាស្ត្រគឺការប្រែក្លាយកសិផល និងធនធានធម្មជាតិក្នុងខេត្តឱ្យទៅជាផលិតផលដែលមានតម្លៃបន្ថែមខ្ពស់ ព្រមទាំងកសាងបណ្តាញសហគមន៍សហគ្រិនដែលចេះសហការ និងរីកចម្រើនប្រកបដោយចីរភាព។
   ],
@@ -2035,7 +2345,7 @@
         )[
           #text(font: font-khmer-display, size: 9pt, weight: "bold", fill: c-teal)[#objective-title]
           #v(3mm)
-          #set par(leading: 5.8pt, justify: true)
+          #set par(leading: 5.8pt, justify: false)
           #text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[#objective-body]
         ]
       ],
@@ -2075,7 +2385,7 @@
       [
         #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-teal)[#headline]
         #v(2.5mm)
-        #set par(leading: 6pt, justify: true)
+        #set par(leading: 6pt, justify: false)
         #text(font: font-khmer-body, size: 8.2pt, fill: c-charcoal)[#overview-body]
       ]
     )
@@ -2167,7 +2477,7 @@
               ]
             ],
             [
-              #set par(leading: 5pt, justify: true)
+              #set par(leading: 5pt, justify: false)
               #text(font: font-khmer-body, size: 7.8pt, fill: c-charcoal)[#pt]
               #v(1.2mm)
             ]
@@ -2270,7 +2580,7 @@
         #v(1.8mm)
         #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: c-teal)[#conclusion-headline]
         #v(2mm)
-        #set par(leading: 5.8pt, justify: true)
+        #set par(leading: 5.8pt, justify: false)
         #text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[#conclusion-body]
       ],
       [
@@ -2407,7 +2717,7 @@
         #rect(width: 2.2pt, height: 26mm, fill: c-teal, radius: 1pt)
       ],
       [
-        #set par(leading: 6.8pt, justify: true)
+        #set par(leading: 6.8pt, justify: false)
         #text(font: font-khmer-body, size: 8.8pt, fill: c-charcoal)[#intro-body]
       ]
     )
@@ -2443,7 +2753,7 @@
           #v(1mm)
           #line(length: 100%, stroke: 0.5pt + c-sand.transparentize(40%))
           #v(2.5mm)
-          #set par(leading: 5.5pt, justify: true)
+          #set par(leading: 5.5pt, justify: false)
           #text(font: font-khmer-body, size: 7.8pt, fill: c-white.transparentize(10%))[#card-1-body]
         ]
       ],
@@ -2471,7 +2781,7 @@
           #v(1mm)
           #line(length: 100%, stroke: 0.5pt + rgb("#C2C8A4"))
           #v(2.5mm)
-          #set par(leading: 5.5pt, justify: true)
+          #set par(leading: 5.5pt, justify: false)
           #text(font: font-khmer-body, size: 7.8pt, fill: c-charcoal)[#card-2-body]
         ]
       ]
@@ -2509,7 +2819,7 @@
     គម្រោងនេះដំណើរការជាការអនុវត្តផ្ទាល់នៃ *យុទ្ធសាស្ត្របញ្ចកោណ ដំណាក់កាលទី១* របស់រាជរដ្ឋាភិបាលកម្ពុជា ក្រោមចក្ខុវិស័យដឹកនាំរបស់ *ឯកឧត្តម វង្សី វិស្សុត* ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ។ គោលដៅចម្បងគឺប្រែក្លាយខេត្តកំពង់ធំពីតំបន់កសិកម្មបុរាណឱ្យទៅជា «មជ្ឈមណ្ឌលកសិ-ឧស្សាហកម្ម និងនវានុវត្តន៍ឈានមុខគេ» តាមរយៈការគាំទ្រសហគ្រាសធុនតូច និងមធ្យម (SMEs)។
   ],
   body-p2: [
-    តាមរយៈកិច្ចសហការយ៉ាងជិតស្និទ្ធជាមួយ *មូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF)*, *សហគ្រិនខ្មែរ (Khmer Enterprise - KE)* និងរដ្ឋបាលខេត្តកំពង់ធំ គម្រោងបានផ្តល់នូវវគ្គបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ជំនាញ និងការបង្កើតគំរូនវានុវត្តន៍ជាក់ស្តែងដល់សហគ្រិនទាំង ២០ រូប ដែលតំណាងឱ្យ ៤ វិស័យស្នូលទូទាំង ៨ ស្រុក-ក្រុង។
+    តាមរយៈកិច្ចសហការយ៉ាងជិតស្និទ្ធជាមួយ *មូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF)*, *សហគ្រិនខ្មែរ (KE)* និងរដ្ឋបាលខេត្តកំពង់ធំ គម្រោងបានផ្តល់នូវវគ្គបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ជំនាញ និងការបង្កើតគំរូនវានុវត្តន៍ជាក់ស្តែងដល់សហគ្រិនទាំង ២០ រូប ដែលតំណាងឱ្យ ៤ វិស័យស្នូលទូទាំង ៨ ស្រុក-ក្រុង។
   ],
   stats: (
     (num: "១១១ រូប", label: "បេក្ខជនដាក់ពាក្យ", desc: "សហគ្រិនក្នុងខេត្តដាក់ពាក្យ"),
@@ -2519,20 +2829,20 @@
     (num: "៤៨ លាន", label: "ប្រាក់រង្វាន់ពូជសរុប", desc: "គាំទ្រដើមទុនពង្រីកអាជីវកម្ម"),
     (num: "១០០%", label: "អត្រានវានុវត្តន៍", desc: "បង្កើតផលិតផលថ្មីជោគជ័យ"),
   ),
-  vision-title: "ចក្ខុវិស័យ (Vision)",
+  vision-title: "ចក្ខុវិស័យ",
   vision-body: [
     ប្រែក្លាយខេត្តកំពង់ធំឱ្យទៅជាមជ្ឈមណ្ឌលកសិ-ឧស្សាហកម្ម និងសហគ្រាសនវានុវត្តន៍ឈានមុខគេនៅកម្ពុជា តាមរយៈការបំប្លែងកសិផលធម្មជាតិទៅជាទំនិញកែច្នៃដែលមានតម្លៃបន្ថែមខ្ពស់ និងមានចីរភាពសេដ្ឋកិច្ចយូរអង្វែង។
   ],
-  mission-title: "បេសកកម្ម (Mission)",
+  mission-title: "បេសកកម្ម",
   mission-points: (
     [ពង្រឹងសមត្ថភាពសហគ្រិនលើការគ្រប់គ្រង និងការច្នៃប្រឌិត],
     [ជំរុញការកែច្នៃកសិផលក្នុងស្រុកបង្កើតជាតម្លៃបន្ថែមខ្ពស់],
     [តភ្ជាប់បណ្តាញទីផ្សារទំនើប និងដៃគូយុទ្ធសាស្ត្រជាតិ],
     [បញ្ចូលបច្ចេកវិទ្យា និងការអនុវត្តសេដ្ឋកិច្ចចក្រាបៃតង],
   ),
-  core-values-title: "គុណតម្លៃស្នូល (Core Values)",
+  core-values-title: "គុណតម្លៃស្នូល",
   core-values-body: [
-    *នវានុវត្តន៍ជាក់ស្តែង (Actionable Innovation)* ផ្តោតលើដំណោះស្រាយពិត; *កិច្ចសហការជាប្រព័ន្ធ (Ecosystem Synergy)* ផ្សារភ្ជាប់រដ្ឋ ឯកជន និងដៃគូ; *ចីរភាព និងបរិយាបន្ន (Sustainability & Inclusivity)* អភិវឌ្ឍប្រកបដោយមេត្រីភាព; និង *បរិវត្តកម្មឌីជីថល (Digital Empowerment)* ប្រើបច្ចេកវិទ្យាជំរុញកំណើន។
+    *នវានុវត្តន៍ជាក់ស្តែង* ផ្តោតលើដំណោះស្រាយពិត; *កិច្ចសហការជាប្រព័ន្ធ* ផ្សារភ្ជាប់រដ្ឋ ឯកជន និងដៃគូ; *ចីរភាព និងបរិយាបន្ន* អភិវឌ្ឍប្រកបដោយមេត្រីភាព; និង *បរិវត្តកម្មឌីជីថល* ប្រើបច្ចេកវិទ្យាជំរុញកំណើន។
   ],
   brand-primary: c-teal,
   brand-accent: c-sand,
@@ -2563,7 +2873,7 @@
       column-gutter: (7mm, 7mm),
       align: (top, top, top),
       [
-        #set par(leading: 6.2pt, justify: true)
+        #set par(leading: 6.2pt, justify: false)
         #text(font: font-khmer-body, size: 8.2pt, fill: c-charcoal)[#intro-lead]
         #v(3mm)
         #box(
@@ -2584,7 +2894,7 @@
         )
       ],
       [
-        #set par(leading: 6.6pt, justify: true)
+        #set par(leading: 6.6pt, justify: false)
         #text(font: font-khmer-body, size: 8.5pt, fill: c-charcoal)[#body-p1]
         #v(3.5mm)
         #text(font: font-khmer-body, size: 8.5pt, fill: c-charcoal)[#body-p2]
@@ -2671,12 +2981,12 @@
             align: top,
             [
               #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: brand-primary)[#vision-title]              #v(2mm)
-              #set par(leading: 6.2pt, justify: true)
+        #set par(leading: 6.2pt, justify: false)
               #text(font: font-khmer-body, size: 8.2pt, fill: c-charcoal)[#vision-body]
             ],
             [
               #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: brand-primary)[#mission-title]              #v(2mm)
-              #set par(leading: 5.8pt, justify: true)
+        #set par(leading: 5.8pt, justify: false)
               #list(
                 ..mission-points.map(pt => text(font: font-khmer-body, size: 8pt, fill: c-charcoal)[#pt])
               )
@@ -2688,7 +2998,7 @@
           #v(3mm)
 
           #text(font: font-khmer-display, size: 10.5pt, weight: "bold", fill: brand-primary)[#core-values-title]          #v(1.5mm)
-          #set par(leading: 6.2pt, justify: true)
+              #set par(leading: 6.2pt, justify: false)
           #text(font: font-khmer-body, size: 8.2pt, fill: c-charcoal)[#core-values-body]
         ]
       ]

@@ -13,7 +13,7 @@ description: Typst 0.15.1 compilation standards, layout safeguards, and best pra
   ]
   ```
 - **No `block(margin: ...)`**: The `margin` parameter is not supported on `block`. Use `pad(x: ..., y: ...)[...]` or `inset: ...`.
-- **Paragraphs**: Always pass `justify: false` when styling Khmer content blocks.
+- **Paragraphs**: For Chapter 2 and later previews, use `justify: true, linebreaks: "simple"` on Khmer narrative. Keep captions and headings left aligned. Follow the [approved chapter guide](../../../docs/innolab-chapter-design.md) for the full scale.
 
 ## 2. Page Setup & Document Structure
 - **Dimensions**: Standard A4 (`210mm x 297mm`).
