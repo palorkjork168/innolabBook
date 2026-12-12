@@ -104,28 +104,9 @@
 
 #let finale-background(right: false) = {
   if right {
-    let vis = 148mm
-    place(top + left, dy: vis)[
-      #block(width: 210mm, height: 297mm - vis, clip: true, spacing: 0pt)[
-        #place(top + left, dx: -30mm, dy: 142mm - vis)[
-          #image("/assets/training/training4/final-pitch.png", width: 270mm, height: 155mm, fit: "cover")
-        ]
-      ]
+    place(top + left, dx: 16.5mm, dy: 135mm)[
+      #image("/assets/finalPitch.jpg", width: 177mm, height: 118mm, fit: "contain")
     ]
-    place(top + left, dy: vis)[
-      #rect(
-        width: 210mm,
-        height: 28mm,
-        stroke: none,
-        fill: gradient.linear(
-          angle: 90deg,
-          (c-paper, 0%),
-          (c-paper.transparentize(20%), 38%),
-          (c-paper.transparentize(100%), 100%),
-        ),
-      )
-    ]
-    photo-fade(250mm, 47mm)
   }
 }
 
@@ -438,53 +419,39 @@
 
   #v(3.5mm)
 
-  // Clean Decorated Editorial Cartography Stage (160mm x 106mm)
-  #block(width: 160mm, height: 106mm, fill: rgb("#F3F5F4"), inset: 0pt, below: 0pt)[
-    #place(top + left)[#line(length: 100%, stroke: 0.6pt + c-sand-dark.transparentize(40%))]
-    #place(bottom + left)[#line(length: 100%, stroke: 0.6pt + c-sand-dark.transparentize(40%))]
-
-    // Architectural corner crosshairs & whisper coordinate grid
-    #for (px, py) in ((4mm, 4mm), (156mm, 4mm), (4mm, 102mm), (156mm, 102mm)) {
-      place(top + left, dx: px - 1.5mm, dy: py)[#line(length: 3mm, stroke: 0.45pt + c-teal.transparentize(55%))]
-      place(top + left, dx: px, dy: py - 1.5mm)[#line(start: (0mm, 0mm), end: (0mm, 3mm), stroke: 0.45pt + c-teal.transparentize(55%))]
-    }
-    #place(top + left, dy: 53mm)[#line(length: 160mm, stroke: (paint: c-teal.transparentize(86%), thickness: 0.4pt, dash: "dotted"))]
-    #place(top + left, dx: 81mm)[#line(start: (0mm, 0mm), end: (0mm, 106mm), stroke: (paint: c-teal.transparentize(86%), thickness: 0.4pt, dash: "dotted"))]
-
-    // North Compass Rose
-    #place(top + right, dx: -5mm, dy: 4mm)[
-      #compass-rose(size: 13.5mm, color: c-sand-dark, text-color: c-teal)
-    ]
-
-    // Enlarged Centered Cambodia Map (116mm x 101.9mm)
-    #place(center + horizon)[
-      #image("/assets/aboutKampongThom/kt_map_editorial.png", width: 116mm, height: 101.9mm, fit: "contain")
-    ]
-
-    // Kampong Thom Label inside Hero Polygon
-    #place(top + left, dx: 73.5mm, dy: 43.8mm)[
-      #text(size: 8.8pt, weight: 650, fill: white)[ខេត្តកំពង់ធំ]
-    ]
-
-    // Subtle NR6 Diagonal Vector passing across Kampong Thom separating 70% North / 30% South
-    #place(top + left, dx: 64.5mm, dy: 56.5mm)[
-      #line(start: (0mm, 0mm), end: (27mm, -5mm), stroke: (paint: c-sand-light, thickness: 1.0pt, dash: "dashed"))
-    ]
-
-    // Top-Left Verified Area Badge -> Kampong Thom center
-    #place(top + left, dx: 5mm, dy: 8mm)[
-      #ring-stat("១៣,៨១៤", [គម² (ទី២ កម្ពុជា)], fill-col: c-paper, ring-col: c-teal, num-col: c-teal, size: 22.5mm, num-size: 10pt)
-    ]
-    #pin-leader((27.5mm, 20mm), (71.5mm, 40.5mm), dot-col: c-sand-dark, line-col: c-teal)
-
-    // Bottom-Left Verified NR6 Split Indicator -> NR6 dashed vector entry
-    #place(top + left, dx: 5mm, dy: 78mm)[
-      #set par(leading: 5.5pt, justify: false)
-      #text(size: 8.5pt, weight: 600, fill: c-sand-dark)[ផ្លូវជាតិលេខ ៦]
-      #linebreak()
-      #text(size: 7.4pt, fill: c-muted)[៧០% ជើង · ៣០% ត្បូង]
-    ]
-    #pin-leader((32mm, 81mm), (69.5mm, 55.5mm), dot-col: c-sand-dark, line-col: c-sand-dark)
+  // Open map composition: verified figures at left, uncluttered provincial locator at right.
+  #block(width: 160mm, height: 88mm, inset: 0pt, below: 0pt)[
+    #grid(
+      columns: (42mm, 1fr),
+      gutter: 4mm,
+      align: center,
+      [
+        #text(size: 9pt, weight: 600, fill: c-muted)[ផ្ទៃដីសរុប]
+        #v(1mm)
+        #text(size: 18pt, weight: 650, fill: c-teal)[១៣,៨១៤]
+        #linebreak()
+        #text(size: 9.2pt, fill: c-charcoal)[គម² (ទី២ កម្ពុជា)]
+        #v(4mm)
+        #line(length: 35mm, stroke: 0.45pt + c-sand-dark.transparentize(25%))
+        #v(3mm)
+        #text(size: 9.5pt, weight: 600, fill: c-sand-dark)[ផ្លូវជាតិលេខ ៦]
+        #v(0.8mm)
+        #text(size: 8.5pt, fill: c-muted)[៧០% ជើង · ៣០% ត្បូង]
+      ],
+      [
+        #block(width: 114mm, height: 88mm)[
+          #place(center)[
+            #image("/assets/aboutKampongThom/kt_map_editorial.png", width: 100mm, height: 87.85mm, fit: "contain")
+          ]
+          #place(top + left, dx: 51mm, dy: 35mm)[
+            #text(size: 8.5pt, weight: 650, fill: white)[ខេត្តកំពង់ធំ]
+          ]
+          #place(top + left, dx: 43.5mm, dy: 47mm)[
+            #line(start: (0mm, 0mm), end: (23.3mm, -4.4mm), stroke: (paint: c-sand-light, thickness: 0.9pt, dash: "dashed"))
+          ]
+        ]
+      ],
+    )
   ]
   #v(caption-gap)
   #grid(
@@ -516,6 +483,7 @@
       #text(size: 11.2pt, fill: c-charcoal)[
         តំបន់ខ្ពង់រាប និងព្រៃឈើដែលសម្បូរជីវជាតិសមស្របសម្រាប់ដំណាំចម្ការឧស្សាហកម្ម និងកសិកម្មខ្នាតធំ។
       ]
+      #v(2mm)
     ],
     [
       #line(length: 100%, stroke: 0.9pt + c-sand-dark)
@@ -527,6 +495,7 @@
       #text(size: 11.2pt, fill: c-charcoal)[
         តំបន់វាលរាបលាតសន្ធឹងដល់បឹងទន្លេសាប (រួមមានបឹងឆ្មា និងស្ទឹងសែន) បម្រើឱ្យការធ្វើស្រែចម្ការ និងវារីវប្បកម្ម។
       ]
+      #v(2mm)
     ],
   )
 
@@ -563,6 +532,7 @@
       #text(size: 8.6pt, fill: c-muted)[មជ្ឈមណ្ឌលកសិឧស្សាហកម្មឈានមុខ]
     ],
   )
+  #v(10mm)
 ]
 
 // ==============================================================================
@@ -1932,10 +1902,10 @@
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
-  foreground: spread-rule(right: true, on-photo: true),
+  foreground: spread-rule(right: true),
   background: finale-background(right: true),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ព្រឹត្តិការណ៍ផ្តាច់ព្រ័ត្រ"),
-  footer: ch-footer("right", "១.៧ ដំណាក់កាលទី ៧ · ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ", "២៤", on-photo: true),
+  footer: ch-footer("right", "១.៧ ដំណាក់កាលទី ៧ · ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ", "២៤"),
 )[
   // Continuous Horizontal Track anchored at EXACT same dy=13mm arriving from Left Gutter
   #place(top + left, dx: -22mm, dy: 13mm)[
@@ -1992,10 +1962,10 @@
     ],
   )
 
-  #place(top + left, dy: 239mm)[
-    #block(width: 148mm)[
+  #place(top + left, dy: 231mm)[
+    #block(width: 160mm)[
       #set par(leading: caption-leading, justify: false)
-      #text(size: caption-size, fill: white)[ម្ចាស់សហគ្រាសបង្ហាញផលិតផលនវានុវត្តន៍ និងគំរូអាជីវកម្មជាក់ស្តែងនៅលើវេទិកាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ ថ្ងៃទី ២១ ខែមីនា ឆ្នាំ២០២៦។]
+      #text(size: caption-size, fill: c-muted)[ម្ចាស់សហគ្រាសបង្ហាញផលិតផលនវានុវត្តន៍ និងគំរូអាជីវកម្មជាក់ស្តែងនៅលើវេទិកាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ ថ្ងៃទី ២១ ខែមីនា ឆ្នាំ២០២៦។]
     ]
   ]
 ]

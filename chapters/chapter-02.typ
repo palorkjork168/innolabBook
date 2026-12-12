@@ -328,8 +328,8 @@
 }
 
 // Unified Leader Text-Page System (Locked Y-Grid across Folios ២៨, ២៩, ៣២, clean full-width)
-#let leader-editorial-top(title, eyebrow, quote-txt) = {
-  block(width: 100%, height: 68mm)[
+#let leader-editorial-top(title, eyebrow, quote-txt, height: 68mm) = {
+  block(width: 100%, height: height)[
     #v(6mm)
     #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[#title]
     #v(4.5mm)
@@ -345,22 +345,31 @@
   ]
 }
 
-#let leader-pillar-row(num, title, desc) = {
-  v(6mm)
-  grid(
-    columns: (54mm, 1fr),
-    column-gutter: 6mm,
-    align: top,
-    [
-      #set par(leading: 9.5pt, justify: false)
-      #text(font: font-display, size: 12.4pt, weight: 600, fill: c-teal)[#num · #title]
-    ],
-    [
-      #set par(leading: 10.5pt, justify: false)
-      #text(font: font-body, size: 11.2pt, fill: c-charcoal)[#desc]
-    ],
-  )
-  v(6mm)
+#let leader-pillar-row(num, title, desc, layout: "columns", gap: 6mm) = {
+  v(gap)
+  if layout == "stacked" {
+    block(width: 100%)[
+      #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[#num · #title]
+      #v(2mm)
+      #set par(leading: 10.5pt, justify: true, linebreaks: "simple")
+      #text(font: font-body, size: 12pt, fill: c-charcoal)[#desc]
+    ]
+  } else {
+    grid(
+      columns: (54mm, 1fr),
+      column-gutter: 6mm,
+      align: top,
+      [
+        #set par(leading: 9.5pt, justify: false)
+        #text(font: font-display, size: 12.4pt, weight: 600, fill: c-teal)[#num · #title]
+      ],
+      [
+        #set par(leading: 10.5pt, justify: false)
+        #text(font: font-body, size: 11.2pt, fill: c-charcoal)[#desc]
+      ],
+    )
+  }
+  v(gap)
 }
 
 #let leader-text-page(
@@ -371,6 +380,7 @@
   title: "",
   quote-eyebrow: "",
   quote-txt: "",
+  top-height: 68mm,
   lead-eyebrow: "",
   lead-body: [],
   body-content: [],
@@ -391,7 +401,7 @@
     header: ch2-header(header-left, header-right),
     footer: ch2-footer(side, footer-label),
   )[
-    #leader-editorial-top(title, quote-eyebrow, quote-txt)
+    #leader-editorial-top(title, quote-eyebrow, quote-txt, height: top-height)
     #v(7.5mm)
     #text(font: font-display, size: 11.2pt, weight: 600, fill: c-sand-dark)[#lead-eyebrow]
     #v(2.5mm)
@@ -435,9 +445,9 @@
   #line(length: 188mm, stroke: 0.55pt + if dark { c-sand-light } else { c-sand-dark.transparentize(40%) })
 ]
 
-#let spread-crop(path, right: false, visible-top: 0mm, image-top: 0mm, canvas-width: 420mm, image-height: 210mm, visible-width: 210mm) = place(top + left, dy: visible-top)[
+#let spread-crop(path, right: false, visible-top: 0mm, image-top: 0mm, canvas-width: 420mm, image-height: 210mm, visible-width: 210mm, image-left: 0mm) = place(top + left, dy: visible-top)[
   #block(width: visible-width, height: 297mm - visible-top, clip: true, spacing: 0pt)[
-    #place(top + left, dx: if right { -210mm } else { 0mm }, dy: image-top - visible-top)[
+    #place(top + left, dx: image-left + (if right { -210mm } else { 0mm }), dy: image-top - visible-top)[
       #image(path, width: canvas-width, height: image-height, fit: "cover")
     ]
   ]
@@ -461,16 +471,17 @@
   ]
 }
 
-// Smooth silky top c-paper dissolve + bottom dark teal fade of ORIGINAL DSM09364 across Pages 47-48
+// Replacement panorama across folios 47-48, framed to keep faces clear of the gutter and edges.
 #let mentoring-crop(right: false) = {
   let vis = if right { 156mm } else { 132mm }
   spread-crop(
-    "/assets/chapters/ch02/DSM09364_blend.jpg",
+    "/assets/replace.jpg",
     right: right,
     visible-top: vis,
     image-top: 124mm,
-    canvas-width: 450mm,
-    image-height: 240mm,
+    canvas-width: 390mm,
+    image-height: 260mm,
+    image-left: 35mm,
   )
   place(top + left, dy: vis)[
     #rect(
@@ -552,16 +563,16 @@
   header: none,
   footer: ch2-footer("right", "១១ តុលា ២០២៥ · អ្នកចូលរួម ២០០ នាក់"),
 )[
-  #v(4mm)
+  #v(3mm)
   #narrative[
     ជំពូកទី ២ នេះ គឺជាការចងក្រង និងកត់ត្រាទុកនូវសកម្មភាពប្រតិបត្តិការស្នូលយ៉ាងលម្អិត ដែលបានប្រព្រឹត្តទៅក្នុងរដូវកាលទី ១ នៃគម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ ក្រោមការដឹកនាំ និងអនុវត្តដោយ #kh-em[ឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP)] ក្នុងគោលបំណងកសាង និងពង្រឹងប្រព័ន្ធអេកូឡូស៊ីសហគ្រិនភាពក្នុងខេត្តកំពង់ធំ តាមរយៈដំណាក់កាលស្នូលទាំង ៧ ការបណ្តុះបណ្តាលជាង ១២០ ម៉ោង និងការគាំទ្រសហគ្រាសឆ្នើម ២០ រូប។
   ]
 
-  #v(5mm)
+  #v(4mm)
   #text(size: 14.5pt, weight: 600, fill: c-teal)[មាតិកាសំខាន់ៗក្នុងជំពូក ០២]
   #v(2mm)
 
-  #let ch2-idx-item(num, label, folio-ref) = block(width: 100%, inset: (bottom: 2.0mm))[
+  #let ch2-idx-item(num, label, folio-ref) = block(width: 100%, inset: (bottom: 1.5mm))[
     #grid(
       columns: (13mm, 1fr, auto),
       gutter: 3mm,
@@ -580,9 +591,9 @@
   #ch2-idx-item("២.៦", "ដំណាក់កាលទី ៦៖ វគ្គពិសោធន៍នវានុវត្តន៍ និងការប្រឹក្សា", "៤៧")
   #ch2-idx-item("២.៧", "ដំណាក់កាលទី ៧៖ ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ និងជ័យលាភី", "៤៩")
 
-  #v(4mm)
+  #v(3mm)
   #line(length: 100%, stroke: 0.55pt + c-sand-dark.transparentize(45%))
-  #v(4mm)
+  #v(3mm)
 
   #text(size: 9.5pt, fill: c-muted)[១១ តុលា ២០២៥ · វិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ]
   #v(1.5mm)
@@ -607,15 +618,15 @@
     ],
   )
 
-  #v(3mm)
+  #v(2.5mm)
   #focal-photo(
     "/assets/chapters/ch02/ph01_booth_visit.jpg",
     w: 160mm,
-    h: 45mm,
-    y-min: 0.02,
-    y-max: 0.96,
+    h: 53mm,
+    y-min: 0.05,
+    y-max: 0.90,
     x-center: 0.50,
-    y-center: 0.25,
+    y-center: 0.30,
     cap: "ថ្នាក់ដឹកនាំ និងភ្ញៀវកិត្តិយសដើរទស្សនាស្តង់តាំងបង្ហាញផលិតផលរបស់សហគ្រាសទាំង ២០ ក្នុងពិធីបើកដំណើរការ ថ្ងៃទី ១១ តុលា ២០២៥។",
   )
 
@@ -649,19 +660,20 @@
   title: "ប្រសាសន៍គន្លឹះថ្នាក់ជាតិ",
   quote-eyebrow: "ខ្លឹមសារសង្ខេបនៃប្រសាសន៍គន្លឹះ",
   quote-txt: "«នវានុវត្តន៍សម្រាប់សហគ្រាសធុនតូច និងមធ្យម ត្រូវពឹងផ្អែកលើសសរស្តម្ភគន្លឹះទាំងបី គឺបច្ចេកវិទ្យា គំរូអាជីវកម្ម និងផ្នត់គំនិតសហគ្រិន។»",
+  top-height: 50mm,
   lead-eyebrow: "ទិសដៅយុទ្ធសាស្ត្រ",
   lead-body: [ក្នុងឱកាសអញ្ជើញជាអធិបតីពិធីបើកដំណើរការ\u{200B}ជាផ្លូវការ ឯកឧត្តមបានលើកឡើងពីការរួមបញ្ចូលគ្នានៃធាតុសំខាន់ទាំងបី ដើម្បីប្រែក្លាយគំនិតច្នៃប្រឌិតឱ្យទៅជាតម្លៃសេដ្ឋកិច្ចប្រកបដោយចីរភាព។],
   body-content: [
     #line(length: 100%, stroke: 1.2pt + c-teal)
     #v(3mm)
-    #text(font: font-display, size: 13pt, weight: 650, fill: c-teal)[សសរស្តម្ភទាំងបីនៃនវានុវត្តន៍]
+    #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[សសរស្តម្ភទាំងបីនៃនវានុវត្តន៍]
     #v(2.5mm)
     #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("០១", [បច្ចេកវិទ្យា], [បច្ចេកវិទ្យាដែលវិវត្តយ៉ាងរហ័ស បើកបង្ហាញលទ្ធភាពថ្មីៗ និងជួយសហគ្រាសទាញយកផលប្រយោជន៍ឱ្យអស់ពីសក្តានុពលនៃធនធានខ្លួន។])
+    #leader-pillar-row("០១", [បច្ចេកវិទ្យា], [បច្ចេកវិទ្យាដែលវិវត្តយ៉ាងរហ័ស បើកបង្ហាញលទ្ធភាពថ្មីៗ និងជួយសហគ្រាសទាញយកផលប្រយោជន៍ឱ្យអស់ពីសក្តានុពលនៃធនធានខ្លួន។], layout: "stacked", gap: 8mm)
     #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("០២", [គំរូអាជីវកម្ម], [ផ្តល់នូវរចនាសម្ព័ន្ធ និងយុទ្ធសាស្ត្រច្បាស់លាស់ សម្រាប់បំប្លែងគំនិតឱ្យទៅជាតម្លៃសេដ្ឋកិច្ចប្រកបដោយចីរ\u{2060}ភាពយូរអង្វែង។])
+    #leader-pillar-row("០២", [គំរូអាជីវកម្ម], [ផ្តល់នូវរចនាសម្ព័ន្ធ និងយុទ្ធសាស្ត្រច្បាស់លាស់ សម្រាប់បំប្លែងគំនិតឱ្យទៅជាតម្លៃសេដ្ឋកិច្ចប្រកបដោយចីរ\u{2060}ភាពយូរអង្វែង។], layout: "stacked", gap: 8mm)
     #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("០៣", [ផ្នត់គំនិតសហគ្រិន], [ផ្តល់នូវចក្ខុវិស័យវែងឆ្ងាយ ភាពធន់នឹងឧបសគ្គ និងការប្តេជ្ញាចិត្តខ្ពស់ ដែលចាំបាច់ដើម្បីជំរុញនវានុវត្តន៍ឱ្យជោគជ័យ។])
+    #leader-pillar-row("០៣", [ផ្នត់គំនិតសហគ្រិន], [ផ្តល់នូវចក្ខុវិស័យវែងឆ្ងាយ ភាពធន់នឹងឧបសគ្គ និងការប្តេជ្ញាចិត្តខ្ពស់ ដែលចាំបាច់ដើម្បីជំរុញនវានុវត្តន៍ឱ្យជោគជ័យ។], layout: "stacked", gap: 8mm)
     #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
   ],
 )

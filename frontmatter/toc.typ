@@ -12,11 +12,18 @@
 #let c-sand-dark = rgb("#B39246")
 #let c-charcoal = rgb("#2B2D2F")
 #let c-muted = rgb("#5A5E63")
-#let c-sky = rgb("#F3F3EE")
+#let c-sky = rgb("#FFFFFF")
 
-#let photo(panel) = place(top + left, dy: 14mm)[
-  #block(width: 210mm, height: 283mm, clip: true)[
-    #image(panel, width: 210mm, height: 297mm, fit: "cover")
+#let contents-artwork(right: false) = place(top + left)[
+  #block(width: 210mm, height: 297mm, clip: true, spacing: 0pt)[
+    #place(top + left, dx: if right { -210mm } else { 0mm })[
+      #image(
+        "/assets/frontmatter/contentsPageNoTexture-white.png",
+        width: 420mm,
+        height: 297mm,
+        fit: "cover",
+      )
+    ]
   ]
 ]
 
@@ -142,20 +149,12 @@
   margin: (top: 0mm, bottom: 0mm, left: 0mm, right: 0mm),
   fill: c-sky,
   background: [
-    #photo("/assets/frontmatter/contents-clean-1.jpg")
-    #place(top + left)[
-      #rect(width: 210mm, height: 230mm, stroke: none, fill: gradient.linear(
-        angle: 90deg,
-        (c-sky, 0%),
-        (c-sky.transparentize(4%), 88%),
-        (c-sky.transparentize(100%), 100%),
-      ))
-    ]
+    #contents-artwork()
     #place(bottom + left)[
       #rect(width: 210mm, height: 26mm, stroke: none, fill: gradient.linear(
         angle: 90deg,
         (c-teal-dark.transparentize(100%), 0%),
-        (c-teal-dark.transparentize(30%), 100%),
+        (c-teal-dark.transparentize(42%), 100%),
       ))
     ]
   ],
@@ -224,20 +223,12 @@
   margin: (top: 0mm, bottom: 0mm, left: 0mm, right: 0mm),
   fill: c-sky,
   background: [
-    #photo("/assets/frontmatter/contents-clean-2.jpg")
-    #place(top + left)[
-      #rect(width: 210mm, height: 175mm, stroke: none, fill: gradient.linear(
-        angle: 90deg,
-        (c-sky, 0%),
-        (c-sky.transparentize(10%), 72%),
-        (c-sky.transparentize(100%), 100%),
-      ))
-    ]
+    #contents-artwork(right: true)
     #place(bottom + left)[
       #rect(width: 210mm, height: 26mm, stroke: none, fill: gradient.linear(
         angle: 90deg,
         (c-teal-dark.transparentize(100%), 0%),
-        (c-teal-dark.transparentize(30%), 100%),
+        (c-teal-dark.transparentize(42%), 100%),
       ))
     ]
   ],
