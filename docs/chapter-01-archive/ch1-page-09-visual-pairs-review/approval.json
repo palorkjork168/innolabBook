@@ -1,0 +1,15 @@
+{
+  "status": "design approved",
+  "approval_date": "2026-12-15",
+  "user_confirmation": "ok confirm",
+  "production_integration_authorized": false,
+  "artifacts_sha256": {
+    "page-09.typ": "2daee7a8462f7ad2be202fa1e8b063ab4d10b84de04e38c17061e22a45decaa4",
+    "composition.svg": "585c8fc2ad184cebd48277ae614322b0141b89e64829ba622f9c1eaecaf8f1ed",
+    "page-09.pdf": "bd943d433aaf44dde08b399dcdf0f1fd5b9fc99450d90a6bcf7fa686d62e4597",
+    "page-09.svg": "512f6e7306443a2fe3f5cac0b6ebcf3141fb2005064ca8d8bfc575156cfdb24c",
+    "page-09.png": "6065dceb2afc70c37df618787a95cf4fd1f06ccfa00773392df78ce57065cfad",
+    "build_preview.py": "d5abf1275f5f13d416c7709aed2b1d80cb32acdeca920c1d9e38e670c5a05dff",
+    "image-sources.txt": "651128402df8c062316ee1b6500def8b86728b7d775a323df88d44f246391290"
+  }
+}

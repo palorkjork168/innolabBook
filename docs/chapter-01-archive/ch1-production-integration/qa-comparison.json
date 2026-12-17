@@ -1,0 +1,182 @@
+{
+  "document_pages": 106,
+  "chapter_pages": 24,
+  "unchanged_pages_pixel_exact": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    17,
+    19,
+    20,
+    21,
+    26,
+    27,
+    28,
+    29,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "unexpected_changed_pages": [],
+  "approved_page_comparisons": [
+    {
+      "folio": 5,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-12-ordered-review/section-12.pdf"
+    },
+    {
+      "folio": 6,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-12-ordered-review/section-12.pdf"
+    },
+    {
+      "folio": 7,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-12-ordered-review/section-12.pdf"
+    },
+    {
+      "folio": 9,
+      "pixel_exact": false,
+      "source": "scratch/ch1-page-09-visual-pairs-review/page-09.pdf",
+      "interior_pixel_exact": true,
+      "edge_renderer_variance": {
+        "bbox": [
+          1033,
+          0,
+          1034,
+          1461
+        ],
+        "max_rgb_delta": 1
+      }
+    },
+    {
+      "folio": 13,
+      "pixel_exact": true,
+      "source": "scratch/ch1-pages-13-16-magazine-review/review.pdf"
+    },
+    {
+      "folio": 14,
+      "pixel_exact": true,
+      "source": "scratch/ch1-pages-13-16-magazine-review/review.pdf"
+    },
+    {
+      "folio": 15,
+      "pixel_exact": true,
+      "source": "scratch/ch1-pages-13-16-magazine-review/review.pdf"
+    },
+    {
+      "folio": 16,
+      "pixel_exact": true,
+      "source": "scratch/ch1-pages-13-16-magazine-review/review.pdf"
+    },
+    {
+      "folio": 21,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-17-curve-review/review.pdf"
+    },
+    {
+      "folio": 22,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-17-curve-review/review.pdf"
+    },
+    {
+      "folio": 23,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-17-curve-review/review.pdf"
+    },
+    {
+      "folio": 24,
+      "pixel_exact": true,
+      "source": "scratch/ch1-section-17-curve-review/review.pdf"
+    }
+  ],
+  "cover_pixel_exact": true,
+  "all_approved_content_matches": true,
+  "checks": [
+    "Typst 0.15.1 compile",
+    "validate_build.py",
+    "check_asset_links.py (49/49)",
+    "verify_pdf.py main.pdf 106",
+    "verify_pdf.py chapter-01.pdf 24"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "design approved",
+  "approval_date": "2026-12-15",
+  "user_confirmation": "confirm",
+  "production_integration_authorized": false,
+  "artifacts_sha256": {
+    "review.typ": "5ee093ab744c0e89ab5cd91b6f2580d3d60796464758fdc9afc0462b410d6444",
+    "review.pdf": "65aaf33b43e95486aab7632b237a3a471efe00ed08a48f7bd0fa43537fcb8ce8",
+    "bridge.svg": "a0ae1f783496fb098fd3b597e72701d3c10a3faf3a8c610bd898a61fd34a682f",
+    "build_preview.py": "ce57a7ac541815a3b5db9be620704b2d38708f23e0cff0a11761a11acea52c5f",
+    "export_preview.py": "8353a7b944155b7539e967917e7f487daaa9a7b3f9b628a14e712bcad3e85e64",
+    "section-17.svg": "51562eb3713e702b2ff243ed4b8c3e713dba0e051a15ddf469aaddd9deeaa6ce",
+    "section-17.png": "5f292bb8cc58c6bff757fe182a9f87d1eb227ae690457da455e668bcc43aad43",
+    "old-final-pair.svg": "603388311347956289a1acfd61dd698a790337a5b488d5cc0e0d0406f6e556a4",
+    "old-final-pair.png": "482bf826b4b06232565c01119ab8995df813baec6d5fa042a8ad770806ebfaef",
+    "middle-connection.svg": "c5edfec0d036b04d162b4b9adf2ef2360f8de84a20165eab63b75e058f2d2b76",
+    "middle-connection.png": "932479e0cd5b64a9c2bd87fc706f5db0a97626d16cfcb8b26139257ad9daffea",
+    "page-1.svg": "49e328c8425441645d3ee4e897be8e3e4cf4428b76b54c4d8956be53ffa0b54e",
+    "page-2.svg": "e0e9987c8400e340771e7bdf0436b60dedb6d6b4230035149f7b048f52a6adbd",
+    "page-3.svg": "93defcf229ea8e3471b40ebda6a8efd7a3f8c6fc6f66b1a0830cad15bc66dc18",
+    "page-4.svg": "adfe8ae72ded16fa3a1526ce954d0d4886675da5b6ca84914ff22840a58cc5c1"
+  }
+}

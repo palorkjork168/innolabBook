@@ -312,17 +312,31 @@
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-teal,
+  fill: c-teal-dark,
   background: [
-    #image("/assets/chapter-openers/ch01-elephant-dimmed.jpg", width: 210mm, height: 297mm)
-    #place(top + left, dx: 5mm, dy: 154mm)[
-        #grid(
-          columns: (auto, auto),
-          gutter: 4mm,
-          text(size: 400pt, weight: 400, fill: c-teal.transparentize(100%), stroke: 1.25pt + rgb("#9CB7B9"))[០],
-          text(size: 400pt, weight: 400, fill: rgb("#9CB7B9"))[១],
-        )
-      ]
+    #image("/assets/chapter-openers/ch01-elephant-dimmed.jpg", width: 210mm, height: 297mm, fit: "cover")
+    #place(top + left)[
+      #rect(
+        width: 210mm,
+        height: 297mm,
+        stroke: none,
+        fill: gradient.linear(
+          angle: 90deg,
+          (c-teal-dark.transparentize(18%), 0%),
+          (c-teal-dark.transparentize(65%), 38%),
+          (c-teal-dark.transparentize(72%), 62%),
+          (c-teal-dark.transparentize(8%), 100%),
+        ),
+      )
+    ]
+    #place(top + left, dx: 12mm, dy: 146mm)[
+      #grid(
+        columns: (auto, auto),
+        gutter: 4mm,
+        text(size: 370pt, weight: 650, fill: rgb("#9CB7B9").transparentize(86%), stroke: 1.1pt + c-sand-light.transparentize(45%))[០],
+        text(size: 370pt, weight: 650, fill: rgb("#9CB7B9").transparentize(72%), stroke: 1.1pt + rgb("#9CB7B9").transparentize(55%))[១],
+      )
+    ]
   ],
   foreground: place(top + left, dx: 22mm, dy: 274mm)[
     #line(length: 188mm, stroke: 0.55pt + c-sand-light)
@@ -331,12 +345,13 @@
   footer: ch-footer("left", "ជំពូក ០១ · ទិដ្ឋភាពទូទៅ និងក្របខ័ណ្ឌយុទ្ធសាស្ត្រគម្រោង", "០១", on-photo: true),
 )[
   #metadata([ទិដ្ឋភាពទូទៅ និងក្របខ័ណ្ឌយុទ្ធសាស្ត្រគម្រោង]) <ch-01>
-  #v(26mm)
-  #let opener-size = 40pt
-  #text(size: opener-size, weight: 650, fill: white)[ជំពូក ០១]
+  #v(20mm)
+  #text(size: 16pt, weight: 600, fill: c-sand-light)[ជំពូក ០១]
+  #v(3.2mm)
+  #line(length: 26mm, stroke: 1.4pt + c-sand-light)
   #v(5mm)
   #set par(leading: 13.5pt, justify: false)
-  #text(size: opener-size, weight: 650, fill: white)[
+  #text(size: 36pt, weight: 650, fill: white)[
     ទិដ្ឋភាពទូទៅ និង\
     ក្របខ័ណ្ឌយុទ្ធសាស្ត្រគម្រោង
   ]
@@ -352,37 +367,39 @@
   header: none,
   footer: ch-footer("right", "ខេត្តកំពង់ធំ · និមិត្តរូប និងទីតាំងយុទ្ធសាស្ត្រ", "០២"),
 )[
-  #v(16mm)
+  #v(14mm)
+
   #body-paragraph[
     ជំពូកទី ១ នេះ គឺជាការបង្ហាញអំពីបរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ចខេត្តកំពង់ធំ ព្រមទាំងការដាក់ចេញនូវក្របខ័ណ្ឌយុទ្ធសាស្ត្រ និងសសរស្តម្ភគន្លឹះទាំង ៥ នៃគម្រោង #kh-em[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab)] ក្នុងគោលបំណងដោះស្រាយបញ្ហាប្រឈមជាប្រព័ន្ធ និងពង្រឹងសមត្ថភាពសហគ្រាសធុនតូច និងមធ្យម ឆ្ពោះទៅរកការអភិវឌ្ឍប្រកបដោយចីរភាព។
   ]
 
-  #v(8mm)
-  #text(size: 15pt, weight: 600, fill: c-teal)[មាតិកាសំខាន់ៗក្នុងជំពូក ០១]
-  #v(2mm)
+  #v(10mm)
 
-  #let ch1-idx-item(num, label, folio-ref) = block(width: 100%, inset: (bottom: 2.5mm))[
+  #let pillar-cell(num, title, sub) = block(
+    width: 100%,
+    inset: (x: 4mm, y: 4.5mm),
+  )[
+    #align(center + horizon)[
+      #text(size: 22pt, weight: 650, fill: c-teal)[#num]
+      #v(1.6mm)
+      #text(size: 11pt, weight: 600, fill: c-teal)[#title]
+      #v(1.2mm)
+      #set par(leading: 5.5pt, justify: false)
+      #text(size: 9.5pt, fill: c-muted)[#sub]
+    ]
+  ]
+
+  #block(width: 100%, fill: white, stroke: 0.45pt + c-charcoal.transparentize(72%))[
     #grid(
-      columns: (13mm, 1fr, auto),
-      gutter: 3mm,
-      align: horizon,
-      text(size: 12pt, fill: c-sand-dark)[#num],
-      text(size: body-size, fill: c-charcoal)[#label],
-      text(size: 10.5pt, fill: c-muted)[#folio-ref],
+      columns: (1fr, 1fr, 1fr),
+      stroke: (x, y) => if x > 0 { (left: 0.45pt + c-charcoal.transparentize(72%)) } else { none },
+      pillar-cell("៥", "សសរស្តម្ភយុទ្ធសាស្ត្រ", "គុណតម្លៃ និងសារៈសំខាន់នៃនវានុវត្តន៍"),
+      pillar-cell("៤", "វិមាត្រស្នូល", "គោលបំណង និងនវានុវត្តន៍សហគ្រាស"),
+      pillar-cell("៧", "ដំណាក់កាលស្នូល", "ដំណើរការអនុវត្តគម្រោងពេញលេញ"),
     )
   ]
 
-  #ch1-idx-item("១.១", "បរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ចខេត្តកំពង់ធំ", "០៣")
-  #ch1-idx-item("១.២", "គុណតម្លៃ និងសារៈសំខាន់យុទ្ធសាស្ត្រទាំង ៥ នៃនវានុវត្តន៍", "០៥")
-  #ch1-idx-item("១.៣", "គម្រោង InnoLab Kampong Thom និងយុទ្ធសាស្ត្របញ្ចកោណ", "០៨")
-  #ch1-idx-item("១.៤", "បញ្ហាប្រឈមជាប្រព័ន្ធក្នុងមូលដ្ឋាន និងប្រព័ន្ធអេកូឡូស៊ី", "១៣")
-  #ch1-idx-item("១.៥", "គោលបំណង និងនវានុវត្តន៍លើ ៤ វិមាត្រស្នូល", "១៦")
-  #ch1-idx-item("១.៦", "តួនាទីរបស់ឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP)", "១៩")
-  #ch1-idx-item("១.៧", "ដំណាក់កាលស្នូលទាំង ៧ នៃការអនុវត្តគម្រោង", "២១")
-
-  #v(9mm)
-  #line(length: 100%, stroke: 0.55pt + c-sand-dark.transparentize(45%))
-  #v(6mm)
+  #v(12mm)
   #text(size: 9.5pt, fill: c-muted)[ខេត្តកំពង់ធំ · ទឹកដីនៃកសិ-ឧស្សាហកម្ម និងវប្បធម៌]
   #v(2mm)
   #text(size: 19pt, weight: 650, fill: c-teal)[បេះដូងភូមិសាស្ត្រ និងនិមិត្តរូបខេត្តកំពង់ធំ]
@@ -424,7 +441,7 @@
     #grid(
       columns: (42mm, 1fr),
       gutter: 4mm,
-      align: center,
+      align: center + horizon,
       [
         #text(size: 9pt, weight: 600, fill: c-muted)[ផ្ទៃដីសរុប]
         #v(1mm)
@@ -580,200 +597,8 @@
 // SPREAD 03 LEFT (PDF PAGE 14 · FOLIO ០៥ · VERSO): 1.2 ARCHITECTURE MANIFESTO
 // Confirmed V1: Enlarged 136mm Campus Photo + Unboxed Warm Gold Pull-Statement
 // ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  foreground: spread-rule(),
-  header: none,
-  footer: ch-footer("left", "១.២ គុណតម្លៃ និងសារៈសំខាន់យុទ្ធសាស្ត្រទាំង ៥", "០៥"),
-)[
-  #atlas-section-head("១.២", [គុណតម្លៃ និងសារៈសំខាន់យុទ្ធសាស្ត្រទាំង ៥ នៃនវានុវត្តន៍])
-  #v(5mm)
+#include "ch1-approved/section-12.typ"
 
-  #doc-photo(
-    "/assets/photos/04.jpg",
-    w: 100%,
-    h: 136mm,
-    cap: "អគារវិទ្យាស្ថានពហុបច្ចេកទេសភូមិភាគតេជោសែនកំពង់ធំ ដែលជាទីតាំងរៀបចំវគ្គបណ្តុះបណ្តាលមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ។",
-  )
-
-  #v(8mm)
-
-  #set par(leading: body-leading, justify: false)
-  #text(size: 14.5pt, weight: 600, fill: c-sand-dark)[
-    ពីផលិតផលឆៅ → ទំនិញកែច្នៃមានម៉ាកយីហោ និងស្តង់ដារជាតិ
-  ]
-
-  #v(6mm)
-
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 9mm,
-    align: top,
-    [
-      #text(size: 13.5pt, weight: 600, fill: c-teal)[យន្តការផ្លាស់ប្តូរសេដ្ឋកិច្ច]
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph[
-        នវានុវត្តន៍មិនមែនគ្រាន់តែជាការធ្វើឱ្យប្រសើរឡើងនូវបច្ចេកទេសប៉ុណ្ណោះទេ ប៉ុន្តែវាគឺជា #kh-em[យន្តការមូលដ្ឋានដែលចាំបាច់] ក្នុងការធ្វើឱ្យសេដ្ឋកិច្ចខេត្តកំពង់ធំផ្លាស់ប្តូរពីការចិញ្ចឹមជីវិត ទៅជាការចូលរួមក្នុងទីផ្សារដែលមានតម្លៃខ្ពស់។
-      ]
-    ],
-    [
-      #text(size: 13.5pt, weight: 600, fill: c-teal)[ទិសដៅគុណតម្លៃទាំង ៥]
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph[
-        ការផ្លាស់ប្តូរនេះផ្តោតលើសសរស្តម្ភគុណតម្លៃស្នូលចំនួន ៥ ដែលជួយឱ្យសហគ្រាសធុនតូច និងមធ្យមក្នុងមូលដ្ឋានអាចពង្រឹងផលិតភាព លើកកម្ពស់គុណភាពវេចខ្ចប់ កាត់បន្ថយសំណល់ផលិតកម្ម និងឈានទៅប្រកួតប្រជែងលើទីផ្សារជាតិ។
-      ]
-    ],
-  )
-
-  #v(7mm)
-]
-
-// ==============================================================================
-// SPREAD 03 RIGHT (PDF PAGE 15 · FOLIO ០៦ · RECTO): 1.2 VALUES 01 & 02
-// Unified 13.5pt c-teal single-line subtitles + Full-width 160mm plates + 0.4pt hairline
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-paper,
-  foreground: spread-rule(right: true),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "សសរស្តម្ភគុណតម្លៃទាំង ៥"),
-  footer: ch-footer("right", "១.២ សសរស្តម្ភគុណតម្លៃ (០១–០២)", "០៦"),
-)[
-  #v(1mm)
-  #text(size: 19pt, weight: 650, fill: c-teal)[សសរស្តម្ភគុណតម្លៃទាំង ៥ នៃនវានុវត្តន៍]
-  #v(4.5mm)
-
-  #sub-title("០១", [ការបន្ថែមតម្លៃសេដ្ឋកិច្ច])
-  #v(2.0mm)
-  #set par(leading: compact-leading, justify: false)
-  #body-paragraph[
-    តាមរយៈការផ្លាស់ប្តូរពីការនាំចេញផលិតផលឆៅ (ដូចជាគ្រាប់ស្វាយចន្ទី ឬត្នោតឆៅ) ទៅជាទំនិញដែលបានកែច្នៃ និងមានម៉ាកយីហោ អាជីវកម្មអាចរក្សាទុកប្រាក់ចំណេញបាននៅក្នុងមូលដ្ឋាន និងបង្កើតឱកាសការងារដែលមានគុណភាពខ្ពស់។
-  ]
-  #v(3mm)
-  #block(width: 160mm, height: 68mm, clip: true, below: 0pt)[
-    #place(top + left, dy: -4mm)[
-      #image("/assets/photos/13.jpg", width: 160mm, height: 106.7mm, fit: "cover")
-    ]
-  ]
-  #v(caption-gap)
-  #set par(leading: caption-leading, justify: false)
-  #text(size: caption-size, fill: c-muted)[
-    ការកែច្នៃ និងវេចខ្ចប់ផលិតផលចំណីអាហារតាមស្តង់ដារ ជំនួសការលក់វត្ថុធាតុដើមឆៅ។
-  ]
-
-  #v(4.5mm)
-  #line(length: 100%, stroke: 0.4pt + c-sand-dark.transparentize(45%))
-  #v(4.5mm)
-
-  #sub-title("០២", [និរន្តរភាពទីផ្សារ])
-  #v(2.0mm)
-  #set par(leading: compact-leading, justify: false)
-  #body-paragraph[
-    នវានុវត្តន៍អនុញ្ញាតឱ្យសហគ្រាសធុនតូចនិងមធ្យមបំពេញតាមស្តង់ដារអនាម័យ និងការវេចខ្ចប់ដ៏តឹងរ៉ឹង ដែលតម្រូវដោយទីផ្សារទីក្រុងទំនើបៗ ដែលជាការតភ្ជាប់គម្លាតរវាងការផលិតនៅជនបទ និងតម្រូវការរបស់អ្នកប្រើប្រាស់។
-  ]
-  #v(3mm)
-  #block(width: 160mm, height: 68mm, clip: true, below: 0pt)[
-    #place(top + left, dy: -8mm)[
-      #image("/assets/training/fieldVisit/image copy 7.png", width: 160mm, height: 106.7mm, fit: "cover")
-    ]
-  ]
-  #v(caption-gap)
-  #set par(leading: caption-leading, justify: false)
-  #text(size: caption-size, fill: c-muted)[
-    វេទិកាដាក់តាំងបង្ហាញផលិតផលកែច្នៃប្រកបដោយស្តង់ដារអនាម័យ និងការវេចខ្ចប់ទាក់ទាញ។
-  ]
-
-  #v(2mm)
-]
-
-// ==============================================================================
-// SPREAD 04 LEFT (PDF PAGE 16 · FOLIO ០៧ · VERSO): 1.2 VALUES 03, 04, 05
-// Unified 13.5pt c-teal single-line subtitles + closed bottom whitespace
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  foreground: spread-rule(),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "សសរស្តម្ភគុណតម្លៃទាំង ៥"),
-  footer: ch-footer("left", "១.២ សសរស្តម្ភគុណតម្លៃ (០៣–០៥)", "០៧"),
-)[
-  #v(1mm)
-
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 8mm,
-    align: top,
-    [
-      #doc-photo(
-        "/assets/photos/07.jpg",
-        w: 100%,
-        h: 64mm,
-        cap: "សិប្បកម្មកែច្នៃកសិផល និងធនធានឡើងវិញ សមាគមសួស្តីកម្ពុជា។",
-      )
-      #v(3.5mm)
-      #sub-title("០៣", [ប្រសិទ្ធភាពធនធានចក្រា])
-      #v(heading-gap)
-      #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
-        តាមរយៈនវានុវត្តន៍ក្នុងការកែច្នៃសំណល់ឡើងវិញ (Upcycling) — ដូចជាការបំប្លែងសំណល់កសិកម្មទៅជាផលិតផលបន្ទាប់បន្សំ — សហគ្រាសកាត់បន្ថយការចំណាយប្រតិបត្តិការ កាត់បន្ថយផលប៉ះពាល់បរិស្ថាន និងបង្កើតប្រភពចំណូលថ្មី។
-      ]
-    ],
-    [
-      #doc-photo(
-        "/assets/training/training1/kimhak_81.jpg",
-        w: 100%,
-        h: 64mm,
-        cap: "ក្រុមសហគ្រិនវិភាគទិន្នន័យទីផ្សារ និងផែនការយុទ្ធសាស្ត្រអាជីវកម្ម។",
-      )
-      #v(3.5mm)
-      #sub-title("០៤", [ភាពធន់ផ្អែកលើទិន្នន័យ])
-      #v(heading-gap)
-      #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
-        ការប្រើប្រាស់ឧបករណ៍ឌីជីថល និងការគ្រប់គ្រងគម្រោងដែលមានរចនាសម្ព័ន្ធច្បាស់លាស់ អនុញ្ញាតឱ្យម្ចាស់អាជីវកម្មធ្វើការសម្រេចចិត្តផ្លាស់ប្តូរយុទ្ធសាស្ត្រ ដោយផ្អែកលើចិត្តសាស្ត្រអ្នកប្រើប្រាស់ និងមតិត្រឡប់ពីទីផ្សារជាក់ស្តែង។
-      ]
-    ],
-  )
-
-  #v(6mm)
-  #line(length: 100%, stroke: 0.4pt + c-sand-dark.transparentize(45%))
-  #v(5mm)
-
-  #grid(
-    columns: (72mm, 1fr),
-    gutter: 6.5mm,
-    align: top,
-    [
-      #sub-title("០៥", [និរន្តរភាពស្ថាប័នរយៈពេលវែង], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph[
-        នវានុវត្តន៍ដើរតួជាស្ពានតភ្ជាប់ទៅនឹងការតម្រង់ទិសគោលនយោបាយជាតិ។ តាមរយៈការធ្វើទំនើបកម្មរចនាសម្ព័ន្ធ សហគ្រាសក្លាយជាអង្គភាពដែលមានការរៀបចំត្រឹមត្រូវ និងគោរពច្បាប់ គាំទ្រដល់សន្តិសុខស្បៀងជាតិ។
-      ]
-    ],
-    [
-      #doc-photo(
-        "/assets/photos/15.jpg",
-        w: 100%,
-        h: 70mm,
-        cap: "ភាពជាដៃគូរវាងស្ថាប័នថ្នាក់ជាតិ អាជ្ញាធរខេត្ត និងសហគ្រិនក្នុងមូលដ្ឋាន\u{2060}។",
-      )
-    ],
-  )
-
-  #v(7mm)
-]
-
-// ==============================================================================
-// SPREAD 04 RIGHT (PDF PAGE 17 · FOLIO ០៨ · RECTO): 1.3 POSTER MONUMENT & 2029 VISION
-// Per user annotation on Folio 08: minimal 0.4pt stroke-only border on 2029 callout box
-// ==============================================================================
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
@@ -782,7 +607,7 @@
   header: none,
   footer: ch-footer("right", "១.៣ គម្រោង InnoLab និងយុទ្ធសាស្ត្របញ្ចកោណ", "០៨"),
 )[
-  #atlas-section-head("១.៣", [គម្រោង InnoLab Kampong Thom និងការផ្សារភ្ជាប់យុទ្ធសាស្ត្របញ្ចកោណ])
+  #atlas-section-head("១.៣", [គម្រោង InnoLab និងការផ្សារភ្ជាប់យុទ្ធសាស្ត្របញ្ចកោណ])
   #v(heading-gap)
 
   #set par(leading: body-leading, justify: false)
@@ -809,14 +634,16 @@
     align: top,
     [
       #block(width: 100%, height: 48mm, stroke: kpi-stroke, radius: 0pt, inset: (x: 4mm, y: 4mm))[
-        #text(size: 28pt, weight: 650, fill: c-teal)[២០២៩]
-        #v(2.5mm)
-        #set par(leading: caption-leading, justify: false)
-        #text(size: 11.5pt, weight: 600, fill: c-teal)[
-          មជ្ឈមណ្ឌលកសិ-ឧស្សាហកម្មឈានមុខនៅកម្ពុជា
+        #align(center + horizon)[
+          #text(size: 28pt, weight: 650, fill: c-teal)[២០២៩]
+          #v(2.5mm)
+          #set par(leading: caption-leading, justify: false)
+          #text(size: 11.5pt, weight: 600, fill: c-teal)[
+            មជ្ឈមណ្ឌលកសិ-ឧស្សាហកម្មឈានមុខនៅកម្ពុជា
+          ]
+          #v(2.5mm)
+          #align(center)[#line(length: 16mm, stroke: 0.9pt + c-sand-dark)]
         ]
-        #v(2.5mm)
-        #line(length: 16mm, stroke: 0.9pt + c-sand-dark)
       ]
     ],
     [
@@ -834,108 +661,8 @@
 // SPREAD 05 LEFT (PDF PAGE 18 · FOLIO ០៩ · VERSO): 1.3 PENTAGON STRATEGY (OPTION A)
 // Unified 12.5pt c-teal 01..05 subtitles + compact gap into 160x74mm photo
 // ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  foreground: spread-rule(),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "យុទ្ធសាស្ត្របញ្ចកោណ"),
-  footer: ch-footer("left", "១.៣ សសរស្តម្ភទាំង ៥ នៃយុទ្ធសាស្ត្របញ្ចកោណ", "០៩"),
-)[
-  #v(1mm)
-  #text(size: 19pt, weight: 650, fill: c-teal)[ការបម្រើដល់សសរស្តម្ភទាំង ៥ នៃយុទ្ធសាស្ត្របញ្ចកោណ]
-  #v(4mm)
+#include "ch1-approved/page-09.typ"
 
-  // TOP HERO: Architectural Pentagon Emblem (soft #F4F2EC studio panel) + Pillar 01 Feature Column
-  #grid(
-    columns: (48mm, 1fr),
-    gutter: 6mm,
-    align: horizon,
-    block(width: 48mm, height: 48mm, fill: rgb("#F4F2EC"), stroke: (bottom: 1.2pt + c-sand-dark), radius: 0pt)[
-      #place(top + left)[#polygon(
-        stroke: 1.0pt + c-teal,
-        fill: none,
-        (24.0mm, 7.5mm), (39.5mm, 18.8mm), (33.6mm, 37.0mm), (14.4mm, 37.0mm), (8.5mm, 18.8mm),
-      )]
-      #place(top + left)[#line(start: (24.0mm, 24.0mm), end: (24.0mm, 7.5mm), stroke: 0.6pt + c-sand-dark)]
-      #place(top + left)[#line(start: (24.0mm, 24.0mm), end: (39.5mm, 18.8mm), stroke: 0.6pt + c-sand-dark)]
-      #place(top + left)[#line(start: (24.0mm, 24.0mm), end: (33.6mm, 37.0mm), stroke: 0.6pt + c-sand-dark)]
-      #place(top + left)[#line(start: (24.0mm, 24.0mm), end: (14.4mm, 37.0mm), stroke: 0.6pt + c-sand-dark)]
-      #place(top + left)[#line(start: (24.0mm, 24.0mm), end: (8.5mm, 18.8mm), stroke: 0.6pt + c-sand-dark)]
-      #place(top + left, dx: 21.8mm, dy: 21.8mm)[#circle(radius: 2.2mm, fill: c-teal)]
-      #place(top + left, dx: 20.6mm, dy: 4.1mm)[#circle(radius: 3.4mm, fill: c-sand-dark)[#align(center + horizon)[#text(size: 7.5pt, weight: 650, fill: white)[០១]]]]
-      #place(top + left, dx: 36.1mm, dy: 15.4mm)[#circle(radius: 3.4mm, fill: c-teal)[#align(center + horizon)[#text(size: 7.5pt, weight: 650, fill: white)[០២]]]]
-      #place(top + left, dx: 30.2mm, dy: 33.6mm)[#circle(radius: 3.4mm, fill: c-teal)[#align(center + horizon)[#text(size: 7.5pt, weight: 650, fill: white)[០៣]]]]
-      #place(top + left, dx: 11.0mm, dy: 33.6mm)[#circle(radius: 3.4mm, fill: c-teal)[#align(center + horizon)[#text(size: 7.5pt, weight: 650, fill: white)[០៤]]]]
-      #place(top + left, dx: 5.1mm, dy: 15.4mm)[#circle(radius: 3.4mm, fill: c-sand-dark)[#align(center + horizon)[#text(size: 7.5pt, weight: 650, fill: white)[០៥]]]]
-      #place(bottom + center, dy: -2.2mm)[#text(size: 8.5pt, weight: 650, fill: c-teal)[ស្នូលផ្សារភ្ជាប់យុទ្ធសាស្ត្របញ្ចកោណ]]
-    ],
-    [
-      #block(width: 100%, stroke: (left: 2pt + c-sand-dark), inset: (left: 4.5mm, top: 1mm, bottom: 1mm))[
-        #grid(
-          columns: (auto, 1fr),
-          gutter: 3mm,
-          align: horizon,
-          lucide("users", color: c-sand-dark, size: 17pt),
-          text(size: 13.5pt, weight: 650, fill: c-teal)[០១ · ការអភិវឌ្ឍធនធានមនុស្ស],
-        )
-        #v(2.2mm)
-        #set par(leading: 9.5pt, justify: false)
-        #text(size: 11.5pt, fill: c-charcoal)[បំពាក់បំប៉នជំនាញសតវត្សរ៍ទី២១ ដល់ម្ចាស់អាជីវកម្ម និងបុគ្គលិកមូលដ្ឋាន ដើម្បីបង្កើនផលិតភាព និងភាពច្នៃប្រឌិត។]
-      ]
-    ],
-  )
-
-  #v(5.5mm)
-
-  // 2x2 ARCHITECTURAL PILLAR MATRIX (Pillars 02-05 with Lucide Icons & Gold/Teal Rules!)
-  #let p-card(icon-name, num, title, desc, accent) = [
-    #line(length: 100%, stroke: 1.3pt + accent)
-    #v(2.6mm)
-    #grid(
-      columns: (10.5mm, 1fr),
-      gutter: 3mm,
-      align: top,
-      lucide(icon-name, color: accent, size: 18pt),
-      [
-        #text(size: 9pt, weight: 600, fill: c-sand-dark)[សសរស្តម្ភទី #num]
-        #v(1mm)
-        #text(size: 12pt, weight: 650, fill: c-teal)[#title]
-        #v(1.2mm)
-        #set par(leading: 8.8pt, justify: false)
-        #text(size: 10.2pt, fill: c-charcoal)[#desc]
-      ],
-    )
-  ]
-
-  #grid(
-    columns: (1fr, 1fr),
-    column-gutter: 8mm,
-    row-gutter: 5.5mm,
-    align: top,
-    p-card("trending-up", "០២", "ពិពិធកម្មសេដ្ឋកិច្ច និងភាពប្រកួតប្រជែង", "លើកកម្ពស់ផលិតផលក្នុងស្រុកឱ្យប្រកួតប្រជែងជាមួយទំនិញនាំចូល។", c-teal),
-    p-card("briefcase", "០៣", "វិស័យឯកជន និងការងារ", "ពង្រឹងភាពរឹងមាំរបស់សហគ្រាសធុនតូច និងមធ្យម ដើម្បីបង្កើតការងារប្រកបដោយគុណភាព។", c-sand-dark),
-    p-card("sprout", "០៤", "ការអភិវឌ្ឍប្រកបដោយចីរភាព", "លើកទឹកចិត្តដល់ការប្រើប្រាស់បច្ចេកវិទ្យាបៃតង និងការការពារបរិស្ថាន។", c-sand-dark),
-    p-card("cpu", "០៥", "សេដ្ឋកិច្ច និងសង្គមឌីជីថល", "ជំរុញការប្រើប្រាស់ឧបករណ៍ឌីជីថលក្នុងការគ្រប់គ្រង និងទីផ្សារ។", c-teal),
-  )
-
-  #v(6mm)
-
-  // #01 Capacity Building & Entrepreneurship Training (ch1_ph01.jpg: 1422x948 landscape)
-  #doc-photo(
-    "/assets/chapter1/ch1_ph01.jpg",
-    w: 160mm,
-    h: 84mm,
-    cap: "ការបណ្តុះបណ្តាលពង្រឹងសមត្ថភាពធនធានមនុស្ស និងសហគ្រិនភាពមូលដ្ឋាន ស្របតាមសសរស្តម្ភទី១ នៃយុទ្ធសាស្ត្របញ្ចកោណ។",
-  )
-
-  #v(7mm)
-]
-
-// ==============================================================================
-// SPREAD 05 RIGHT (PDF PAGE 19 · FOLIO ១០ · RECTO): 1.3 THREE RATIONALES (01-03)
-// Unified 13.5pt c-teal single-line subtitles + balanced photo heights
-// ==============================================================================
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
@@ -963,7 +690,7 @@
         "/assets/training/fieldVisit/image copy 9.png",
         w: 90mm,
         h: 62mm,
-        cap: "វគ្គបណ្តុះបណ្តាលពង្រឹងសមត្ថភាពគ្រប់គ្រងស្ថាប័នដល់ម្ចាស់សហគ្រាសមូលដ្ឋាន។",
+        cap: "វគ្គបណ្តុះបណ្តាលពង្រឹងសមត្ថភាពគ្រប់គ្រងដល់ម្ចាស់សហគ្រាសមូលដ្ឋាន។",
       )
     ],
     [
@@ -987,7 +714,7 @@
         "/assets/photos/10.jpg",
         w: 100%,
         h: 65mm,
-        cap: "ឃ្លាំងស្តុកកសិផលខ្នាតធំ និងការចុះសម្ភាសន៍ស្វែងយល់ពីសង្វាក់ផ្គត់ផ្គង់សេដ្ឋកិច្ចខេត្ត។",
+        cap: "ឃ្លាំងស្តុកកសិផលនិងការចុះសម្ភាសន៍ពីសង្វាក់ផ្គត់ផ្គង់សេដ្ឋកិច្ច។",
       )
       #v(4mm)
       #sub-title("០២", [ការធ្វើទំនើបកម្មសេដ្ឋកិច្ច])
@@ -1003,7 +730,7 @@
         "/assets/chapter1/ch1_ph02.jpg",
         w: 100%,
         h: 65mm,
-        cap: "ការចុះផ្សារភ្ជាប់សហគ្រាសកែច្នៃតាមមូលដ្ឋានដើម្បីជំរុញសេដ្ឋកិច្ចចក្រា។",
+        cap: "ការចុះផ្សារភ្ជាប់សហគ្រាសកែច្នៃតាមមូលដ្ឋាន។",
       )
       #v(4mm)
       #sub-title("០៣", [និរន្តរភាពតំបន់])
@@ -1053,7 +780,7 @@
         "/assets/photos/14.jpg",
         w: 100%,
         h: 80mm,
-        cap: "ការតភ្ជាប់ខ្សែច្រវាក់ផលិតកម្ម និងឃ្លាំងស្តុកទំនិញទៅកាន់បណ្តាញទីផ្សារជាតិ។",
+        cap: "ការតភ្ជាប់ខ្សែច្រវាក់ផលិតកម្ម ទៅកាន់បណ្តាញទីផ្សារជាតិ។",
       )
       #v(4.5mm)
       #sub-title("០១", [ការតភ្ជាប់ពីថ្នាក់ខេត្តទៅថ្នាក់ជាតិ], size: 13pt)
@@ -1068,7 +795,7 @@
         "/assets/photos/09.jpg",
         w: 100%,
         h: 80mm,
-        cap: "កិច្ចសហប្រតិបត្តិការរវាងស្ថាប័នថ្នាក់ជាតិ ដៃគូអភិវឌ្ឍន៍ និងរដ្ឋបាលខេត្តកំពង់ធំ។",
+        cap: "កិច្ចសហការរវាងស្ថាប័នថ្នាក់ជាតិ ដៃគូនិងរដ្ឋបាលខេត្តកំពង់ធំ។",
       )
       #v(4.5mm)
       #sub-title("០២", [អភិបាលកិច្ច និងសហប្រតិបត្តិការអន្តរស្ថាប័ន], size: 13pt)
@@ -1117,12 +844,10 @@
         "/assets/photos/03.jpg",
         w: 100%,
         h: 64mm,
-        cap: "ការចុះផ្សារភ្ជាប់សហគមន៍ផលិតកម្មស្បៀងនៅតំបន់បឹងទន្លេសាប ដើម្បីពង្រឹងភស្តុភារ និងសន្តិសុខស្បៀង។",
+        cap: "ការចុះផ្សារភ្ជាប់សហគមន៍ផលិតកម្មស្បៀងនៅតំបន់បឹងទន្លេសាប។",
       )
     ],
   )
-
-  #v(5.5mm)
 
   #sub-title("០៤", [ភាពធន់នៃប្រព័ន្ធអេកូឡូស៊ី])
   #v(2.0mm)
@@ -1148,225 +873,8 @@
 
 // ==============================================================================
 // SPREAD 07 LEFT (PDF PAGE 22 · FOLIO ១៣ · VERSO): 1.4 CHALLENGES (01-03)
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  foreground: spread-rule(),
-  header: none,
-  footer: ch-footer("left", "១.៤ បញ្ហាប្រឈមជាប្រព័ន្ធក្នុងមូលដ្ឋាន", "១៣"),
-)[
-  #atlas-section-head("១.៤", [បញ្ហាប្រឈមជាប្រព័ន្ធក្នុងមូលដ្ឋាន])
-  #v(heading-gap)
+#include "ch1-approved/sections-14-15.typ"
 
-  #set par(leading: body-leading, justify: false)
-  #body-paragraph[
-    សហគ្រាសក្នុងខេត្តកំពង់ធំបានកំពុងជួបប្រទះបញ្ហាកកស្ទះជាច្រើន ដែលរារាំងដល់ភាពប្រកួតប្រជែងរបស់ពួកគេទាំងនៅលើទីផ្សារក្នុងស្រុក និងអន្តរជាតិ៖
-  ]
-
-  #v(group-gap)
-
-  #bleed-photo(
-    "/assets/training/fieldVisit/DSC_8583.jpg",
-    width: 182mm,
-    height: 97mm,
-    cap: "ការចុះត្រួតពិនិត្យស្ថានភាពហេដ្ឋារចនាសម្ព័ន្ធផលិតកម្ម និងតម្រូវការសម្ភារៈកែច្នៃរបស់សហគ្រាសក្នុងមូលដ្ឋាន។",
-  )
-
-  #v(5mm)
-
-  #grid(
-    columns: (56mm, 1fr),
-    column-gutter: 6mm,
-    row-gutter: 5mm,
-    align: top,
-    [#sub-title("០១", [តម្លៃផលិតផលកសិកម្មទាប], size: 12.5pt)],
-    [
-      #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
-        គ្រាប់ស្វាយចន្ទី ស្រូវ និងផលិតផលត្នោត ត្រូវបាននាំចេញក្នុងស្ថានភាពមិនទាន់កែច្នៃ ធ្វើឱ្យខេត្តបាត់បង់ឱកាសការងារ និងប្រាក់ចំណេញ។
-      ]
-    ],
-    [#sub-title("០២", [ភស្តុភារ និងហេដ្ឋារចនាសម្ព័ន្ធ], size: 12.5pt)],
-    [
-      #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
-        ចំណាយខ្ពស់លើភស្តុភារ វត្ថុធាតុដើមមិនទៀងទាត់ និងកង្វះឃ្លាំងស្វ័យប្រវត្តិ ឬខ្សែច្រវាក់ត្រជាក់ (Cold-chain) តភ្ជាប់#box[ទៅភ្នំពេញ។]
-      ]
-    ],
-    [#sub-title("០៣", [គម្លាតឌីជីថល], size: 12.5pt)],
-    [
-      #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
-        ម្ចាស់សហគ្រាសនៅមានកម្រិតចំណេះដឹងឌីជីថល ដែលដាក់កំហិតដល់ពាណិជ្ជកម្មអេឡិចត្រូនិក និងការគ្រប់គ្រងផ្អែកលើទិន្នន័យ។
-      ]
-    ],
-  )
-
-  #v(7mm)
-]
-
-// ==============================================================================
-// SPREAD 07 RIGHT (PDF PAGE 23 · FOLIO ១៤ · RECTO): 1.4 CHALLENGES (01 & 02)
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-paper,
-  foreground: spread-rule(right: true),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "បញ្ហាប្រឈមនៃនវានុវត្តន៍"),
-  footer: ch-footer("right", "១.៤ បញ្ហាប្រឈមនៃនវានុវត្តន៍ (០១–០២)", "១៤"),
-)[
-  #v(1mm)
-  #text(size: 19pt, weight: 650, fill: c-teal)[បញ្ហាប្រឈមនៃនវានុវត្តន៍ក្នុងប្រព័ន្ធអេកូឡូស៊ីសហគ្រាស]
-  #v(group-gap)
-
-  #grid(
-    columns: (90mm, 1fr),
-    gutter: 6mm,
-    align: top,
-    [
-      #doc-photo(
-        "/assets/training/training1/HAK_-8.jpg",
-        w: 90mm,
-        h: 60mm,
-        cap: "ម្ចាស់សហគ្រាសវ័យចំណាស់កំពុងរៀនសូត្រផ្នត់គំនិតគ្រប់គ្រង និងការដោះស្រាយបញ្ហាបែបទំនើប។",
-      )
-    ],
-    [
-      #sub-title("០១", [ផ្នត់គំនិតប្រពៃណីដែលចាក់គ្រឹះយ៉ាងជ្រៅ], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
-        ម្ចាស់អាជីវកម្មជាច្រើនដំណើរការអាជីវកម្មដោយផ្អែកលើទម្លាប់តាមបែបវិចារណញាណដែលបានបន្តពីមួយជំនាន់ទៅមួយជំនាន់ ដែលបង្កើតឱ្យមានការប្រឆាំងនឹងការទទួលយកវិធីសាស្ត្រដោះស្រាយបញ្ហាដែលមានរចនាសម្ព័ន្ធដូចជា Design~Thinking។
-      ]
-    ],
-  )
-
-  #v(6mm)
-
-  #sub-title("០២", [កង្វះខាតធនធានសម្រាប់បង្កើតគំរូសាកល្បង])
-  #v(heading-gap)
-  #set par(leading: body-leading, justify: false)
-  #body-paragraph[
-    សហគ្រាសតូចៗខ្វះកញ្ចប់ថវិកាបម្រុងដែលចាំបាច់ដើម្បីធ្វើតេស្តសាកល្បងលើការផ្លាស់ប្តូរផលិតផលថ្មីៗ ដែលនាំឱ្យពួកគេមានការភ័យខ្លាចក្នុងការពិសោធន៍ និងការបរាជ័យ។
-  ]
-  #v(3mm)
-  #v(2mm)
-  // #03 Small Co-op & Production Prototyping Support (ch1_ph03.jpg: 1422x948 landscape)
-  #doc-photo(
-    "/assets/chapter1/ch1_ph03.jpg",
-    w: 100%,
-    h: 94mm,
-    cap: "ខ្សែច្រវាក់ផលិតកម្មខ្នាតតូចដែលត្រូវការធនធានគាំទ្រសម្រាប់ការពិសោធន៍ផលិតផលថ្មីៗ។",
-  )
-
-  #v(7mm)
-]
-
-// ==============================================================================
-// SPREAD 08 LEFT (PDF PAGE 24 · FOLIO ១៥): CHALLENGES (03–04)
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  background: challenge-spread-art(),
-  foreground: spread-rule(),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "បញ្ហាប្រឈមនៃនវានុវត្តន៍"),
-  footer: ch-footer("left", "១.៤ បញ្ហាប្រឈមនៃនវានុវត្តន៍ (០៣–០៤)", "១៥"),
-)[
-  #block(height: 123mm, spacing: 0pt)[
-    #v(1mm)
-    #atlas-section-head("១.៤", [បញ្ហាប្រឈមនៃនវានុវត្តន៍])
-  ]
-  #v(caption-gap)
-  #block(height: 9.5mm, spacing: 0pt)[
-    #set par(leading: caption-leading, justify: false)
-    #text(size: caption-size, fill: c-muted)[ការចុះសម្ភាសន៍ និងពិនិត្យតម្រូវការបំពាក់ឧបករណ៍កែច្នៃទំនើបនៅទីតាំងរោងចក្រក្នុងស្រុក។]
-  ]
-  #v(5mm)
-  // Widened left photo column to 76mm x 54mm landscape (1.41 aspect matching 1.50 ch1_ph04.jpg) so warehouse & people aren't clipped
-  #grid(
-    columns: (76mm, 1fr),
-    gutter: 6mm,
-    align: top,
-    doc-photo(
-      "/assets/chapter1/ch1_ph04.jpg",
-      w: 100%,
-      h: 54mm,
-      cap: "ឃ្លាំងស្តុកទុក និងភស្តុភារកសិផលដែលទាមទារការតភ្ជាប់ទីផ្សារឱ្យកាន់តែរឹងមាំ។",
-    ),
-    [
-      #sub-title("០៣", [កង្វះខាតហេដ្ឋារចនាសម្ព័ន្ធកែច្នៃ])
-      #v(2.2mm)
-      #body-paragraph(narrow: true)[ការខ្វះខាតកន្លែងកែច្នៃដែលមានស្វ័យប្រវត្តិកម្ម និងការខ្វះប្រព័ន្ធរក្សាទុកត្រជាក់ (Cold-chain) ដែលមានស្ថិរភាព បានធ្វើឱ្យពិបាកខាងបច្ចេកទេសក្នុងការធ្វើឱ្យនវានុវត្តន៍ផ្នែកសុវត្ថិភាពចំណីអាហារមានភាពទូលំទូលាយ។]
-      #v(4.5mm)
-      #line(length: 100%, stroke: 0.4pt + c-sand-dark.transparentize(40%))
-      #v(3.5mm)
-      #sub-title("០៤", [ភាពឯកោនៃខ្សែច្រវាក់ផ្គត់ផ្គង់])
-      #v(2.2mm)
-      #body-paragraph(narrow: true)[ដោយសារខ្សែច្រវាក់ផ្គត់ផ្គង់មានភាពបែកខ្ញែក និងប្រព័ន្ធភស្តុភារផ្តោតទៅលើការធ្វើពាណិជ្ជកម្មតាមព្រំដែនជាងទីក្រុងធំៗ ធ្វើឱ្យអាជីវកម្មពិបាកក្នុងការស្វែងរកវត្ថុធាតុដើមដែលចាំបាច់ ដើម្បីធ្វើការសាកល្បងការអនុវត្តសេដ្ឋកិច្ចចក្រា (Circular Economy)។]
-    ],
-  )
-]
-
-// ==============================================================================
-// SPREAD 08 RIGHT (PDF PAGE 25 · FOLIO ១៦): SOLUTIONS AND OBJECTIVES (01–03)
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-paper,
-  background: challenge-spread-art(right: true),
-  foreground: spread-rule(right: true),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ដំណោះស្រាយ និងគោលបំណង"),
-  footer: ch-footer("right", "១.៥ ដំណោះស្រាយ គោលបំណង និងសារៈសំខាន់", "១៦"),
-)[
-  #block(height: 123mm, spacing: 0pt)[
-    #v(1mm)
-    #atlas-section-head("១.៥", [ដំណោះស្រាយ គោលបំណង និងសារៈសំខាន់])
-  ]
-  #v(caption-gap)
-  #block(height: 9.5mm, spacing: 0pt)[
-    #pad(left: 33mm)[
-      #set par(leading: caption-leading, justify: false)
-      #text(size: caption-size, fill: c-muted)[សិក្ខាកាមសហគ្រិនកំពុងពិភាក្សា និងគូសវាសគំរូអាជីវកម្មប្រកបដោយនវានុវត្តន៍ជាក្រុមក្នុងវគ្គ#box[បណ្តុះបណ្តាល។]]
-    ]
-  ]
-  #v(5mm)
-  #body-paragraph[#kh-em[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ] មានចក្ខុវិស័យក្លាយជាគំរូនៃប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍មួយ ដែលជាទីតាំងសម្រាប់សហគ្រិន អ្នកច្នៃប្រឌិត អ្នកស្រាវជ្រាវ និងមន្ត្រីចាប់ពីថ្នាក់មូលដ្ឋាន ក្នុងការបញ្ចូលនវានុវត្តន៍ភាពទៅក្នុងប្រព័ន្ធទីផ្សារ និងប្រព័ន្ធអភិបាលកិច្ចសម្រាប់អនាគតកម្ពុជា។]
-  #v(4.5mm)
-  #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(35%))
-  #v(3.5mm)
-  #text(size: 13.5pt, weight: 600, fill: c-teal)[គម្រោងនេះមានគោលបំណងចម្បងទាំង ៣]
-  #v(3.5mm)
-  #grid(
-    columns: (58mm, 1fr),
-    column-gutter: 5mm,
-    row-gutter: 5mm,
-    align: top,
-    [#sub-title("០១", [បង្ហាញសក្តានុពលក្នុងស្រុក], size: 12.5pt)],
-    [
-      #set par(leading: body-leading)
-      #body-paragraph[អនុញ្ញាតឱ្យសហគមន៍ចូលរួមចំណែកក្នុងការសម្រេចបាននូវវឌ្ឍនភាពប្រកបដោយនវានុវត្តន៍ ចីរភាព និងនិរន្តរភាព ក្រោមយុទ្ធសាស្ត្របញ្ចកោណ។]
-    ],
-    [#sub-title("០២", [ផ្តល់ឱកាសដល់ ២០ សហគ្រាស], size: 12.5pt)],
-    [
-      #set par(leading: body-leading)
-      #body-paragraph[ផ្តល់ឱកាសឱ្យសិក្ខាកាមទាំង ២០ រូបបញ្ចូលគំនិតនវានុវត្តន៍ក្នុងអាជីវកម្ម ដើម្បីទាក់ទាញវិនិយោគ និងពង្រឹងសហគ្រិនភាពខេត្ត។]
-    ],
-    [#sub-title("០៣", [ស្វែងរកម្ចាស់ជ័យលាភី ៣ រូប], size: 12.5pt)],
-    [
-      #set par(leading: body-leading)
-      #body-paragraph[ស្វែងរកម្ចាស់ជ័យលាភីកំពូលទាំង ៣ រូប ដែលមានភាពនវានុវត្តន៍ខ្ពស់ជាងគេ ព្រមទាំងទទួលរង្វាន់ទឹកប្រាក់សរុប ៤៨,០០០,០០០ រៀល។]
-    ],
-  )
-]
-
-// ==============================================================================
-// SPREAD 09 LEFT (PDF PAGE 26 · FOLIO ១៧ · VERSO): 1.5 DIMENSIONS 01 & 02
-// ==============================================================================
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
@@ -1674,298 +1182,5 @@
 // Continuous Gold Timeline Track placed strictly at dy=28mm inside 25mm top margin (y=53mm)
 // EXACT same vertical y=53mm height on facing Folio 22 so track crosses gutter seamlessly!
 // ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  foreground: spread-rule(),
-  header: none,
-  footer: ch-footer("left", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០១–០២)", "២១"),
-)[
-  // Gold timeline track anchored at dy=28mm -> exits cleanly off right bleed edge at dx=182mm
-  #place(top + left, dx: 0mm, dy: 28mm)[
-    #line(start: (0mm, 0mm), end: (182mm, 0mm), stroke: 1.2pt + c-sand-dark)
-  ]
-  #place(top + left, dx: 4mm, dy: 25.5mm)[
-    #circle(radius: 2.5mm, fill: c-teal)
-  ]
-  #place(top + left, dx: 88mm, dy: 25.5mm)[
-    #circle(radius: 2.5mm, fill: c-sand-dark)
-  ]
+#include "ch1-approved/section-17.typ"
 
-  #atlas-section-head("១.៧", [ដំណាក់កាលស្នូលទាំង ៧ នៃការអនុវត្តគម្រោង])
-  #v(heading-gap)
-  #set par(leading: compact-leading, justify: false)
-  #body-paragraph[
-    ដំណើរការអនុវត្តប្រទាក់ក្រឡាគ្នាចំនួន ៧ ដំណាក់កាល ចាប់ពីការប្រកាសទទួលពាក្យ រហូតដល់ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ។
-  ]
-
-  #v(8mm)
-
-  // Landscape-proportioned 2-column Stage Flow (76x70mm = 1.09 ratio preserves faces while balancing facing p.31!)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 7mm,
-    align: top,
-    [
-      #text(size: 12pt, weight: 600, fill: c-teal)[ដំណាក់កាលទី ១ · កក្កដា–សីហា ២០២៥]
-      #v(3.5mm)
-      #doc-photo(
-        "/assets/training/training1/kimhak_33.jpg",
-        w: 100%,
-        h: 70mm,
-        cap: "បេក្ខជនសហគ្រិនក្នុងខេត្តកំពង់ធំចូលរួមសិក្ខាសាលា និងបំពេញពាក្យចូលរួមគម្រោង។",
-      )
-      #v(7mm)
-      #sub-title("០១", [ការប្រកាសទទួលពាក្យចុះឈ្មោះ], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
-        យុទ្ធនាការផ្សព្វផ្សាយទូលំទូលាយទូទាំង ៨ ស្រុក-ក្រុង និងបើកទទួលពាក្យចុះឈ្មោះ ដោយទទួលបានសហគ្រិនដាក់ពាក្យសរុប #kh-em[១១១ នាក់] មកពីគ្រប់វិស័យស្នូលក្នុងខេត្តកំពង់ធំ។
-      ]
-    ],
-    [
-      #text(size: 12pt, weight: 600, fill: c-sand-dark)[ដំណាក់កាលទី ២ · កញ្ញា–តុលា ២០២៥]
-      #v(3.5mm)
-      // #07 Field Site Assessment Interview (ch1_ph07.jpg: 1422x948 -> 76x70mm preserves all 4 people around table!)
-      #doc-photo(
-        "/assets/chapter1/ch1_ph07.jpg",
-        w: 100%,
-        h: 70mm,
-        cap: "ក្រុមការងារចុះសម្ភាសន៍ និងវាយតម្លៃសក្តានុពលផ្ទាល់ដល់មូលដ្ឋានអាជីវកម្មរបស់បេក្ខជន។",
-      )
-      #v(7mm)
-      #sub-title("០២", [ការចុះវាយតម្លៃ និងសម្ពោធគម្រោង#box[ផ្លូវការ]], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
-        ក្រុមការងារចុះវាយតម្លៃផ្ទាល់ដល់ទីតាំងអាជីវកម្មនៅតាមស្រុក-ក្រុង និងរៀបចំពិធីសម្ពោធគម្រោងជាផ្លូវការ ដោយបានជ្រើសរើសសហគ្រាសឆ្នើមចំនួន #kh-em[២០ សហគ្រាស] ចូលរួមកម្មវិធី។
-      ]
-    ],
-  )
-]
-
-// ==============================================================================
-// SPREAD 11 RIGHT (PDF PAGE 31 · FOLIO ២២ · RECTO): 1.7 TIMELINE STAGES 03 & 04
-// Matching dy=28mm horizontal gold track (y=53mm) meets Folio 21 seamlessly at gutter!
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-paper,
-  foreground: spread-rule(right: true),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ដំណាក់កាលស្នូលទាំង ៧"),
-  footer: ch-footer("right", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០៣–០៤)", "២២"),
-)[
-  // Continuous Horizontal Track anchored at EXACT same dy=28mm (y=53mm from page top!)
-  #place(top + left, dx: -22mm, dy: 28mm)[
-    #line(start: (0mm, 0mm), end: (210mm, 0mm), stroke: 1.2pt + c-sand-dark)
-  ]
-  #place(top + left, dx: 2mm, dy: 25.5mm)[
-    #circle(radius: 2.5mm, fill: c-teal)
-  ]
-  #place(top + left, dx: 92mm, dy: 25.5mm)[
-    #circle(radius: 2.5mm, fill: c-sand-dark)
-  ]
-
-  // Matching Masthead & bridge text cleanly above the dy=28mm timeline track
-  #text(size: 19pt, weight: 650, fill: c-teal)[វគ្គបណ្តុះបណ្តាលសមត្ថភាព និងពិសោធន៍នវានុវត្តន៍]
-  #v(heading-gap)
-  #set par(leading: compact-leading, justify: false)
-  #body-paragraph(narrow: true)[
-    ដំណាក់កាលប្រតិបត្តិការស៊ីជម្រៅក្នុងមន្ទីរពិសោធន៍ ដើម្បីផ្លាស់ប្តូរផ្នត់គំនិត និងបង្កើតគំរូផលិតផលសាកល្បងថ្មី។
-  ]
-
-  #v(8mm)
-
-  // Symmetric 2-Column Vertical Flow matching Folio 21 (Stage 03 | Stage 04 directly below gold dots -> ZERO dead gaps!)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 7mm,
-    align: top,
-    [
-      #text(size: 12pt, weight: 600, fill: c-teal)[ដំណាក់កាលទី ៣ · តុលា–វិច្ឆិកា ២០២៥]
-      #v(3.5mm)
-      #doc-photo(
-        "/assets/training/training1/kimhak_98.jpg",
-        w: 100%,
-        h: 90mm,
-        cap: "ម្ចាស់សហគ្រាសចូលរួមសិក្សា និងពិភាក្សាក្នុងវគ្គបណ្តុះបណ្តាលសមត្ថភាពស្នូលទាំង ៣។",
-      )
-      #v(4.5mm)
-      #sub-title("០៣", [វគ្គបណ្តុះបណ្តាលសមត្ថភាពស្នូល], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
-        វគ្គបណ្តុះបណ្តាលធំៗទាំង ៣ ផ្តោតលើការផ្លាស់ប្តូរផ្នត់គំនិត Design Thinking គំរូអាជីវកម្ម ការគ្រប់គ្រងធនធានមនុស្ស ហិរញ្ញវត្ថុ និងយុទ្ធសាស្ត្រទីផ្សារទំនើបសម្រាប់ម្ចាស់សហគ្រាសទាំង ២០។
-      ]
-    ],
-    [
-      #text(size: 12pt, weight: 600, fill: c-sand-dark)[ដំណាក់កាលទី ៤ · វិច្ឆិកា–ធ្នូ ២០២៥]
-      #v(3.5mm)
-      #doc-photo(
-        "/assets/training/training4/DSCF0230.jpg",
-        w: 100%,
-        h: 90mm,
-        cap: "ការបង្ហាញគំរូអាជីវកម្ម និងគំនិតកែច្នៃផលិតផលថ្មីៗនៅក្នុងវគ្គពិសោធន៍នវានុវត្តន៍។",
-      )
-      #v(4.5mm)
-      #sub-title("០៤", [វគ្គពិសោធន៍នវានុវត្តន៍ និងបង្កើតគំរូ], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
-        ដំណើរការពិសោធន៍នវានុវត្តន៍ និងការកែច្នៃបង្កើតផលិតផលគំរូសាកល្បងថ្មី (Prototyping) ដោយមានការគាំទ្របច្ចេកទេស និងការបង្វឹក ១-ទល់-១ ដើម្បីត្រៀមដាក់លក់លើទីផ្សារ។
-      ]
-    ],
-  )
-]
-
-// ==============================================================================
-// SPREAD 12 LEFT (PDF PAGE 32 · FOLIO ២៣ · VERSO): 1.7 TIMELINE STAGES 05 & 06
-// Smooth i-ii fade below caption + Aligned dy=13mm cross-gutter track
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: c-paper,
-  foreground: spread-rule(),
-  background: finale-background(),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ដំណាក់កាលស្នូលទាំង ៧"),
-  footer: ch-footer("left", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០៥–០៦)", "២៣"),
-)[
-  // Continuous Horizontal Track anchored at dy=13mm (y=38mm from page top)
-  #place(top + left, dx: 0mm, dy: 13mm)[
-    #line(start: (0mm, 0mm), end: (182mm, 0mm), stroke: 1.2pt + c-sand-dark)
-  ]
-  #place(top + left, dx: 4mm, dy: 10.5mm)[
-    #circle(radius: 2.5mm, fill: c-teal)
-  ]
-  #place(top + left, dx: 73mm, dy: 10.5mm)[
-    #circle(radius: 2.5mm, fill: c-sand-dark)
-  ]
-
-  #block(height: 6.5mm)[
-    #grid(
-      columns: (69mm, 1fr),
-      gutter: 6mm,
-      text(size: 12pt, weight: 600, fill: c-teal)[ដំណាក់កាលទី ៥ · ធ្នូ ២០២៥],
-      text(size: 12pt, weight: 600, fill: c-sand-dark)[ដំណាក់កាលទី ៦ · ធ្នូ ២០២៥ – មករា ២០២៦],
-    )
-  ]
-
-  #v(11mm)
-
-  #grid(
-    columns: (84mm, 1fr),
-    gutter: 6.5mm,
-    align: top,
-    [
-      #doc-photo(
-        "/assets/training/training4/DSM09506.jpg",
-        w: 84mm,
-        h: 48mm,
-        cap: "សិក្ខាកាមទាំង ២០ រូប និងក្រុមការងារចូលរួមកម្មវិធីដកពិសោធន៍ និងសិក្សារៀនសូត្រជាមួយគ្នា។",
-      )
-    ],
-    [
-      #sub-title("០៥", [ដំណើរទស្សនកិច្ចសិក្សា InnoTour], size: 13pt)
-      #v(heading-gap)
-      #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
-        ដំណើរទស្សនកិច្ចសិក្សាដកពិសោធន៍ InnoTour រយៈពេល ២ ថ្ងៃនៅខេត្តសៀមរាប ដើម្បីឱ្យសហគ្រិនបានទស្សនារោងចក្រកែច្នៃគំរូ ការវេចខ្ចប់ស្តង់ដារ និងផ្លាស់ប្តូរបទពិសោធន៍ដោយផ្ទាល់។
-      ]
-    ],
-  )
-
-  #v(6mm)
-
-  #sub-title("០៦", [ការផលិតវីដេអូឯកសារ និងផ្សព្វផ្សាយឌីជីថល])
-  #v(2mm)
-  #set par(leading: body-leading, justify: false)
-  #body-paragraph[
-    ការចុះផលិតខ្សែវីដេអូឯកសារអាជីវកម្មនៅតាមមូលដ្ឋានផ្ទាល់ និងការបើកយុទ្ធនាការផ្សព្វផ្សាយលើបណ្តាញសង្គម ដើម្បីលើកកម្ពស់កិត្តិនាមម៉ាកយីហោរបស់សហគ្រាសក្នុងស្រុក។
-  ]
-  #v(4mm)
-  #doc-photo(
-    "/assets/training/training4/DSC_8562.jpg",
-    w: 100%,
-    h: 92mm,
-    cap: "ក្រុមការងារចុះថតវីដេអូឯកសារ និងសម្ភាសន៍ម្ចាស់កសិដ្ឋានផលិតកម្មនៅទីតាំងមូលដ្ឋានផ្ទាល់។",
-  )
-]
-
-// ==============================================================================
-// SPREAD 12 RIGHT (PDF PAGE 33 · FOLIO ២៤ · RECTO): 1.7 TIMELINE FINALE (STAGE 07)
-// Matched 19pt c-teal 07 Title + 3 Boxed KPI Indicators + Smooth i-ii Panorama Fade
-// ==============================================================================
-#page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-paper,
-  foreground: spread-rule(right: true),
-  background: finale-background(right: true),
-  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ព្រឹត្តិការណ៍ផ្តាច់ព្រ័ត្រ"),
-  footer: ch-footer("right", "១.៧ ដំណាក់កាលទី ៧ · ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ", "២៤"),
-)[
-  // Continuous Horizontal Track anchored at EXACT same dy=13mm arriving from Left Gutter
-  #place(top + left, dx: -22mm, dy: 13mm)[
-    #line(start: (0mm, 0mm), end: (24mm, 0mm), stroke: 1.4pt + c-sand-dark)
-  ]
-  #place(top + left, dx: 2mm, dy: 9.5mm)[
-    #circle(radius: 3.5mm, fill: c-teal, stroke: 1.2pt + c-sand-dark)
-  ]
-
-  #block(height: 6.5mm)[
-    #pad(left: 12mm)[
-      #text(size: 12pt, weight: 600, fill: c-sand-dark)[ដំណាក់កាលទី ៧ · មីនា ២០២៦ · វគ្គផ្តាច់ព្រ័ត្រ]
-    ]
-  ]
-
-  #v(10mm)
-
-  // Primary Finale Title (07 and Title wording EXACT same 19pt c-teal 650!)
-  #ch-section-title("០៧", [ទិវាប្រកួតប្រជែងឡើងពេជ្រចុងក្រោយ និងពិធីប្រគល់រង្វាន់ជ័យលាភី])
-
-  #v(group-gap)
-
-  #set par(leading: body-leading, justify: false)
-  #body-paragraph[
-    ទិវាប្រកួតប្រជែងគំនិតនវានុវត្តន៍ចុងក្រោយបានប្រព្រឹត្តទៅដោយមានអ្នកចូលរួមចំនួន #kh-em[១៦៣ នាក់] ដើម្បីវាយតម្លៃសមិទ្ធផលជាក់ស្តែងរបស់សហគ្រាសទាំង #kh-em[២០] និងស្វែងរកឃើញម្ចាស់ជ័យលាភីកំពូលទាំង #kh-em[៣ រូប] ទទួលបានប្រាក់រង្វាន់ពូជសរុប #kh-em[៤៨,០០០,០០០ រៀល] (១៦ លានរៀលក្នុងមួយសហគ្រាស) ព្រមទាំងពានរង្វាន់ពិសេសចំនួន #kh-em[២] ទៀត សម្រាប់គាំទ្រការអភិវឌ្ឍផលិតផល និងពង្រីកទីផ្សារប្រកបដោយនិរន្តរភាព។
-  ]
-
-  #v(7mm)
-
-  // 3 Equal-Height Delicate 0.4pt Soft-Black Stroke-Only Finale Metric Boxes (matches Folio 03)
-  #grid(
-    columns: (1fr, 1fr, 1fr),
-    gutter: 4.5mm,
-    [
-      #block(width: 100%, height: 23mm, fill: c-paper.transparentize(4%), stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 2.8mm))[
-        #text(size: 18pt, weight: 600, fill: c-teal)[៤៨ លាន រៀល]
-        #v(1.2mm)
-        #text(size: caption-size, fill: c-muted)[ប្រាក់រង្វាន់ពូជសរុប]
-      ]
-    ],
-    [
-      #block(width: 100%, height: 23mm, fill: c-paper.transparentize(4%), stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 2.8mm))[
-        #text(size: 18pt, weight: 600, fill: c-sand-dark)[៣ + ២]
-        #v(1.2mm)
-        #text(size: caption-size, fill: c-muted)[ជ័យលាភីកំពូល និងពានពិសេស]
-      ]
-    ],
-    [
-      #block(width: 100%, height: 23mm, fill: c-paper.transparentize(4%), stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 2.8mm))[
-        #text(size: 18pt, weight: 600, fill: c-teal)[១៦៣ នាក់]
-        #v(1.2mm)
-        #text(size: caption-size, fill: c-muted)[អ្នកចូលរួមទិវាផ្តាច់ព្រ័ត្រ]
-      ]
-    ],
-  )
-
-  #place(top + left, dy: 231mm)[
-    #block(width: 160mm)[
-      #set par(leading: caption-leading, justify: false)
-      #text(size: caption-size, fill: c-muted)[ម្ចាស់សហគ្រាសបង្ហាញផលិតផលនវានុវត្តន៍ និងគំរូអាជីវកម្មជាក់ស្តែងនៅលើវេទិកាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ ថ្ងៃទី ២១ ខែមីនា ឆ្នាំ២០២៦។]
-    ]
-  ]
-]

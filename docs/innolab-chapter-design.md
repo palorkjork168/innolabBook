@@ -1,10 +1,10 @@
 # InnoLab chapter design guide
 
-Chapter 1 V3 is the approved design reference for Chapter 2 and later chapter previews. Use the same typography, reading rhythm, and palette. Let each chapter's subject, photographs, and content determine its layouts.
+The implemented Chapter 1 in `main.pdf` is the approved design reference for Chapter 2 and later chapter previews. Use the same typography, reading rhythm, and palette. Let each chapter's subject, photographs, and content determine its layouts.
 
-[Approved Chapter 1 PDF](../scratch/ch1-v3-revision/ch1_v3_revision.pdf) · [Facing-spread contact sheet](../scratch/ch1-v3-revision/previews/contact-sheet.png) · [Typst source](../scratch/ch1-v3-revision/ch1_v3_revision.typ)
+[Approved production PDF](../main.pdf) · [Chapter 1 source](../chapters/chapter-01.typ) · [Confirmed Chapter 1 decisions](chapter-01-review-decisions.md)
 
-The reference files are local review artifacts in `scratch/`. Preserve the approved set through production integration. This guide records the reusable settings independently of those files.
+Chapter 1 is integrated into permanent production modules and assets. Its completed scratch previews were removed after final user confirmation; compact approval and QA records remain in `docs/chapter-01-archive/`. New chapter previews stay in scratch until separately approved and integrated.
 
 ## Typography
 
@@ -59,7 +59,7 @@ Use [the current production PDF](../main.pdf) as the visual reference. Use the f
 | v–vi | Full-bleed portrait with a soft teal fade behind the name on folio v. Folio vi has a white field, teal headings, dark body text, and the group photo. | [Acknowledgements](../frontmatter/acknowledgements.typ) |
 | ០១–០២ | Dimmed elephant monument with a soft bottom fade and an oversized Khmer numeral on folio ០១. Folio ០២ carries the introduction, section index, and context on white. | [Chapter 1](../chapters/chapter-01.typ) |
 
-The current production baseline is 98 PDF pages. The project's 72-page target remains a separate pagination task. For layout revisions, verify actual folios, page count, and contents links against the current baseline.
+The current production baseline is 106 PDF pages. The project's 72-page target remains a separate pagination task. For layout revisions, verify actual folios, page count, and contents links against the current baseline.
 
 ## Antigravity handoff
 

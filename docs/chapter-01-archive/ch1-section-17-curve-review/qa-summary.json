@@ -1,0 +1,17 @@
+{
+  "pages": 4,
+  "source": "section 1.7, production folios 21\u201324; user refers to these as 23\u201326",
+  "text_and_images": "stages 01\u201304 swapped; original wording, photos, captions and dimensions retained",
+  "track_y_mm": [
+    53,
+    53,
+    38,
+    38
+  ],
+  "middle_track": "smooth curve from y=53 mm at incoming edge to y=38 mm at original line start",
+  "rendered_text_preserved": "first three pages verified by extraction; final page source wording preserved, heading weight change affects Khmer extraction",
+  "approval": "design approved; production integration deferred",
+  "production_modified": false,
+  "final_pair": "original layout restored; only curve added on first page and stage 07 title changed to 13.5 pt / 600 subtitle",
+  "build_validation": "passed"
+}

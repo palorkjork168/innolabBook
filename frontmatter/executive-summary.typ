@@ -97,12 +97,15 @@
   stroke: kpi-stroke,
   inset: (x: 3.2mm, y: 3.2mm),
 )[
-  #text(font: font-display, size: 18pt, weight: 650, fill: accent)[#num]\
-  #v(1.6mm)
-  #text(font: font-display, size: 9.8pt, weight: 600, fill: c-teal)[#unit]\
-  #v(1mm)
-  #set par(leading: 6.5pt, justify: false)
-  #text(font: font-body, size: 9.2pt, fill: c-muted)[#label]
+  #align(center + horizon)[
+    #set align(center)
+    #set par(leading: 6.5pt, justify: false, spacing: 0pt)
+    #text(font: font-display, size: 18pt, weight: 650, fill: accent)[#num]
+    #v(2.4mm)
+    #text(font: font-display, size: 9.8pt, weight: 600, fill: c-teal)[#unit]
+    #v(1.6mm)
+    #text(font: font-body, size: 9.2pt, fill: c-muted)[#label]
+  ]
 ]
 
 // Achievement Pillar: unified 13.5pt weight 600 #114554 + soft horizontal divider

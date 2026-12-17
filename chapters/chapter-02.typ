@@ -248,13 +248,11 @@
   name,
   role,
   footer-label,
-  watermark-top,
-  watermark-mid,
   side: "left",
-  portrait-dy: 25mm,
-  portrait-h: 240mm,
-  portrait-w: 192mm,
-  portrait-dx: 4mm,
+  photo-dx: 0mm,
+  photo-dy: 0mm,
+  photo-w: 210mm,
+  photo-h: 297mm,
 ) = {
   let is-right = side == "right"
   let page-m = if is-right {
@@ -267,32 +265,9 @@
     margin: page-m,
     fill: c-aqua-mid,
     background: [
-      #rect(
-        width: 210mm,
-        height: 297mm,
-        stroke: none,
-        fill: gradient.linear(
-          angle: 112deg,
-          (c-aqua-top, 0%),
-          (c-aqua-mid, 48%),
-          (c-sand-cream, 100%),
-        ),
-      )
-      #place(top + right, dx: -16mm, dy: 26mm)[
-        #set par(leading: 9pt, justify: false)
-        #align(right)[
-          #text(font: font-display, size: 27pt, weight: 650, fill: c-teal.transparentize(84%))[#watermark-top]
-        ]
-      ]
-      #place(top + left, dx: 14mm, dy: 126mm)[
-        #set par(leading: 9pt, justify: false)
-        #text(font: font-display, size: 26pt, weight: 650, fill: c-teal.transparentize(86%))[#watermark-mid]
-      ]
-      #place(top + left, dx: 0mm, dy: portrait-dy)[
-        #block(width: 210mm, height: 297mm - portrait-dy, clip: true)[
-          #place(top + left, dx: portrait-dx)[
-            #image(portrait-path, width: portrait-w, height: portrait-h)
-          ]
+      #block(width: 210mm, height: 297mm, clip: true)[
+        #place(top + left, dx: photo-dx, dy: photo-dy)[
+          #image(portrait-path, width: photo-w, height: photo-h)
         ]
       ]
       #place(top + left, dy: 188mm)[
@@ -453,24 +428,6 @@
   ]
 ]
 
-// Exact Chapter 1 Opener dark atmospheric dim + lower teal fade
-#let opening-crop() = {
-  place(top + left)[
-    #block(width: 210mm, height: 297mm, clip: true)[
-      #image("/assets/photos/04.jpg", width: 210mm, height: 297mm, fit: "cover")
-    ]
-  ]
-  place(top + left)[
-    #rect(width: 210mm, height: 297mm, stroke: none, fill: gradient.linear(
-      angle: 90deg,
-      (c-teal-dark.transparentize(22%), 0%),
-      (c-teal-dark.transparentize(36%), 42%),
-      (c-teal.transparentize(8%), 70%),
-      (c-teal, 100%),
-    ))
-  ]
-}
-
 // Replacement panorama across folios 47-48, framed to keep faces clear of the gutter and edges.
 #let mentoring-crop(right: false) = {
   let vis = if right { 156mm } else { 132mm }
@@ -514,23 +471,36 @@
 
 // ==============================================================================
 // SPREAD 01 — PAGES 01–02 (FOLIOS ២៥–២៦)
-// EXACT CHAPTER 1 OPENER ARCHITECTURE: 40pt top-left white title, 400pt two-tone '០២',
-// dark-teal atmospheric blend, dy=274mm gold hairline, Folio 26 TOC index (២.១–២.៧) + Launch
+// Approved Chapter 1 opener rhythm with a compact launch summary on folio ២៦.
 // ==============================================================================
 
 // PAGE 01 (LEFT · FOLIO ២៥) — OPENER MATCHING CHAPTER 1 FOLIO ០១
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
-  fill: c-teal,
+  fill: c-teal-dark,
   background: [
-    #opening-crop()
-    #place(top + left, dx: 5mm, dy: 154mm)[
+    #image("/assets/photos/04.jpg", width: 210mm, height: 297mm, fit: "cover")
+    #place(top + left)[
+      #rect(
+        width: 210mm,
+        height: 297mm,
+        stroke: none,
+        fill: gradient.linear(
+          angle: 90deg,
+          (c-teal-dark.transparentize(18%), 0%),
+          (c-teal-dark.transparentize(65%), 38%),
+          (c-teal-dark.transparentize(48%), 62%),
+          (c-teal-dark.transparentize(8%), 100%),
+        ),
+      )
+    ]
+    #place(top + left, dx: 12mm, dy: 146mm)[
       #grid(
         columns: (auto, auto),
         gutter: 4mm,
-        text(size: 400pt, weight: 400, fill: c-teal.transparentize(100%), stroke: 1.25pt + rgb("#9CB7B9"))[០],
-        text(size: 400pt, weight: 400, fill: rgb("#9CB7B9"))[២],
+        text(size: 370pt, weight: 650, fill: rgb("#9CB7B9").transparentize(68%), stroke: 1.1pt + c-sand-light.transparentize(20%))[០],
+        text(size: 370pt, weight: 650, fill: rgb("#9CB7B9").transparentize(48%), stroke: 1.1pt + rgb("#9CB7B9").transparentize(30%))[២],
       )
     ]
   ],
@@ -541,18 +511,27 @@
   footer: ch2-footer("left", "ជំពូក ០២ · យុទ្ធសាស្ត្រ និងដំណាក់កាលនៃគម្រោង", dark: true),
 )[
   #metadata([យុទ្ធសាស្ត្រ និងដំណាក់កាលនៃគម្រោង]) <ch-02>
-  #v(26mm)
-  #let opener-size = 40pt
-  #text(size: opener-size, weight: 650, fill: white)[ជំពូក ០២]
+  #v(20mm)
+  #text(size: 16pt, weight: 600, fill: c-sand-light)[ជំពូក ០២]
+  #v(3.2mm)
+  #line(length: 26mm, stroke: 1.4pt + c-sand-light)
   #v(5mm)
   #set par(leading: 13.5pt, justify: false)
-  #text(size: opener-size, weight: 650, fill: white)[
+  #text(size: 36pt, weight: 650, fill: white)[
     យុទ្ធសាស្ត្រ និង\
     ដំណាក់កាលនៃគម្រោង
   ]
 ]
 
-// PAGE 02 (RIGHT · FOLIO ២៦) — CHAPTER 2 INDEX & LAUNCH OVERVIEW MATCHING CHAPTER 1 FOLIO ០២
+#let opener-fact(value, label) = block(width: 100%, inset: (x: 3mm, y: 4mm))[
+  #align(center + horizon)[
+    #text(size: 22pt, weight: 650, fill: c-teal)[#value]
+    #v(1.6mm)
+    #text(size: 11pt, weight: 600, fill: c-teal)[#label]
+  ]
+]
+
+// PAGE 02 (RIGHT · FOLIO ២៦) — INTRODUCTION AND LAUNCH OVERVIEW
 #page(
   paper: "a4",
   margin: margin-right-page,
@@ -563,74 +542,58 @@
   header: none,
   footer: ch2-footer("right", "១១ តុលា ២០២៥ · អ្នកចូលរួម ២០០ នាក់"),
 )[
-  #v(3mm)
+  #set par(leading: 10pt, spacing: 0pt, justify: false, linebreaks: "simple")
+  #v(14mm)
+  #let intro-and-launch = [
   #narrative[
     ជំពូកទី ២ នេះ គឺជាការចងក្រង និងកត់ត្រាទុកនូវសកម្មភាពប្រតិបត្តិការស្នូលយ៉ាងលម្អិត ដែលបានប្រព្រឹត្តទៅក្នុងរដូវកាលទី ១ នៃគម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ ក្រោមការដឹកនាំ និងអនុវត្តដោយ #kh-em[ឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP)] ក្នុងគោលបំណងកសាង និងពង្រឹងប្រព័ន្ធអេកូឡូស៊ីសហគ្រិនភាពក្នុងខេត្តកំពង់ធំ តាមរយៈដំណាក់កាលស្នូលទាំង ៧ ការបណ្តុះបណ្តាលជាង ១២០ ម៉ោង និងការគាំទ្រសហគ្រាសឆ្នើម ២០ រូប។
   ]
-
-  #v(4mm)
-  #text(size: 14.5pt, weight: 600, fill: c-teal)[មាតិកាសំខាន់ៗក្នុងជំពូក ០២]
-  #v(2mm)
-
-  #let ch2-idx-item(num, label, folio-ref) = block(width: 100%, inset: (bottom: 1.5mm))[
+  #v(8mm)
+  #block(width: 160mm, fill: white, stroke: 0.45pt + c-charcoal.transparentize(72%))[
     #grid(
-      columns: (13mm, 1fr, auto),
-      gutter: 3mm,
-      align: horizon,
-      text(size: 11.5pt, fill: c-sand-dark)[#num],
-      text(size: 11.5pt, fill: c-charcoal)[#label],
-      text(size: 10.5pt, fill: c-muted)[#folio-ref],
+      columns: (1fr, 1fr, 1fr),
+      stroke: (x, y) => if x > 0 { (left: 0.45pt + c-charcoal.transparentize(72%)) } else { none },
+      opener-fact("៧", "ដំណាក់កាលស្នូល"),
+      opener-fact("ជាង ១២០", "ម៉ោងបណ្តុះបណ្តាល"),
+      opener-fact("២០", "សហគ្រាសឆ្នើម"),
     )
   ]
-
-  #ch2-idx-item("២.១", "ដំណាក់កាលទី ១៖ ការជ្រើសរើសសហគ្រាសធុនតូច និងមធ្យម", "៣៣")
-  #ch2-idx-item("២.២", "ដំណាក់កាលទី ២៖ សកម្មភាពចុះផ្សព្វផ្សាយផ្ទាល់", "៣៧")
-  #ch2-idx-item("២.៣", "ដំណាក់កាលទី ៣៖ វគ្គបណ្តុះបណ្តាលសមត្ថភាពស្នូល (វគ្គ ១–៣)", "៣៨")
-  #ch2-idx-item("២.៤", "ដំណាក់កាលទី ៤៖ ដំណើរទស្សនកិច្ចសិក្សា InnoTour", "៤៣")
-  #ch2-idx-item("២.៥", "ដំណាក់កាលទី ៥៖ កម្រងរូបភាពឯកសារសហគ្រាស (i-Stories)", "៤៥")
-  #ch2-idx-item("២.៦", "ដំណាក់កាលទី ៦៖ វគ្គពិសោធន៍នវានុវត្តន៍ និងការប្រឹក្សា", "៤៧")
-  #ch2-idx-item("២.៧", "ដំណាក់កាលទី ៧៖ ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ និងជ័យលាភី", "៤៩")
-
-  #v(3mm)
-  #line(length: 100%, stroke: 0.55pt + c-sand-dark.transparentize(45%))
-  #v(3mm)
-
+  #v(8mm)
   #text(size: 9.5pt, fill: c-muted)[១១ តុលា ២០២៥ · វិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ]
-  #v(1.5mm)
+  #v(2mm)
   #text(size: 19pt, weight: 650, fill: c-teal)[ពិធីប្រកាសបើកដំណើរការជាផ្លូវការ]
-  #v(heading-gap)
-
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 6mm,
-    align: top,
-    [
-      #set par(leading: 9.8pt, justify: false)
-      #narrative[
-        ប្រារព្ធឡើងនាថ្ងៃទី ១១ ខែតុលា ឆ្នាំ ២០២៥ នៅវិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ ដោយមានអ្នកចូលរួមប្រមាណ ២០០ នាក់ ដើម្បីណែនាំសហគ្រាសទាំង ២០ និងភ្ជាប់ទំនាក់ទំនងជាមួយមន្ទីរជំនាញខេត្ត។
-      ]
-    ],
-    [
-      #set par(leading: 9.8pt, justify: false)
-      #narrative[
-        ទទួលបានការគាំទ្រពេញទំហឹងពីថ្នាក់ដឹកនាំថ្នាក់ជាតិ និងខេត្ត ព្រមទាំងផ្សព្វផ្សាយដោយ #kh-em[Khmer Times, Kiripost, BTV, Fresh News, CNC Hot News] និង #kh-em[Cambonomist]។
-      ]
-    ],
-  )
-
-  #v(2.5mm)
-  #focal-photo(
-    "/assets/chapters/ch02/ph01_booth_visit.jpg",
-    w: 160mm,
-    h: 53mm,
-    y-min: 0.05,
-    y-max: 0.90,
-    x-center: 0.50,
-    y-center: 0.30,
-    cap: "ថ្នាក់ដឹកនាំ និងភ្ញៀវកិត្តិយសដើរទស្សនាស្តង់តាំងបង្ហាញផលិតផលរបស់សហគ្រាសទាំង ២០ ក្នុងពិធីបើកដំណើរការ ថ្ងៃទី ១១ តុលា ២០២៥។",
-  )
-
-  #v(7mm)
+  #v(2.8mm)
+  #narrative[
+    ប្រារព្ធឡើងនាថ្ងៃទី ១១ ខែតុលា ឆ្នាំ ២០២៥ នៅវិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ ដោយមានអ្នកចូលរួមប្រមាណ ២០០ នាក់ ដើម្បីណែនាំសហគ្រាសទាំង ២០ និងភ្ជាប់ទំនាក់ទំនងជាមួយមន្ទីរជំនាញខេត្ត។
+  ]
+  #v(3mm)
+  #narrative[
+    ទទួលបានការគាំទ្រពេញទំហឹងពីថ្នាក់ដឹកនាំថ្នាក់ជាតិ និងខេត្ត ព្រមទាំងផ្សព្វផ្សាយដោយ #kh-em[Khmer Times, Kiripost, BTV, Fresh News, CNC Hot News] និង #kh-em[Cambonomist]។
+  ]
+  ]
+  #let launch-caption = [
+    #set par(leading: 6.5pt, justify: false)
+    #text(size: 9.5pt, fill: c-muted)[ថ្នាក់ដឹកនាំ និងភ្ញៀវកិត្តិយសដើរទស្សនាស្តង់តាំងបង្ហាញផលិតផលរបស់សហគ្រាសទាំង ២០ ក្នុងពិធីបើកដំណើរការ ថ្ងៃទី ១១ តុលា ២០២៥។]
+  ]
+  #context {
+    let main-h = measure(block(width: 160mm, intro-and-launch)).height
+    let cap-h = measure(block(width: 160mm, launch-caption)).height
+    let image-h = 266mm - 39mm - main-h - cap-h - 7.2mm
+    assert(image-h >= 35mm, message: "Opening text leaves too little room for launch photo")
+    intro-and-launch
+    v(4mm)
+    focal-photo(
+      "/assets/chapters/ch02/ph01_booth_visit.jpg",
+      w: 160mm,
+      h: image-h,
+      y-min: 0.05,
+      y-max: 0.90,
+      x-center: 0.50,
+      y-center: 0.30,
+    )
+    v(3.2mm)
+    launch-caption
+  }
 ]
 
 // ==============================================================================
@@ -639,17 +602,13 @@
 
 // SPREAD 02 — LEADER 1: H.E. VONGSEY VISSOTH (២៧ LEFT LIGHT PORTRAIT + ២៨ RIGHT CONTENT)
 #light-leader-portrait(
-  "/assets/photos/ឯកឧត្តម វង្សី វិស្សុត.png",
+  "/assets/photos/replace.jpg",
   "ឯកឧត្តម វង្សី វិស្សុត",
   [ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ\ រដ្ឋមន្ត្រីទទួលបន្ទុកទីស្តីការគណៈរដ្ឋមន្ត្រី],
   "ប្រសាសន៍គន្លឹះថ្នាក់ជាតិ · ឯកឧត្តម វង្សី វិស្សុត",
-  [\#នវានុវត្តន៍ជាតិ],
-  [\#សសរស្តម្ភទាំងបី],
   side: "left",
-  portrait-dy: 25mm,
-  portrait-h: 240mm,
-  portrait-w: 192mm,
-  portrait-dx: 4mm,
+  photo-dx: -46.47mm,
+  photo-w: 445.5mm,
 )
 
 #leader-text-page(
@@ -705,32 +664,24 @@
 )
 
 #light-leader-portrait(
-  "/assets/photos/ឯកឧត្តម នួន ផារ័ត្ន.png",
+  "/assets/photos/ឯកឧត្តម នួន ផារ័ត្ន.jpeg",
   "ឯកឧត្តម នួន ផារ័ត្ន",
   [អភិបាលនៃគណៈអភិបាលខេត្តកំពង់ធំ],
   "ភាពជាអ្នកដឹកនាំថ្នាក់ខេត្ត · ឯកឧត្តម នួន ផារ័ត្ន",
-  [\#ខេត្តកំពង់ធំ],
-  [\#ប្រព័ន្ធអេកូឡូស៊ី],
   side: "right",
-  portrait-dy: 10mm,
-  portrait-h: 294mm,
-  portrait-w: 230mm,
-  portrait-dx: -3mm,
+  photo-dx: -86.6848mm,
+  photo-w: 445.7786mm,
 )
 
 // SPREAD 04 — LEADER 3: SDF DIRECTOR H.E. KY SOKKIM (៣១ LEFT LIGHT PORTRAIT + ៣២ RIGHT CONTENT)
 #light-leader-portrait(
-  "/assets/photos/ឯកឧត្ដម គី សុខគីម.png",
+  "/assets/photos/ឯកឧត្ដម គី សុខគីម new.jpg",
   "ឯកឧត្ដម គី សុខគីម",
   [នាយកប្រតិបត្តិនៃមូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF)],
   "ភាពជាដៃគូអភិវឌ្ឍន៍ជំនាញ · ឯកឧត្ដម គី សុខគីម",
-  [\#ការអភិវឌ្ឍជំនាញ],
-  [\#ភាពជាដៃគូ],
   side: "left",
-  portrait-dy: 6mm,
-  portrait-h: 297mm,
-  portrait-w: 416mm,
-  portrait-dx: -108mm,
+  photo-dx: -150.0934mm,
+  photo-w: 566.8742mm,
 )
 
 #leader-text-page(
@@ -802,6 +753,7 @@
     radius: 0pt,
     inset: (x: 4mm, y: 3.5mm),
   )[
+    #align(center + horizon)[
     #grid(
       columns: (auto, 1fr),
       gutter: 3mm,
@@ -814,6 +766,7 @@
     #v(1.8mm)
     #set par(leading: 9.2pt, justify: false)
     #text(size: 10.8pt, fill: c-charcoal)[#desc]
+    ]
   ]
 
   #grid(
@@ -920,7 +873,7 @@
     width: box-w,
     height: box-h,
     clip: true,
-    stroke: (bottom: 1.5pt + accent),
+    stroke: none,
     fill: gradient.linear(
       angle: 105deg,
       (c-studio-top, 0%),
@@ -939,18 +892,20 @@
   ]
 }
 
-#let sme-clean-portrait(fname, num-kh, name, biz, accent: c-teal) = block(width: 35.5mm)[
+#let sme-clean-portrait(fname, num-kh, name, biz, accent: c-teal) = block(width: 35.5mm, height: 59mm, above: 0pt, below: 0pt)[
   #normalized-studio-portrait(fname, 35.5mm, 39.5mm, accent: accent, badge-num: num-kh)
   #v(2mm)
+  #align(center)[
   #set par(leading: 10.5pt, justify: false)
   #text(font: font-display, size: 9.5pt, weight: 650, fill: c-teal)[#name]
   #v(0.7mm)
   #set par(leading: 9.2pt, justify: false)
   #text(font: font-body, size: 8.2pt, fill: c-muted)[#biz]
+  ]
 ]
 
 #let sme-spread-masthead(kicker, title, subtitle) = block(width: 100%, height: 27mm)[
-  #text(font: font-display, size: 9pt, weight: 600, fill: c-sand-dark)[#kicker]
+  #text(font: font-display, size: 9pt, weight: 600, fill: c-sand-dark)[]
   #v(1.2mm)
   #text(font: font-display, size: 18.5pt, weight: 650, fill: c-teal)[#title]
   #v(1.2mm)
@@ -1244,6 +1199,7 @@
     ],
     [
       #block(width: 100%, stroke: kpi-stroke, radius: 0pt, inset: (x: 4mm, y: 3.8mm))[
+        #align(center + horizon)[
         #text(font: font-display, size: 9.5pt, weight: 600, fill: c-sand-dark)[លទ្ធផលវាយតម្លៃ (មាត្រដ្ឋាន ៤ ពិន្ទុ)]
         #v(2.5mm)
         #text(font: font-display, size: 20pt, weight: 650, fill: c-teal)[២,៣៧ → ៣,៨៤]
@@ -1254,6 +1210,7 @@
         #v(2.5mm)
         #set par(leading: 9.2pt, justify: false)
         #text(font: font-body, size: 9.2pt, fill: c-charcoal)[សិក្ខាកាមផ្លាស់ប្តូរផ្នត់គំនិតយកអតិថិជនជាគោលមុនចាប់ផ្តើមកែច្នៃផលិតផល។]
+        ]
       ]
     ],
   )
@@ -1310,11 +1267,13 @@
     ],
     [
       #block(width: 100%, stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 3.2mm))[
+        #align(center + horizon)[
         #text(font: font-display, size: 9.5pt, weight: 600, fill: c-sand-dark)[ការយល់ដឹង (មាត្រដ្ឋាន ៤ ពិន្ទុ)]
         #v(1.8mm)
         #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[២,២៥ → ៣,៧០]
         #v(1.2mm)
         #text(font: font-body, size: 9pt, fill: c-muted)[ពេញចិត្តសរុប៖ ៣,៥ / ៤ ពិន្ទុ]
+        ]
       ]
     ],
   )
@@ -1450,7 +1409,7 @@
   header: ch2-header("សំយោគលទ្ធផលវគ្គបណ្តុះបណ្តាល", "មាត្រដ្ឋានវាយតម្លៃ ៤ ពិន្ទុ"),
   footer: ch2-footer("right", "២.៣ ការរីកចម្រើនការយល់ដឹងមុន និងក្រោយ"),
 )[
-  #text(font: font-display, size: 9pt, weight: 600, fill: c-sand-dark)[២.៣ · សំយោគលទ្ធផលវគ្គបណ្តុះបណ្តាលទាំង ៣]
+  #text(font: font-display, size: 9pt, weight: 600, fill: c-sand-dark)[]
   #v(1.2mm)
   #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[
     ការប្រៀបធៀបសមត្ថភាពមុន និងក្រោយការបណ្តុះបណ្តាល
@@ -1593,9 +1552,7 @@
 )[
   #section-head("២.៤", "ដំណើរទស្សនកិច្ចសិក្សា InnoTour នៅខេត្តសៀមរាប")
   #v(heading-gap)
-  #text(font: font-display, size: 10.5pt, weight: 600, fill: c-sand-dark)[
-    ថ្ងៃទី ១៣–១៤ ខែធ្នូ ឆ្នាំ ២០២៥ · ការផ្លាស់ប្តូរបទពិសោធន៍អន្តរខេត្ត
-  ]
+
   #v(5mm)
 
   #focal-photo(
@@ -1618,6 +1575,11 @@
     y-center: 0.44,
     cap: [សហគ្រិន និងអ្នកសម្របសម្រួលចុះទស្សនកិច្ចសិក្សា និងសង្កេតប្រតិបត្តិការសហគមន៍ទេសចរណ៍ផ្ទាល់។],
   )
+#v(6mm)
+
+    #text(font: font-display, size: 10.5pt, weight: 600, fill: c-sand-dark)[
+    ថ្ងៃទី ១៣–១៤ ខែធ្នូ ឆ្នាំ ២០២៥ · ការផ្លាស់ប្តូរបទពិសោធន៍អន្តរខេត្ត
+  ]
 
   #v(6mm)
   #grid(

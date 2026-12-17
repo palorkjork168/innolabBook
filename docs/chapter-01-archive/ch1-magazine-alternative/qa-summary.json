@@ -1,0 +1,18 @@
+{
+  "pages": 24,
+  "status": "unapproved alternative, not integrated",
+  "source_narrative_check": "passed",
+  "off_page_text": false,
+  "isolated_punctuation": false,
+  "protected_files_unchanged": true,
+  "opening_and_atlas_pages": "1\u20134 retained",
+  "official_ASIP_identity": "page 19 retained",
+  "new_editorial_layouts": 19,
+  "image_crops": "reviewed at reading size",
+  "issues": [],
+  "build_validation": "passed",
+  "page_count_validation": "24/24",
+  "independent_visual_qa": "passed",
+  "publication_page_count": 106,
+  "production_variant": "approved changes integrated separately"
+}

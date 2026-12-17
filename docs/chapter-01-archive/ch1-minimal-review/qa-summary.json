@@ -1,0 +1,12 @@
+{
+  "pages": 24,
+  "size": "A4 portrait",
+  "typst": "0.15.1",
+  "off_page_text_spans": 0,
+  "production_integration": false,
+  "cover_modified": false,
+  "original_narrative_paragraphs_preserved": 52,
+  "long_source_passages_preserved": 21,
+  "visual_review": "24 pages and facing spreads checked",
+  "repository_build_validator": "passed"
+}

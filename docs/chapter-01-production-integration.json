@@ -1,0 +1,79 @@
+{
+  "modules": [
+    {
+      "module": "chapters/ch1-approved/section-12.typ",
+      "source": "scratch/ch1-section-12-ordered-review/section-12.typ",
+      "source_sha256": "cc29ff1b569686cb5904abbd934fb52c09118964fde967753f4b49ca0d4746ac",
+      "folios": [
+        5,
+        7
+      ]
+    },
+    {
+      "module": "chapters/ch1-approved/page-09.typ",
+      "source": "scratch/ch1-page-09-visual-pairs-review/page-09.typ",
+      "source_sha256": "2daee7a8462f7ad2be202fa1e8b063ab4d10b84de04e38c17061e22a45decaa4",
+      "folios": [
+        9,
+        9
+      ]
+    },
+    {
+      "module": "chapters/ch1-approved/sections-14-15.typ",
+      "source": "scratch/ch1-pages-13-16-magazine-review/review.typ",
+      "source_sha256": "049f0e6b49962958b3e11e6af8ba05a3ff14348e4f9f24d10ebc4ee54915cc83",
+      "folios": [
+        13,
+        16
+      ]
+    },
+    {
+      "module": "chapters/ch1-approved/section-17.typ",
+      "source": "scratch/ch1-section-17-curve-review/review.typ",
+      "source_sha256": "5ee093ab744c0e89ab5cd91b6f2580d3d60796464758fdc9afc0462b410d6444",
+      "folios": [
+        21,
+        24
+      ]
+    }
+  ],
+  "production_assets_root": "assets/chapter1/approved",
+  "chapter_page_count": 24,
+  "preintegration_document_pages": 106,
+  "cover_locked": true,
+  "integration_date": "2026-12-15",
+  "authorization": "User explicitly requested implementation of saved Chapter 1 approvals.",
+  "production_sha256": {
+    "chapters/chapter-01.typ": "de5ac7c21702ddb93bb737105ac8ebcb1570dd0797c02fa45ae2b498aec39c06",
+    "chapters/ch1-approved/base.typ": "24989517eb1355b0b57fbdb40d6539c051cbdcfae1c034319b1a8abb124e7b95",
+    "chapters/ch1-approved/page-09.typ": "493f416bc0df4b1b54212cc83892f716e17e9b39f21f914587d1cf37883dff49",
+    "chapters/ch1-approved/section-12.typ": "2ecb85dd0d72d1a12a90943ed0ad55f267305061faad84e69c8c2a02c1068cd9",
+    "chapters/ch1-approved/section-17.typ": "92dbf735a4eda89913405924199de366cab9d723f3975f44d28a80bb5910e193",
+    "chapters/ch1-approved/sections-14-15.typ": "5dd2470a39bea5d1121a96afb0394c7d14fc97ce5940462e41f03b32aa8cac41",
+    "assets/chapter1/approved/page-09/composition.svg": "585c8fc2ad184cebd48277ae614322b0141b89e64829ba622f9c1eaecaf8f1ed",
+    "assets/chapter1/approved/section-12/brand-rectangle.svg": "cfdf9283f9f3e05adf2684c5b18117e13d41aaf2ac803961e808de06b2ba4cc4",
+    "assets/chapter1/approved/section-12/campus-rectangle.svg": "7e3b58335e2054e2ee540ae532402988d6b17caa21daa8626db1ee2988e836f6",
+    "assets/chapter1/approved/section-12/food-rectangle.svg": "fa6110cd37c9180a8c62ce747124c54d1e8594f8d9232b6362170f0abba7c2be",
+    "assets/chapter1/approved/section-12/icons/bar-chart-3.svg": "9206a2f933e684477501c17d8f888da6bb166931f13a3722247a8cf8df2649bf",
+    "assets/chapter1/approved/section-12/icons/cpu.svg": "3aac65d24f476fcf222f553d34ae4e0e475311622c65cb5914d442c4c1c19083",
+    "assets/chapter1/approved/section-12/icons/recycle.svg": "68c012eb6246f85ec4f14da8ed889da068b4e55cb344ecd1fa8b4af8d6e8a5a2",
+    "assets/chapter1/approved/section-12/icons/shield-check.svg": "1b6155087b5759f962e7e7a3720a6b8b24cecad912a574668e0b1d302c007cac",
+    "assets/chapter1/approved/section-12/icons/trending-up.svg": "c5a664e988cf1a50827f9dc82653bf34879dd5d1cad363ce11945048b515c17c",
+    "assets/chapter1/approved/section-12/market-rectangle.svg": "4414ef25ba4c1af730b85f699eeedcf22ed7121eb3d5ea40a0cc795e325bef75",
+    "assets/chapter1/approved/section-12/partnership-rectangle.svg": "590bd57c4eb2a5f5aaac36a44aa3bba664aa019f6c4565c0304781c3a6941a62",
+    "assets/chapter1/approved/section-12/resource-rectangle.svg": "7ee2650e1239431607530d518ab2a0237f38a5d968e2ed11b6740e2a33ebeaeb",
+    "assets/chapter1/approved/section-12/route-1.svg": "8ad4f056b084943581988914bca71290e44ccc458d82fc65790917ecffea5908",
+    "assets/chapter1/approved/section-12/route-2.svg": "536569dda1884c520f4bfa3b9e4b4370712e044594fc7a28715e7a832a04dfd0",
+    "assets/chapter1/approved/section-12/route-3.svg": "1a7d229cfe1e965b3d79f5df718901c82ce334c76a6b534f29c4592eb0153bd5",
+    "assets/chapter1/approved/section-17/bridge.svg": "a0ae1f783496fb098fd3b597e72701d3c10a3faf3a8c610bd898a61fd34a682f"
+  },
+  "qa_report": "docs/chapter-01-archive/ch1-production-integration/qa-comparison.json",
+  "main_pdf_pages": 106,
+  "chapter_pdf_pages": 24,
+  "scratch_cleanup": {
+    "date": "2026-12-15",
+    "record": "docs/chapter-01-archive/cleanup.json",
+    "approval_records_root": "docs/chapter-01-archive",
+    "alternative_selected": false
+  }
+}

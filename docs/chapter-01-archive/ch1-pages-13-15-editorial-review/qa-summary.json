@@ -1,0 +1,17 @@
+{
+  "pages": 3,
+  "folios": [
+    "១៣",
+    "១៤",
+    "១៥"
+  ],
+  "main_section_title_count": 1,
+  "challenge_points_retained": 4,
+  "captions_retained": 4,
+  "overview_page_13_preserved": true,
+  "training_photo_replaced_for_face_visibility": true,
+  "physical_pagination": "14 is recto, 15 verso: connection continues across page turn",
+  "approval": "pending",
+  "production_modified": false,
+  "build_validation": "passed"
+}

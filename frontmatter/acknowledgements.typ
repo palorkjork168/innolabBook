@@ -37,7 +37,23 @@
   paper: "a4",
   margin: margin-left,
   fill: ink,
-  background: image("/assets/frontmatter/vissot-portrait-full-bleed.jpg", width: 210mm, height: 297mm),
+  background: [
+    #place(top + left)[
+      #block(width: 210mm, height: 297mm, clip: true, spacing: 0pt)[
+        #place(top + left, dx: -42mm, dy: 0mm)[
+          #image("/assets/photos/replace.jpg", width: 445.5mm, height: 297mm, fit: "cover")
+        ]
+      ]
+    ]
+    #place(bottom + left)[
+      #rect(width: 210mm, height: 112mm, stroke: none, fill: gradient.linear(
+        angle: 90deg,
+        (ink.transparentize(100%), 0%),
+        (ink.transparentize(18%), 45%),
+        (ink, 100%),
+      ))
+    ]
+  ],
   foreground: paired-rule(dark: true),
   header: none,
   footer: folio("left", "v", [សេចក្តីថ្លែងអំណរគុណ និងសារស្ថាប័ន]),

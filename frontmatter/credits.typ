@@ -129,7 +129,7 @@
     image("/assets/logos/SDF-logo.png", height: 14mm, fit: "contain"),
     image("/assets/logos/ke-logo.webp", height: 12.5mm, fit: "contain"),
     image("/assets/logos/asip.webp", height: 14mm, fit: "contain"),
-    image("/assets/logos/innolab.webp", height: 13mm, fit: "contain"),
+    image("/assets/logos/TVET-logo.png", height: 20mm, fit: "contain"),
   )
 
   #place(top + left, dy: 229mm)[#caption[បរិវេណវិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ មជ្ឈមណ្ឌលប្រមូលផ្តុំសហគ្រិន និងសកម្មភាពបណ្តុះបណ្តាលរដូវកាលទី១។]]

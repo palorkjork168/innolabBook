@@ -235,7 +235,7 @@
   header: none,
   footer: none,
 )[
-  #place(top + left, dx: 28mm, dy: 25mm)[
+  #place(top + left, dx: 28mm, dy: 31.87mm)[
     #box(width: 160mm)[
       #grid(
         columns: (1fr, auto),

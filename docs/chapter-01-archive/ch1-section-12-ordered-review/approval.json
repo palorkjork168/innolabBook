@@ -1,0 +1,13 @@
+{
+  "section": "Chapter1, section1.2, folios05–07",
+  "status": "approved design",
+  "production_integration_authorized": false,
+  "user_confirmation": "like not bad u know ok let confirm this we will continue",
+  "approved_artifacts": {
+    "section-12.typ": "cc29ff1b569686cb5904abbd934fb52c09118964fde967753f4b49ca0d4746ac",
+    "section-12.pdf": "27bcec46711845f44e5cedbdf845e59b7656bece6c769437dcbc0f3b406d51bd",
+    "three-page-ordered.svg": "1aa523e05f3925a2e66c46c0e59ffc92e5fb75557df1e8b25bc08d0f87985a79",
+    "pages-06-07.svg": "f9a6a1d01f42ead871f8787e46f0dbd9cef43d923ca1155f3e99855eea734ae6"
+  },
+  "instruction": "Keep in scratch. Integrate only when the user explicitly requests implementation after the Chapter1 review."
+}

@@ -1,0 +1,20 @@
+{
+  "pages": 3,
+  "section": "1.2,folios05\u201307",
+  "narrative_passages_retained": 7,
+  "photo_crops": "rectangular, no circular masks",
+  "icons": "existing Lucide line icon assets",
+  "route_order": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "photo_4": "full scene with both faces visible",
+  "overflow": false,
+  "isolated_punctuation": false,
+  "production_modified": false,
+  "approval": "design approved; production integration deferred",
+  "build_validation": "passed"
+}

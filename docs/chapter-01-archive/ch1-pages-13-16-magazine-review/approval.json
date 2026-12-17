@@ -1,0 +1,25 @@
+{
+  "status": "design approved",
+  "approval_date": "2026-12-15",
+  "user_confirmation": "ok confirm",
+  "production_integration_authorized": false,
+  "scope": "folios 13\u201315 connected; folio 16 independent",
+  "artifacts_sha256": {
+    "review.typ": "049f0e6b49962958b3e11e6af8ba05a3ff14348e4f9f24d10ebc4ee54915cc83",
+    "review.pdf": "1fb2afbce3dcc61ea62afaf40745490bd42f7f60e8f0386b2c9e7eb1a9fec925",
+    "build_preview.py": "1c3ea521d6cc9f67f79708aaa92b1128d681d1543995f8b3d37c1ee8dcc58f12",
+    "export_preview.py": "ac4cfc0d9f576b93fb1e60aec454f37127d77921144dcc3034b4203f0473af1d",
+    "content.json": "e1fc375287b09cbdd09d4bc615830ee4b074ae0dc76cf4c81056c798bef8d344",
+    "page-13.svg": "cd548b64d22b2faf32509989faab228ba2a10da1018cc67238e9e5d80818993f",
+    "page-13.png": "05e686206ef1a10c4c97e2bd053104a1c17e4d833ac9ae69968339542cfea8f4",
+    "page-14.svg": "a27a9bc9be454db4c8f472a308129b553cdfdd1c9437d5f0095bbc9178cd76bf",
+    "page-14.png": "b2528280dfe583d04e8889eb9189dbfb3668896df66b1e6135b101f0c7bda941",
+    "page-15.svg": "1575be7485ad8c177d0d8b25950c5aad3e693767786bdeea2449c621d83c1712",
+    "page-15.png": "41eaacaaab00819a2039de46a1baa665acfc8df9c3b3096f090ae9e1e6151332",
+    "page-16.svg": "915c9b835fa6a312e4ad4f750e445b68770788b6af6722cb006867c75d2879ca",
+    "page-16.png": "0d47e201eaf151b67d52187592bedf33402ddfca9449c9d93dc61e126c0ca193",
+    "pages-13-15.svg": "0b2ccd20846633aa70322fef779358d250e93cd9d463ce1d631af57cab28ba26",
+    "pages-13-14.svg": "528a67f605bd4096a3074e9111fceca26949e975b3620281dc68174e9dea79ee",
+    "pages-15-16.svg": "7806ddefa438a5fd5bbd969b946aa26b41fb38b2fa950c596fb2f337af33e26d"
+  }
+}

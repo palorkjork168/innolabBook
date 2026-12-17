@@ -1,0 +1,13 @@
+{
+  "pages": 24,
+  "page_size": "A4 portrait",
+  "engine": "Typst 0.15.1",
+  "narrative_passages_preserved": 60,
+  "long_text_passages_preserved": 26,
+  "off_page_text_spans": 0,
+  "original_chapter_opener": "restored",
+  "production_integration": false,
+  "repository_build_validator": "passed",
+  "visual_review": "all pages and facing spreads checked",
+  "final_punctuation_wrap": "checked"
+}

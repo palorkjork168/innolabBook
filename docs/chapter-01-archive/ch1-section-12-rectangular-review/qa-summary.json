@@ -1,0 +1,12 @@
+{
+  "pages": 3,
+  "section": "1.2,folios05\u201307",
+  "narrative_passages_retained": 7,
+  "photo_crops": "rectangular, no circular masks",
+  "icons": "existing Lucide line icon assets",
+  "overflow": false,
+  "isolated_punctuation": false,
+  "production_modified": false,
+  "approval": "pending",
+  "build_validation": "passed"
+}
