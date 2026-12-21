@@ -36,8 +36,8 @@
 #let kh-em(txt) = text(weight: 500)[#txt]
 
 #let body-paragraph(fill: c-charcoal, narrow: false, content) = par(
-  justify: true,
-  linebreaks: if narrow { "optimized" } else { "simple" },
+  justify: if narrow { false } else { true },
+  linebreaks: "simple",
   text(size: body-size, fill: fill, content),
 )
 
@@ -565,12 +565,12 @@
 )[
   // Upper Edge-Bleed Documentary Field Visit Photo (Agro-innovation)
   #place(top + left, dx: -24mm, dy: 0mm)[
-    #block(width: 210mm, height: 118mm, clip: true)[
+    #block(width: 210mm, height: 152mm, clip: true)[
       #image("/assets/photos/08.jpg", width: 100%, height: 100%, fit: "cover")
     ]
   ]
 
-  #v(121.2mm)
+  #v(155.2mm)
 
   #text(size: caption-size, fill: c-muted)[
     ការចុះសិក្សាសក្តានុពលផលិតកម្មកសិកម្មទំនើប និងប្រព័ន្ធដាំដុះបច្ចេកវិទ្យានៅក្នុងខេត្តកំពង់ធំ។
@@ -617,7 +617,7 @@
 
   #v(2.5mm)
 
-  #block(width: 100%, height: 97mm, clip: true)[
+  #block(width: 100%, height: 112mm, clip: true)[
     #image("/assets/photos/innolabPoster.jpg", width: 100%, height: 100%, fit: "contain")
   ]
   #v(caption-gap)
@@ -689,7 +689,7 @@
       #doc-photo(
         "/assets/training/fieldVisit/image copy 9.png",
         w: 90mm,
-        h: 62mm,
+        h: 68mm,
         cap: "វគ្គបណ្តុះបណ្តាលពង្រឹងសមត្ថភាពគ្រប់គ្រងដល់ម្ចាស់សហគ្រាសមូលដ្ឋាន។",
       )
     ],
@@ -697,7 +697,7 @@
       #sub-title("០១", [ការកសាងសមត្ថភាពស្ថាប័ន], size: 13pt)
       #v(heading-gap)
       #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
+      #body-paragraph(narrow: true)[
         ធ្វើទំនើបកម្មធនធានមនុស្ស និងការធ្វើសមាហរណកម្មបច្ចេកវិទ្យាទៅក្នុង SMEs នៅតាមជនបទ ដើម្បីផ្លាស់ប្តូរពួកវាពីគំរូសេដ្ឋកិច្ចក្រៅប្រព័ន្ធ ទៅជាអាជីវកម្មមានរចនាសម្ព័ន្ធត្រឹមត្រូវ និងគោរពស្តង់ដារ។
       ]
     ],
@@ -713,14 +713,14 @@
       #doc-photo(
         "/assets/photos/10.jpg",
         w: 100%,
-        h: 65mm,
+        h: 72mm,
         cap: "ឃ្លាំងស្តុកកសិផលនិងការចុះសម្ភាសន៍ពីសង្វាក់ផ្គត់ផ្គង់សេដ្ឋកិច្ច។",
       )
       #v(4mm)
       #sub-title("០២", [ការធ្វើទំនើបកម្មសេដ្ឋកិច្ច])
       #v(heading-gap)
       #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
+      #body-paragraph(narrow: true)[
         គម្រោងនេះមានគោលបំណងផ្សារភ្ជាប់គម្លាតរវាងគោលការណ៍ណែនាំថ្នាក់ជាតិ និងស្ថានភាពជាក់ស្តែងនៃសេដ្ឋកិច្ចខេត្ត ធានាថាសហគ្រាសមូលដ្ឋានចូលរួមក្នុងទីផ្សារជាតិបានពេញលេញ។
       ]
     ],
@@ -729,14 +729,14 @@
       #doc-photo(
         "/assets/chapter1/ch1_ph02.jpg",
         w: 100%,
-        h: 65mm,
+        h: 72mm,
         cap: "ការចុះផ្សារភ្ជាប់សហគ្រាសកែច្នៃតាមមូលដ្ឋាន។",
       )
       #v(4mm)
       #sub-title("០៣", [និរន្តរភាពតំបន់])
       #v(heading-gap)
       #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
+      #body-paragraph(narrow: true)[
         គោលដៅស្នូលគឺការជំរុញការអនុវត្តសេដ្ឋកិច្ចចក្រា (Circular Economy) ដូចជាការកែច្នៃសំណល់កសិកម្ម (សំបកស្វាយចន្ទី #box[និងសំណល់សរីរាង្គ)] ដើម្បីកាត់បន្ថយការនាំចូលវត្ថុធាតុដើម និងថែរក្សាបរិស្ថាន។
       ]
     ],
@@ -779,7 +779,7 @@
       #doc-photo(
         "/assets/photos/14.jpg",
         w: 100%,
-        h: 80mm,
+        h: 96mm,
         cap: "ការតភ្ជាប់ខ្សែច្រវាក់ផលិតកម្ម ទៅកាន់បណ្តាញទីផ្សារជាតិ។",
       )
       #v(4.5mm)
@@ -794,7 +794,7 @@
       #doc-photo(
         "/assets/photos/09.jpg",
         w: 100%,
-        h: 80mm,
+        h: 96mm,
         cap: "កិច្ចសហការរវាងស្ថាប័នថ្នាក់ជាតិ ដៃគូនិងរដ្ឋបាលខេត្តកំពង់ធំ។",
       )
       #v(4.5mm)
@@ -835,7 +835,7 @@
       #sub-title("០៣", [ការរួមបញ្ចូលគ្នាដើម្បីនិរន្តរភាព], size: 13pt)
       #v(heading-gap)
       #set par(leading: body-leading, justify: false)
-      #body-paragraph[
+      #body-paragraph(narrow: true)[
         ការតភ្ជាប់សហគ្រាសក្នុងតំបន់ទៅនឹងគម្រោង «ធនាគារស្បៀងកម្ពុជា» (Foodbank Cambodia) អនុញ្ញាតឱ្យសហគ្រាសដើរតួនាទីជាអ្នកគ្រប់គ្រងភស្តុភារ និងឃ្លាំង ជួយកាត់បន្ថយសំណល់ស្បៀងអាហារ ស្របតាមរបៀបវារៈសន្តិសុខស្បៀងថ្នាក់ជាតិ។
       ]
     ],
@@ -843,7 +843,7 @@
       #doc-photo(
         "/assets/photos/03.jpg",
         w: 100%,
-        h: 64mm,
+        h: 72mm,
         cap: "ការចុះផ្សារភ្ជាប់សហគមន៍ផលិតកម្មស្បៀងនៅតំបន់បឹងទន្លេសាប។",
       )
     ],
@@ -859,7 +859,7 @@
   #doc-photo(
     "/assets/training/fieldVisit/image copy 6.png",
     w: 100%,
-    h: 76mm,
+    h: 78mm,
     cap: "សហគ្រិនបង្ហាញដំណោះស្រាយអាជីវកម្មប្រកបដោយភាពបត់បែន និងកិច្ចសហការជាក្រុម។",
   )
 
@@ -1074,14 +1074,14 @@
       #doc-photo(
         "/assets/photos/16.jpg",
         w: 100%,
-        h: 52mm,
+        h: 66mm,
         cap: "ការបណ្តុះបណ្តាល និងប្រឹក្សាយោបល់ដល់សហគ្រាស។",
       )
       #v(3mm)
       #sub-title("០១", [ប្រតិបត្តិករគម្រោង និងអ្នកដឹកនាំកម្មវិធី], size: 12.5pt)
       #v(heading-gap)
       #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
+      #body-paragraph(narrow: true)[
         រៀបចំ និងដំណើរការកម្មវិធីបណ្តុះបណ្តាល ព្រមទាំងផ្តល់ការប្រឹក្សាយោបល់ (Mentorship) ដល់ម្ចាស់ SMEs និងយុវជនជំនាន់ក្រោយ ដើម្បីពង្រឹងភាពធន់ក្នុងទីផ្សារ។
       ]
     ],
@@ -1089,14 +1089,14 @@
       #doc-photo(
         "/assets/photos/02.jpg",
         w: 100%,
-        h: 52mm,
+        h: 66mm,
         cap: "ភាពជាដៃគូយុទ្ធសាស្ត្ររវាងស្ថាប័នសាធារណៈ។",
       )
       #v(3mm)
       #sub-title("០២", [ការសហការជាមួយដៃគូអភិវឌ្ឍន៍ជាតិ], size: 12.5pt)
       #v(heading-gap)
       #set par(leading: compact-leading, justify: false)
-      #body-paragraph[
+      #body-paragraph(narrow: true)[
         សហការជិតស្និទ្ធជាមួយមូលនិធិអភិវឌ្ឍជំនាញ (SDF), សហគ្រិនខ្មែរ (KE) និងរដ្ឋបាលខេត្តកំពង់ធំ ដើម្បីធានាតម្លាភាព និងគុណភាពបច្ចេកទេសខ្ពស់បំផុត។
       ]
     ],
@@ -1120,7 +1120,7 @@
   #v(1mm)
 
   // ROLE 03: Sweeping Panoramic Ecosystem Forum Photo Band (82mm full width)
-  #block(width: 160mm, height: 82mm, clip: true, below: 0pt)[
+  #block(width: 160mm, height: 90mm, clip: true, below: 0pt)[
     #place(top + left, dy: -10mm)[
       #image("/assets/photos/18.jpg", width: 160mm, height: 106.7mm, fit: "cover")
     ]
@@ -1170,7 +1170,7 @@
       #doc-photo(
         "/assets/training/training4/DSM09364.jpg",
         w: 100%,
-        h: 76mm,
+        h: 84mm,
         cap: "ក្រុមការងារសម្របសម្រួល និងផ្តល់ប្រឹក្សាច្បាប់ជូនសហគមន៍សហគ្រិនក្នុងខេត្តកំពង់ធំ។",
       )
     ],

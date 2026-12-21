@@ -209,13 +209,18 @@
     ]
   ]
   place(top + left)[
-    #rect(width: 210mm, height: 297mm, stroke: none, fill: gradient.linear(
-      angle: 90deg,
-      (c-teal-dark.transparentize(22%), 0%),
-      (c-teal-dark.transparentize(36%), 42%),
-      (c-teal.transparentize(8%), 70%),
-      (c-teal, 100%),
-    ))
+    #rect(
+      width: 210mm,
+      height: 297mm,
+      stroke: none,
+      fill: gradient.linear(
+        angle: 90deg,
+        (c-teal-dark.transparentize(18%), 0%),
+        (c-teal-dark.transparentize(65%), 38%),
+        (c-teal-dark.transparentize(72%), 62%),
+        (c-teal-dark.transparentize(8%), 100%),
+      ),
+    )
   ]
 }
 
@@ -254,15 +259,15 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: c-teal,
+  fill: c-teal-dark,
   background: [
     #opening-crop()
-    #place(top + left, dx: 5mm, dy: 154mm)[
+    #place(top + left, dx: 12mm, dy: 146mm)[
       #grid(
         columns: (auto, auto),
         gutter: 4mm,
-        text(size: 400pt, weight: 400, fill: c-teal.transparentize(100%), stroke: 1.25pt + rgb("#9CB7B9"))[០],
-        text(size: 400pt, weight: 400, fill: rgb("#9CB7B9"))[៥],
+        text(size: 370pt, weight: 650, fill: rgb("#9CB7B9").transparentize(86%), stroke: 1.1pt + c-sand-light.transparentize(45%))[០],
+        text(size: 370pt, weight: 650, fill: rgb("#9CB7B9").transparentize(72%), stroke: 1.1pt + rgb("#9CB7B9").transparentize(55%))[៥],
       )
     ]
   ],
@@ -271,12 +276,13 @@
   footer: ch5-footer("left", "ជំពូក ០៥ · ផែនការ និងទិសដៅយុទ្ធសាស្ត្រ ២០២៦–២០២៨", dark: true),
 )[
   #metadata([ផែនការ និងទិសដៅយុទ្ធសាស្ត្រ ២០២៦–២០២៨]) <ch-05>
-  #v(26mm)
-  #let opener-size = 40pt
-  #text(size: opener-size, weight: 650, fill: white)[ជំពូក ០៥]
-  #v(6.5mm)
+  #v(20mm)
+  #text(size: 16pt, weight: 600, fill: c-sand-light)[ជំពូក ០៥]
+  #v(3.2mm)
+  #line(length: 26mm, stroke: 1.4pt + c-sand-light)
+  #v(5mm)
   #set par(leading: 13.5pt, justify: false)
-  #text(size: opener-size, weight: 650, fill: white)[
+  #text(size: 36pt, weight: 650, fill: white)[
     ផែនការ និងទិសដៅយុទ្ធសាស្ត្រ\
     ឆ្នាំ២០២៦–២០២៨
   ]

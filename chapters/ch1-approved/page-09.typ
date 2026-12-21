@@ -12,7 +12,7 @@
   #text(size:13.5pt,weight:600,fill:teal)[#body]],
 )
 #let copy(body)=[
- #set par(leading:10pt,justify:true,linebreaks:"simple")
+ #set par(leading:10pt,justify:false,linebreaks:"simple")
  #text(size:12pt)[#body]
 ]
 #let photo(path,w,h)=block(width:w,height:h,clip:true)[#place(top+left)[#image(path,width:w,height:w*2/3,fit:"cover")]]
@@ -23,7 +23,7 @@
 #at(112mm,64mm,76mm)[#photo("/assets/training/training1/kimhak_98.jpg",76mm,35mm)]
 #at(28mm,66mm,76mm)[#sub("០១",[ការអភិវឌ្ឍធនធានមនុស្ស]) #v(2.8mm) #copy[បំពាក់បំប៉នជំនាញ​សតវត្សរ៍ទី២១ ដល់​ម្ចាស់អាជីវកម្ម និងបុគ្គលិក​មូលដ្ឋាន ដើម្បីបង្កើន​ផលិតភាព និង#box[ភាពច្នៃប្រឌិត។]]]
 #at(28mm,105mm,76mm)[#photo("/assets/photos/13.jpg",76mm,35mm)]
-#at(112mm,107mm,76mm)[#sub("០២",[ពិពិធកម្មសេដ្ឋកិច្ច #box[និងភាពប្រកួតប្រជែង]]) #v(2.8mm) #copy[លើកកម្ពស់ផលិតផលក្នុងស្រុកឱ្យប្រកួតប្រជែងជាមួយទំនិញ#box[នាំចូល។]]]
+#at(112mm,107mm,76mm)[#sub("០២",[ពិពិធកម្មសេដ្ឋកិច្ច និងភាពប្រកួតប្រជែង]) #v(2.8mm) #copy[លើកកម្ពស់ផលិតផលក្នុងស្រុកឱ្យប្រកួតប្រជែងជាមួយទំនិញ#box[នាំចូល។]]]
 #at(112mm,146mm,76mm)[#photo("/assets/photos/14.jpg",76mm,35mm)]
 #at(28mm,151mm,76mm)[#sub("០៣",[វិស័យឯកជន និងការងារ]) #v(2.8mm) #copy[ពង្រឹងភាពរឹងមាំរបស់សហគ្រាសធុនតូច និងមធ្យម ដើម្បីបង្កើតការងារប្រកបដោយគុណភាព។]]
 #at(28mm,187mm,76mm)[#photo("/assets/photos/08.jpg",76mm,35mm)]

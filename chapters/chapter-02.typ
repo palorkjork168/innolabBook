@@ -63,8 +63,8 @@
 #let group-gap = 4mm
 #let caption-gap = 3.2mm
 
-#let narrative(fill: c-charcoal, content) = par(
-  justify: true,
+#let narrative(fill: c-charcoal, narrow: false, content) = par(
+  justify: if narrow { false } else { true },
   linebreaks: "simple",
   text(size: 12pt, weight: 400, fill: fill, content),
 )
@@ -302,50 +302,43 @@
   ]
 }
 
-// Unified Leader Text-Page System (Locked Y-Grid across Folios ២៨, ២៩, ៣២, clean full-width)
-#let leader-editorial-top(title, eyebrow, quote-txt, height: 68mm) = {
-  block(width: 100%, height: height)[
-    #v(6mm)
+// Unified Leader Quote-Page System (Unboxed Quote + 3-Column Hairline Cards + Photo)
+#let leader-editorial-top(title, eyebrow, quote-txt, height: auto) = {
+  block(width: 100%)[
     #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[#title]
-    #v(4.5mm)
-    #block(width: 100%, stroke: (left: 2pt + c-sand-dark), inset: (left: 4.5mm, top: 1.8mm, bottom: 1.8mm))[
+    #v(3.5mm)
+    #block(
+      width: 100%,
+      stroke: (left: 2pt + c-sand-dark),
+      inset: (left: 5mm, top: 1mm, bottom: 1mm),
+    )[
       #text(font: font-display, size: 9.5pt, weight: 600, fill: c-sand-dark)[#eyebrow]
       #v(1.8mm)
       #set par(leading: 11pt, justify: false)
-      #text(font: font-display, size: 13pt, weight: 600, fill: c-teal)[#quote-txt]
+      #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[#quote-txt]
     ]
-    #place(bottom + left)[
-      #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(40%))
-    ]
+    #v(4.5mm)
+    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(40%))
   ]
 }
 
-#let leader-pillar-row(num, title, desc, layout: "columns", gap: 6mm) = {
-  v(gap)
-  if layout == "stacked" {
-    block(width: 100%)[
-      #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[#num · #title]
-      #v(2mm)
-      #set par(leading: 10.5pt, justify: true, linebreaks: "simple")
-      #text(font: font-body, size: 12pt, fill: c-charcoal)[#desc]
-    ]
-  } else {
-    grid(
-      columns: (54mm, 1fr),
-      column-gutter: 6mm,
-      align: top,
-      [
-        #set par(leading: 9.5pt, justify: false)
-        #text(font: font-display, size: 12.4pt, weight: 600, fill: c-teal)[#num · #title]
-      ],
-      [
-        #set par(leading: 10.5pt, justify: false)
-        #text(font: font-body, size: 11.2pt, fill: c-charcoal)[#desc]
-      ],
-    )
-  }
-  v(gap)
-}
+#let leader-pillar-card(num, title, desc, accent: c-teal) = block(
+  width: 100%,
+  height: 54mm,
+  fill: white,
+  stroke: kpi-stroke,
+  inset: (x: 3.8mm, y: 3.8mm),
+)[
+  #text(font: font-display, size: 16pt, weight: 650, fill: accent)[#num]
+  #v(1.5mm)
+  #set par(leading: 7.5pt, justify: false)
+  #text(font: font-display, size: 11.5pt, weight: 650, fill: c-teal)[#title]
+  #v(2mm)
+  #line(length: 12mm, stroke: 0.85pt + c-sand-dark)
+  #v(2.2mm)
+  #set par(leading: 8.8pt, justify: false)
+  #text(font: font-body, size: 10.2pt, fill: c-charcoal)[#desc]
+]
 
 #let leader-text-page(
   side: "right",
@@ -355,7 +348,7 @@
   title: "",
   quote-eyebrow: "",
   quote-txt: "",
-  top-height: 68mm,
+  top-height: auto,
   lead-eyebrow: "",
   lead-body: [],
   body-content: [],
@@ -369,20 +362,20 @@
   page(
     paper: "a4",
     margin: page-m,
-    fill: white,
+    fill: c-paper,
     foreground: place(top + left, dx: if is-right { 0mm } else { 22mm }, dy: 274mm)[
       #line(length: 188mm, stroke: 0.55pt + c-sand-dark.transparentize(40%))
     ],
     header: ch2-header(header-left, header-right),
     footer: ch2-footer(side, footer-label),
   )[
-    #leader-editorial-top(title, quote-eyebrow, quote-txt, height: top-height)
-    #v(7.5mm)
-    #text(font: font-display, size: 11.2pt, weight: 600, fill: c-sand-dark)[#lead-eyebrow]
-    #v(2.5mm)
-    #set par(leading: 10.2pt, justify: true, linebreaks: "simple")
-    #text(font: font-body, size: 11.2pt, fill: c-charcoal)[#lead-body]
-    #v(6.5mm)
+    #leader-editorial-top(title, quote-eyebrow, quote-txt)
+    #v(4.5mm)
+    #text(font: font-display, size: 11pt, weight: 600, fill: c-sand-dark)[#lead-eyebrow]
+    #v(2mm)
+    #set par(leading: 10pt, justify: false, linebreaks: "simple")
+    #text(font: font-body, size: 11.5pt, fill: c-charcoal)[#lead-body]
+    #v(4.5mm)
     #body-content
   ]
 }
@@ -543,26 +536,25 @@
   footer: ch2-footer("right", "១១ តុលា ២០២៥ · អ្នកចូលរួម ២០០ នាក់"),
 )[
   #set par(leading: 10pt, spacing: 0pt, justify: false, linebreaks: "simple")
-  #v(14mm)
+  #v(6mm)
   #let intro-and-launch = [
-  #narrative[
+  #narrative(narrow: true)[
     ជំពូកទី ២ នេះ គឺជាការចងក្រង និងកត់ត្រាទុកនូវសកម្មភាពប្រតិបត្តិការស្នូលយ៉ាងលម្អិត ដែលបានប្រព្រឹត្តទៅក្នុងរដូវកាលទី ១ នៃគម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ ក្រោមការដឹកនាំ និងអនុវត្តដោយ #kh-em[ឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP)] ក្នុងគោលបំណងកសាង និងពង្រឹងប្រព័ន្ធអេកូឡូស៊ីសហគ្រិនភាពក្នុងខេត្តកំពង់ធំ តាមរយៈដំណាក់កាលស្នូលទាំង ៧ ការបណ្តុះបណ្តាលជាង ១២០ ម៉ោង និងការគាំទ្រសហគ្រាសឆ្នើម ២០ រូប។
   ]
-  #v(8mm)
+  #v(5.5mm)
   #block(width: 160mm, fill: white, stroke: 0.45pt + c-charcoal.transparentize(72%))[
     #grid(
       columns: (1fr, 1fr, 1fr),
       stroke: (x, y) => if x > 0 { (left: 0.45pt + c-charcoal.transparentize(72%)) } else { none },
       opener-fact("៧", "ដំណាក់កាលស្នូល"),
-      opener-fact("ជាង ១២០", "ម៉ោងបណ្តុះបណ្តាល"),
+      opener-fact("១២០", "ម៉ោងបណ្តុះបណ្តាល"),
       opener-fact("២០", "សហគ្រាសឆ្នើម"),
     )
   ]
-  #v(8mm)
-  #text(size: 9.5pt, fill: c-muted)[១១ តុលា ២០២៥ · វិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ]
-  #v(2mm)
+  #v(5.5mm)
+ 
   #text(size: 19pt, weight: 650, fill: c-teal)[ពិធីប្រកាសបើកដំណើរការជាផ្លូវការ]
-  #v(2.8mm)
+  #v(5.5mm)
   #narrative[
     ប្រារព្ធឡើងនាថ្ងៃទី ១១ ខែតុលា ឆ្នាំ ២០២៥ នៅវិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ ដោយមានអ្នកចូលរួមប្រមាណ ២០០ នាក់ ដើម្បីណែនាំសហគ្រាសទាំង ២០ និងភ្ជាប់ទំនាក់ទំនងជាមួយមន្ទីរជំនាញខេត្ត។
   ]
@@ -578,7 +570,7 @@
   #context {
     let main-h = measure(block(width: 160mm, intro-and-launch)).height
     let cap-h = measure(block(width: 160mm, launch-caption)).height
-    let image-h = 266mm - 39mm - main-h - cap-h - 7.2mm
+    let image-h = 264mm - 31mm - main-h - cap-h - 7.2mm
     assert(image-h >= 35mm, message: "Opening text leaves too little room for launch photo")
     intro-and-launch
     v(4mm)
@@ -619,21 +611,30 @@
   title: "ប្រសាសន៍គន្លឹះថ្នាក់ជាតិ",
   quote-eyebrow: "ខ្លឹមសារសង្ខេបនៃប្រសាសន៍គន្លឹះ",
   quote-txt: "«នវានុវត្តន៍សម្រាប់សហគ្រាសធុនតូច និងមធ្យម ត្រូវពឹងផ្អែកលើសសរស្តម្ភគន្លឹះទាំងបី គឺបច្ចេកវិទ្យា គំរូអាជីវកម្ម និងផ្នត់គំនិតសហគ្រិន។»",
-  top-height: 50mm,
+  top-height: 46mm,
   lead-eyebrow: "ទិសដៅយុទ្ធសាស្ត្រ",
   lead-body: [ក្នុងឱកាសអញ្ជើញជាអធិបតីពិធីបើកដំណើរការ\u{200B}ជាផ្លូវការ ឯកឧត្តមបានលើកឡើងពីការរួមបញ្ចូលគ្នានៃធាតុសំខាន់ទាំងបី ដើម្បីប្រែក្លាយគំនិតច្នៃប្រឌិតឱ្យទៅជាតម្លៃសេដ្ឋកិច្ចប្រកបដោយចីរភាព។],
   body-content: [
-    #line(length: 100%, stroke: 1.2pt + c-teal)
-    #v(3mm)
     #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[សសរស្តម្ភទាំងបីនៃនវានុវត្តន៍]
-    #v(2.5mm)
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("០១", [បច្ចេកវិទ្យា], [បច្ចេកវិទ្យាដែលវិវត្តយ៉ាងរហ័ស បើកបង្ហាញលទ្ធភាពថ្មីៗ និងជួយសហគ្រាសទាញយកផលប្រយោជន៍ឱ្យអស់ពីសក្តានុពលនៃធនធានខ្លួន។], layout: "stacked", gap: 8mm)
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("០២", [គំរូអាជីវកម្ម], [ផ្តល់នូវរចនាសម្ព័ន្ធ និងយុទ្ធសាស្ត្រច្បាស់លាស់ សម្រាប់បំប្លែងគំនិតឱ្យទៅជាតម្លៃសេដ្ឋកិច្ចប្រកបដោយចីរ\u{2060}ភាពយូរអង្វែង។], layout: "stacked", gap: 8mm)
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("០៣", [ផ្នត់គំនិតសហគ្រិន], [ផ្តល់នូវចក្ខុវិស័យវែងឆ្ងាយ ភាពធន់នឹងឧបសគ្គ និងការប្តេជ្ញាចិត្តខ្ពស់ ដែលចាំបាច់ដើម្បីជំរុញនវានុវត្តន៍ឱ្យជោគជ័យ។], layout: "stacked", gap: 8mm)
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
+    #v(2.8mm)
+    #grid(
+      columns: (1fr, 1fr, 1fr),
+      gutter: 4.5mm,
+      leader-pillar-card("០១", [បច្ចេកវិទ្យា], [បច្ចេកវិទ្យាដែលវិវត្តយ៉ាងរហ័ស បើកបង្ហាញលទ្ធភាពថ្មីៗ និងទាញយកសក្តានុពលធនធាន។], accent: c-teal),
+      leader-pillar-card("០២", [គំរូអាជីវកម្ម], [ផ្តល់រចនាសម្ព័ន្ធ និងយុទ្ធសាស្ត្រច្បាស់លាស់ ដើម្បីបំប្លែងគំនិតជាតម្លៃសេដ្ឋកិច្ច។], accent: c-sand-dark),
+      leader-pillar-card("០៣", [ផ្នត់គំនិតសហគ្រិន], [ផ្តល់ចក្ខុវិស័យវែងឆ្ងាយ ភាពធន់នឹងឧបសគ្គ និងការប្តេជ្ញាចិត្ត#box[ខ្ពស់។]], accent: c-teal),
+    )
+    #v(4.5mm)
+    #focal-photo(
+      "/assets/photos/HE. Vissot.jpg",
+      w: 100%,
+      h: 72mm,
+      y-min: 0.02,
+      y-max: 0.95,
+      x-center: 0.45,
+      y-center: 0.35,
+      cap: [ឯកឧត្តម វង្សី វិស្សុត ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ ថ្លែងសារណែនាំតម្រង់ទិសលើការអភិវឌ្ឍនវានុវត្តន៍សម្រាប់សហគ្រាស។],
+    )
   ],
 )
 
@@ -649,17 +650,26 @@
   lead-eyebrow: "ស្ពានតភ្ជាប់ថ្នាក់ខេត្ត",
   lead-body: [ឯកឧត្តមអភិបាលខេត្តកំពង់ធំបានចង្អុលបង្ហាញថា ការដោះស្រាយបញ្ហាមូលដ្ឋានទាមទារឱ្យមានស្ពានភ្ជាប់ដោយផ្ទាល់រវាងវិស័យឯកជន និងស្ថាប័នរដ្ឋ ដើម្បីរួមគ្នាពង្រឹងភាពប្រកួតប្រជែងក្នុងខេត្ត។],
   body-content: [
-    #line(length: 100%, stroke: 1.2pt + c-teal)
-    #v(3mm)
-    #text(font: font-display, size: 13pt, weight: 650, fill: c-teal)[បញ្ហាប្រឈមធំៗទាំង ៣ ដែលត្រូវរួមគ្នាដោះស្រាយ]
-    #v(2.5mm)
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("ក", [ប្រព័ន្ធអេកូឡូស៊ី], [ការតភ្ជាប់រវាងសហគ្រាស ស្ថាប័នគាំទ្រ អ្នកវិនិយោគ និងបណ្តាញទីផ្សារក្នុងតំបន់ ឱ្យដើរទន្ទឹមគ្នា។])
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("ខ", [ជំនាញ និងបច្ចេកវិទ្យា], [ការលើកកម្ពស់សមត្ថភាពកែច្នៃ ការវេចខ្ចប់ទំនើប និងការទទួលយកឧបករណ៍ថ្មីៗក្នុងសង្វាក់#box[ផលិតកម្ម។]])
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
-    #leader-pillar-row("គ", [ការគ្រប់គ្រងអាជីវកម្ម], [ការរៀបចំផែនការយុទ្ធសាស្ត្រ គណនេយ្យ\u{2060}ភាព និងការអភិវឌ្ឍធនធានមនុស្សរឹងមាំប្រកបដោយ#box[ចីរភាព។]])
-    #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(45%))
+    #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[បញ្ហាប្រឈមធំៗទាំង ៣ ដែលត្រូវរួមគ្នាដោះស្រាយ]
+    #v(2.8mm)
+    #grid(
+      columns: (1fr, 1fr, 1fr),
+      gutter: 4.5mm,
+      leader-pillar-card("ក", [ប្រព័ន្ធអេកូឡូស៊ី], [តភ្ជាប់សហគ្រាស ស្ថាប័នគាំទ្រ អ្នកវិនិយោគ និងបណ្តាញទីផ្សារក្នុងតំបន់។], accent: c-teal),
+      leader-pillar-card("ខ", [ជំនាញ និងបច្ចេកវិទ្យា], [លើកកម្ពស់សមត្ថភាពកែច្នៃ ការវេចខ្ចប់ទំនើប និងឧបករណ៍ថ្មីៗក្នុងផលិតកម្ម។], accent: c-sand-dark),
+      leader-pillar-card("គ", [ការគ្រប់គ្រងអាជីវកម្ម], [រៀបចំផែនការយុទ្ធសាស្ត្រ គណនេយ្យភាព និងធនធានមនុស្សរឹងមាំ។], accent: c-teal),
+    )
+    #v(4.5mm)
+    #focal-photo(
+      "/assets/photos/01.jpg",
+      w: 100%,
+      h: 72mm,
+      y-min: 0.04,
+      y-max: 0.94,
+      x-center: 0.50,
+      y-center: 0.45,
+      cap: [និមិត្តរូបខេត្តកំពង់ធំ មជ្ឈមណ្ឌលតភ្ជាប់សេដ្ឋកិច្ចមូលដ្ឋាន និងសហគ្រាសធុនតូច និងមធ្យមក្នុងខេត្ត។],
+    )
   ],
 )
 
@@ -695,12 +705,12 @@
   lead-eyebrow: "សម្ព័ន្ធភាពស្ថាប័ន និងភាពជាដៃគូអភិវឌ្ឍន៍",
   lead-body: [គាំទ្រដោយកិច្ចសហការយ៉ាងជិតស្និទ្ធរវាង #kh-em[មូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF)], #kh-em[សហគ្រិនខ្មែរ (KE)] ដឹកនាំដោយ #kh-em[ឯកឧត្តមបណ្ឌិត ឈៀង វណ្ណមុនិណ្ឌ] និង #kh-em[ASIP] ដើម្បីកសាងគ្រឹះធនធានមនុស្សដល់#box[សហគ្រិន\u{200B}កំពង់ធំ។]],
   body-content: [
-    #line(length: 100%, stroke: 1.2pt + c-teal)
-    #v(7mm)
+    #line(length: 100%, stroke: 0.6pt + c-sand-dark.transparentize(35%))
+    #v(4.5mm)
     #focal-photo(
       "/assets/chapters/ch02/ph02_partners_stage.jpg",
       w: 100%,
-      h: 84mm,
+      h: 118mm,
       y-min: 0.08,
       y-max: 0.75,
       x-center: 0.50,
@@ -731,8 +741,8 @@
   ]
 
   #v(4.5mm)
-  #block(width: 160mm, height: 90mm, stroke: kpi-stroke, clip: true, below: 0pt)[
-    #image("/assets/photos/innolabPoster.jpg", width: 160mm, height: 90mm, fit: "cover")
+  #block(width: 160mm, height: 95mm, stroke: kpi-stroke, clip: true, below: 0pt)[
+    #image("/assets/photos/innolabPoster.jpg", width: 160mm, height: 95mm, fit: "cover")
   ]
   #v(caption-gap)
   #set par(leading: caption-leading, justify: false)
@@ -740,7 +750,7 @@
     ផ្ទាំងប្រកាសទទួលពាក្យចូលរួមគម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ ផ្សព្វផ្សាយជាសាធារណៈតាមបណ្តាញ ASIP, SDF និង KE។
   ]
 
-  #v(5.5mm)
+  #v(4mm)
   #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[
     ជំហានជម្រុះសហគ្រាសទាំង ៤ ដំណាក់កាល
   ]
@@ -802,7 +812,7 @@
   #focal-photo(
     "/assets/chapters/ch02/ph03_sacha_plant.jpg",
     w: 160mm,
-    h: 88mm,
+    h: 90mm,
     y-min: 0.02,
     y-max: 0.98,
     x-center: 0.50,
@@ -815,7 +825,7 @@
   #focal-photo(
     "/assets/chapters/ch02/ph04_sacha_interview.jpg",
     w: 160mm,
-    h: 88mm,
+    h: 90mm,
     y-min: 0.02,
     y-max: 0.98,
     x-center: 0.50,
@@ -1038,7 +1048,7 @@
       #text(font: font-display, size: 10pt, weight: 600, fill: c-sand-dark)[២៥ កក្កដា ២០២៥ · កំឡុងពេលបើកទទួលពាក្យ]
       #v(2.5mm)
       #set par(leading: 10.5pt, justify: false)
-      #narrative[
+      #narrative(narrow: true)[
         ត្រូវបានរៀបចំឡើងនៅវិទ្យាស្ថាន\u{200B}ពហុបច្ចេកទេស\u{200B}ខេត្ត\u{200B}កំពង់ធំ ដើម្បីពង្រីកការយល់ដឹងអំពីគម្រោង InnoLab បង្ហាញពីអត្ថប្រយោជន៍ និងតម្លៃសម្រាប់ការអភិវឌ្ឍ SMEs និងជំរុញឱ្យមានការចុះឈ្មោះចូលរួមយ៉ាងផុសផុល។
       ]
       #v(5mm)
@@ -1068,7 +1078,7 @@
   #focal-photo(
     "/assets/chapters/ch02/ph06_top20_launch.jpg",
     w: 160mm,
-    h: 86mm,
+    h: 98mm,
     y-min: 0.02,
     y-max: 0.79,
     x-center: 0.50,
@@ -1531,7 +1541,7 @@
   #doc-photo(
     "/assets/chapters/ch02/HAK_-10.jpg",
     w: 100%,
-    h: 77mm,
+    h: 86mm,
     align-pos: horizon + center,
     cap: [ការយកចិត្តទុកដាក់ និងវឌ្ឍនភាពពិតប្រាកដរបស់សហគ្រិនខេត្តកំពង់ធំឆ្លងកាត់វគ្គបណ្តុះបណ្តាលទាំង ៣។],
   )
@@ -1558,7 +1568,7 @@
   #focal-photo(
     "/assets/chapters/ch02/ph13_innotour_buses.jpg",
     w: 100%,
-    h: 80mm,
+    h: 84mm,
     y-min: 0.04,
     y-max: 0.79,
     x-center: 0.50,
@@ -1568,20 +1578,20 @@
   #focal-photo(
     "/assets/chapters/ch02/ph13b_innotour_crafts.jpg",
     w: 100%,
-    h: 52.5mm,
+    h: 60mm,
     y-min: 0.14,
     y-max: 0.79,
     x-center: 0.50,
     y-center: 0.44,
     cap: [សហគ្រិន និងអ្នកសម្របសម្រួលចុះទស្សនកិច្ចសិក្សា និងសង្កេតប្រតិបត្តិការសហគមន៍ទេសចរណ៍ផ្ទាល់។],
   )
-#v(6mm)
+#v(4.5mm)
 
     #text(font: font-display, size: 10.5pt, weight: 600, fill: c-sand-dark)[
     ថ្ងៃទី ១៣–១៤ ខែធ្នូ ឆ្នាំ ២០២៥ · ការផ្លាស់ប្តូរបទពិសោធន៍អន្តរខេត្ត
   ]
 
-  #v(6mm)
+  #v(4.5mm)
   #grid(
     columns: (1fr, 1fr),
     gutter: 8mm,
@@ -1592,7 +1602,7 @@
       #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[គោលបំណង និងគោលនយោបាយ]
       #v(2.5mm)
       #set par(leading: 10.5pt, justify: false)
-      #narrative[
+      #narrative(narrow: true)[
         ដំណើរទស្សនកិច្ចសិក្សារយៈពេល ២ ថ្ងៃនៅខេត្តសៀមរាប ស្របតាមគោលនយោបាយអភិវឌ្ឍន៍ SMEs ដើម្បីផ្សារភ្ជាប់សហគ្រាសទាំង ២០ ជាមួយគំរូអាជីវកម្មជោគជ័យ និងជំរុញការសាកល្បងនវានុវត្តន៍។
       ]
     ],
@@ -1602,7 +1612,7 @@
       #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[ទម្រង់សិក្សាចម្រុះ]
       #v(2.5mm)
       #set par(leading: 10.5pt, justify: false)
-      #narrative[
+      #narrative(narrow: true)[
         កម្មវិធីរួមបញ្ចូលគ្នានូវការចុះទស្សនកិច្ចតាមទីតាំង កិច្ចពិភាក្សាដេញដោលជាមួយអតីតសិក្ខាកាម i-Stories ការធ្វើត្រាប់តាមអាជីវកម្ម និងការប្រកួតប្រជែងគំនិតច្នៃប្រឌិតនៅផ្សារអង្គរ។
       ]
     ],
@@ -1642,7 +1652,7 @@
   #focal-photo(
     "/assets/chapters/ch02/ph14_senteur_angkor.webp",
     w: 100%,
-    h: 112mm,
+    h: 124mm,
     aspect: 1.499,
     y-min: 0.0,
     y-max: 1.0,
@@ -1666,7 +1676,7 @@
   footer: pad(right: 10mm)[#ch2-footer("left", "២.៥ · ការផលិតវីដេអូឯកសារសហគ្រាសទាំង ២០")],
 )[
   #block(height: 15mm, below: 0pt)[
-    #section-head("២.៥", "កម្រងរូបភាពឯកសារសហគ្រាស (i-Stories)")
+    #section-head("២.៥", "កម្រងរូបភាពឯកសារសហគ្រាស")
   ]
 
   #focal-photo(
@@ -2098,7 +2108,7 @@
   margin: margin-left-page,
   fill: white,
   background: [
-    #place(top + left, dy: 64mm)[
+    #place(top + left, dy: 50mm)[
       #block(width: 210mm, height: 84mm, clip: true)[
         #place(top + center, dy: -6mm)[
           #image("/assets/chapters/ch02/image_copy_8.png", width: 210mm, height: 106mm, fit: "cover")
@@ -2118,7 +2128,7 @@
   #v(2mm)
   #text(size: 11pt, fill: c-muted)[ពិធីបិទបញ្ចប់ និងប្រកាសជ័យលាភីរដូវកាលទី ១ · មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ]
 
-  #v(104mm)
+  #v(93mm)
   #text(size: 9.2pt, fill: c-muted)[
     រូបភាពអនុស្សាវរីយ៍ដ៏រីករាយរបស់ថ្នាក់ដឹកនាំ គណៈកម្មការ និងបេក្ខជនទាំង ២០ រូបជាមួយពានរង្វាន់ និងវិញ្ញាបនបត្រជ័យលាភី។
   ]
