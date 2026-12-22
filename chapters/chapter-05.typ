@@ -1,35 +1,31 @@
 #import "../styles.typ": *
 
 // ==============================================================================
-// Chapter 5 Editorial Design · Folios ៩១–៩៦ · 6 Pages
-// 100% Native Editable Typst Roadmaps & Charts · Zero Static Diagram Images
-// Strict Kantumruy Pro 12pt Narrative · Khmer-Only Identity · Balanced Spreads
+// Chapter 5 — Modern Minimal Editorial Redesign Prototype (Folios ៩១–៩៦ · 6 Pages)
+// Matched 1:1 with Chapter 4 Modern Minimal Visual System
+// Strict Kantumruy Pro hierarchy · Pure Khmer labels · Calm Negative Space
 // ==============================================================================
 
 #let c-teal = rgb("#114554")
-#let c-teal-mid = rgb("#1E6478")
+#let c-teal-mid = rgb("#4E757E")
+#let c-teal-soft = rgb("#8BA6AC")
 #let c-teal-dark = rgb("#0A2B35")
 #let c-sand = rgb("#B39246")
 #let c-sand-dark = rgb("#B39246")
 #let c-sand-light = rgb("#D8B86C")
 #let c-paper = rgb("#F7F7F3")
-#let c-track = rgb("#ECECE6")
-#let c-pre = rgb("#9AA3A8")
+#let c-track = rgb("#F1F2EE")
+#let c-pre = rgb("#CFD6D5")
 #let c-charcoal = rgb("#2B2D2F")
 #let c-muted = rgb("#5A5E63")
 #let c-white = rgb("#FFFFFF")
-#let kpi-stroke = 0.45pt + c-charcoal.transparentize(72%)
-#let photo-stroke = 0.5pt + c-sand-dark.transparentize(30%)
 
-#let font-display = "Kantumruy Pro"
-#let font-body = "Kantumruy Pro"
+#let card-stroke = 0.45pt + c-charcoal.transparentize(80%)
+#let hairline = 0.4pt + c-charcoal.transparentize(84%)
+#let photo-stroke = 0.4pt + c-charcoal.transparentize(84%)
 
 #set text(font: "Kantumruy Pro", size: 12pt, weight: 400, fill: c-charcoal, lang: "km")
-#set par(leading: 10.5pt, spacing: 10.5pt, justify: false)
-
-#let body-leading = 10.5pt
-#let section-leading = 11pt
-#let caption-leading = 6.5pt
+#set par(leading: 10.5pt, spacing: 11pt, justify: false)
 
 #let to-khmer-num(n) = {
   let s = str(n)
@@ -47,7 +43,7 @@
 
 #let kh-em(txt) = text(weight: 500)[#txt]
 
-#let lucide(name, color: c-teal, size: 14pt) = {
+#let lucide(name, color: c-teal, size: 16pt) = {
   let raw-svg = read("/assets/icons/lucide/" + name + ".svg")
   let hex-str = color.to-hex()
   let colored-svg = raw-svg.replace("stroke=\"currentColor\"", "stroke=\"" + hex-str + "\"")
@@ -63,144 +59,137 @@
   text(size: size, weight: 400, fill: fill, content),
 )
 
-#let caption-txt(content) = {
-  set par(leading: caption-leading, justify: false)
-  text(size: 9.5pt, weight: 400, fill: c-muted)[#content]
-}
-
 #let ch5-header(left-txt, right-txt) = {
   grid(
     columns: (1fr, auto),
-    align: horizon,
-    text(font: font-display, size: 9.0pt, fill: c-muted)[#left-txt],
-    text(font: font-body, size: 9.0pt, fill: c-muted)[#right-txt],
+    align: (left, right),
+    text(size: 9pt, fill: c-muted)[#left-txt],
+    text(size: 9pt, fill: c-muted)[#right-txt],
   )
 }
 
-#let ch5-footer(side, section-txt, dark: false) = {
-  context {
-    let p-kh = to-khmer-num(counter(page).get().first())
-    let num-col = if dark { white } else { c-teal }
-    let txt-col = if dark { white } else { c-muted }
-    if side == "left" {
-      grid(
-        columns: (auto, 1fr),
-        align: horizon,
-        text(font: font-display, size: 9.5pt, weight: 400, fill: num-col)[#p-kh],
-        align(right)[#text(font: font-body, size: 9.0pt, fill: txt-col)[#section-txt]],
-      )
-    } else {
-      grid(
-        columns: (1fr, auto),
-        align: horizon,
-        text(font: font-body, size: 9.0pt, fill: txt-col)[#section-txt],
-        text(font: font-display, size: 9.5pt, weight: 400, fill: num-col)[#p-kh],
-      )
-    }
+#let ch5-footer(side, label, dark: false) = context {
+  let folio = to-khmer-num(counter(page).get().first())
+  let fg = if dark { white.transparentize(18%) } else { c-muted }
+  let folio-fg = if dark { white } else { c-teal }
+  v(2.5mm)
+  if side == "left" {
+    grid(
+      columns: (auto, 1fr),
+      align: (left, right),
+      text(size: 9.5pt, weight: 600, fill: folio-fg)[#folio],
+      text(size: 9pt, fill: fg)[#label],
+    )
+  } else {
+    grid(
+      columns: (1fr, auto),
+      align: (left, right),
+      text(size: 9pt, fill: fg)[#label],
+      text(size: 9.5pt, weight: 600, fill: folio-fg)[#folio],
+    )
   }
 }
 
-#let join-rule(right: false, dark: false) = place(top + left, dx: if right { 0mm } else { 22mm }, dy: 274mm)[
-  #line(length: 188mm, stroke: 0.55pt + if dark { c-sand-light } else { c-sand-dark.transparentize(40%) })
-]
+#let join-rule(right: false, dark: false) = {
+  let col = if dark { c-sand-light } else { c-sand-light.transparentize(25%) }
+  let dx = if right { 0mm } else { 22mm }
+  place(top + left, dx: dx, dy: 274mm)[
+    #line(length: 188mm, stroke: 0.55pt + col)
+  ]
+}
 
-#let section-head(num-label, title) = {
+// Strict Chapter 1 V3 & Chapter 4 Heading Hierarchy
+#let section-head(num, title) = {
+  set par(leading: 11pt, justify: false)
   grid(
     columns: (auto, 1fr),
     gutter: 3.5mm,
     align: top,
-    text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[#num-label],
-    [
-      #set par(leading: section-leading, justify: false)
-      #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[#title]
-    ],
+    text(size: 19pt, weight: 650, fill: c-teal)[#num],
+    text(size: 19pt, weight: 650, fill: c-teal)[#title],
   )
 }
 
-#let sub-title(title, size: 13.5pt, color: c-teal) = {
-  set par(leading: 7.8pt, justify: false)
-  text(font: font-display, size: size, weight: 600, fill: color)[#title]
+#let clean-title(title, size: 13.5pt) = {
+  set par(leading: 9.5pt, justify: false)
+  text(size: size, weight: 600, fill: c-teal)[#title]
 }
 
-#let doc-photo(img-path, w: 100%, h: 52mm, align-pos: top + center) = {
-  block(width: w, height: h, fill: white, stroke: photo-stroke, clip: true, below: 0pt)[
-    #place(align-pos)[
-      #image(img-path, width: 100%, height: 100%, fit: "cover")
-    ]
+// Centered Minimal KPI Strip (matches Chapter 4)
+#let kpi-strip(items, val-size: 20pt) = {
+  grid(
+    columns: items.map(_ => 1fr),
+    gutter: 5mm,
+    ..items.map(it => {
+      let accent = it.at("color", default: c-teal)
+      block(
+        width: 100%,
+        stroke: (top: 0.55pt + accent),
+        inset: (top: 3.2mm, bottom: 1mm),
+      )[
+        #align(center)[
+          #text(size: val-size, weight: 650, fill: accent)[#it.val]\
+          #v(1.1mm)
+          #text(size: 10pt, weight: 600, fill: c-charcoal)[#it.label]\
+          #if "sub" in it and it.sub != none [
+            #v(0.6mm)
+            #set par(leading: 8pt, justify: false)
+            #text(size: 9pt, fill: c-muted)[#it.sub]
+          ]
+        ]
+      ]
+    })
+  )
+}
+
+// Minimalist Editorial Takeaway Note (matches Chapter 4)
+#let key-takeaway(title, body) = {
+  block(
+    width: 100%,
+    stroke: (left: 1.2pt + c-sand-dark),
+    inset: (left: 4.5mm, y: 1mm),
+  )[
+    #text(size: 10.2pt, weight: 600, fill: c-sand-dark)[#title]\
+    #v(1mm)
+    #narrative(size: 11pt, leading: 9.5pt, fill: c-charcoal)[#body]
   ]
 }
 
+// Clean Photo Helpers (Face-First framing, subtle neutral hairline border)
 #let focal-photo(
-  img-path,
-  w: 100%,
-  h: 52mm,
-  aspect: 1.5,
-  x-min: 0.0,
-  x-max: 1.0,
+  path,
+  h: 64mm,
   y-min: 0.0,
   y-max: 1.0,
   x-center: 0.5,
   y-center: 0.5,
-  fill: white,
-  stroke: photo-stroke,
-  cap: none,
-) = {
-  block(width: w, height: h, fill: fill, stroke: stroke, clip: true, below: 0pt)[
-    #layout(avail => {
-      let bw = avail.width
-      let bh = h
-      let x-span = calc.max(0.05, x-max - x-min)
-      let y-span = calc.max(0.05, y-max - y-min)
-      let img-w = calc.max(bw / x-span, aspect * bh / y-span)
-      let img-h = img-w / aspect
-
-      let x-left-ideal = x-center * img-w - bw / 2
-      let x-left-min = x-min * img-w
-      let x-left-max = x-max * img-w - bw
-      let x-left = calc.max(x-left-min, calc.min(x-left-max, x-left-ideal))
-
-      let y-top-ideal = y-center * img-h - bh / 2
-      let y-top-min = y-min * img-h
-      let y-top-max = y-max * img-h - bh
-      let y-top = calc.max(y-top-min, calc.min(y-top-max, y-top-ideal))
-
-      place(top + left, dx: -x-left, dy: -y-top)[
-        #image(img-path, width: img-w, height: img-h)
-      ]
-    })
-  ]
-  if cap != none [
-    #v(3.2mm)
-    #set par(leading: 6.5pt, justify: false)
-    #text(font: font-body, size: 9pt, fill: c-muted)[#cap]
-  ]
-}
-
-#let placeholder-slot(num, current-img, issue-tag, needed-desc, box-w: 100%, box-h: 48mm) = {
-  block(
-    width: box-w,
-    height: box-h,
-    fill: rgb("#EEF3F4"),
-    stroke: (paint: c-teal, thickness: 1pt, dash: "dashed"),
-    radius: 1.5mm,
-    inset: (x: 3.5mm, y: 2.5mm),
-    below: 0pt,
-  )[
-    #text(size: 8pt, weight: 650, fill: c-teal)[PLACEHOLDER #num]
-    #h(1.2mm)
-    #text(size: 7.4pt, weight: 600, fill: rgb("#922E3E"))[· #issue-tag]
-    #linebreak()
-    #text(size: 7pt, fill: c-muted)[រូបចាស់៖ #current-img]
-    #v(1fr)
-    #align(center)[
-      #set par(leading: 5.5pt, justify: false)
-      #text(size: 8pt, weight: 600, fill: c-teal)[ជំនួសរូបភាពថ្មីនៅទីនេះ]
-      #linebreak()
-      #text(size: 7.6pt, fill: c-charcoal)[#needed-desc]
+) = layout(sz => context {
+  let raw = image(path)
+  let dims = measure(raw)
+  let aspect = dims.width / dims.height
+  let w = sz.width
+  let span = calc.max(0.15, y-max - y-min)
+  let h-from-w = w / aspect
+  let h-req = h / (span * 0.96)
+  let render-h = calc.max(h, calc.max(h-from-w, h-req))
+  let render-w = render-h * aspect
+  let yc = (y-min + y-max) / 2.0
+  let focus-y = (0.65 * yc) + (0.35 * y-center)
+  let dy-raw = (h / 2.0) - (focus-y * render-h)
+  let dy-clamped = calc.min(0mm, calc.max(h - render-h, dy-raw))
+  let dx-raw = (w / 2.0) - (x-center * render-w)
+  let dx-clamped = calc.min(0mm, calc.max(w - render-w, dx-raw))
+  block(width: w, height: h, clip: true, stroke: photo-stroke)[
+    #place(top + left, dx: dx-clamped, dy: dy-clamped)[
+      #image(path, width: render-w, height: render-h)
     ]
-    #v(1fr)
   ]
-}
+})
+
+#let photo-caption(txt) = block(width: 100%, above: 2.4mm)[
+  #set par(leading: 6.5pt, justify: false)
+  #text(size: 9.5pt, fill: c-muted)[#txt]
+]
 
 #let opening-crop() = {
   place(top + left)[
@@ -224,26 +213,37 @@
   ]
 }
 
-#let native-hbar(rows, label-w: 50mm, bar-h: 5.8mm, gap: 3.5mm, max-val: 100.0) = {
+// Minimalist Chart Card & Horizontal Bar (matches Chapter 4)
+#let chart-card(title: none, fig-num: none, body) = {
+  block(width: 100%, stroke: card-stroke, inset: (x: 6mm, y: 5mm))[
+    #if title != none [
+      #text(size: 11pt, weight: 600, fill: c-teal)[#title]
+      #v(4mm)
+    ]
+    #body
+  ]
+  if fig-num != none [
+    #v(2.2mm)
+    #align(center)[#text(size: 10.8pt, weight: 600, fill: c-teal)[(រូបភាពទី#fig-num)]]
+  ]
+}
+
+#let minimal-hbar(rows, label-w: 56mm, bar-h: 5.2mm, gap: 4mm, max-val: 100.0) = {
   stack(
     dir: ttb,
     spacing: gap,
     ..rows.map(r => {
-      let pct-w = calc.min(100%, (r.val / max-val) * 100%)
+      let pct-w = calc.min(100%, calc.max(1.5%, (r.val / max-val) * 100%))
+      let bar-col = r.at("color", default: c-teal)
       grid(
-        columns: (label-w, 1fr, 34mm),
-        gutter: 3mm,
+        columns: (label-w, 1fr, 28mm),
+        gutter: 3.5mm,
         align: (left + horizon, horizon, right + horizon),
-        [
-          #text(size: 10.2pt, weight: 600, fill: c-charcoal)[#r.label]
-          #if "sub" in r and r.sub != none [
-            \ #text(size: 9.2pt, fill: c-muted)[#r.sub]
-          ]
-        ],
+        text(size: 10.2pt, weight: 500, fill: c-charcoal)[#r.label],
         box(width: 100%, height: bar-h, fill: c-track)[
-          #place(left + horizon, rect(width: pct-w, height: bar-h, fill: r.color, stroke: none))
+          #place(left + horizon, rect(width: pct-w, height: bar-h, fill: bar-col, stroke: none))
         ],
-        text(size: 10.5pt, weight: 650, fill: r.color)[#r.val-kh],
+        text(size: 10.5pt, weight: 650, fill: bar-col)[#r.val-kh],
       )
     })
   )
@@ -253,7 +253,7 @@
 #let margin-right-page = (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm)
 
 // ==============================================================================
-// SPREAD 01 — FOLIOS ៩១–៩២: MONUMENTAL OPENER + STRATEGIC ROADMAP INDEX
+// PAGE 91–92: CHAPTER OPENER & STRATEGIC OVERVIEW
 // ==============================================================================
 
 #page(
@@ -296,67 +296,56 @@
   header: none,
   footer: ch5-footer("right", "ទិដ្ឋភាពផែនការយុទ្ធសាស្ត្រ · ជំពូក ០៥"),
 )[
-  #v(4mm)
+  #v(2mm)
+  #clean-title([ទិដ្ឋភាពទូទៅនៃផែនការយុទ្ធសាស្ត្រ ២០២៦–២០២៨], size: 19pt)
+  #v(3.5mm)
   #narrative[
-    ផ្អែកលើលទ្ធផលជោគជ័យ និងមេរៀនបទពិសោធន៍ដែលបានប្រមូលផ្តុំពីការអនុវត្តគម្រោងក្នុងរដូវកាលទី ១ គម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom) បានរៀបចំ និងដាក់ចេញនូវផែនការយុទ្ធសាស្ត្ររយៈពេលមធ្យម សម្រាប់ឆ្នាំ២០២៦ ដល់ឆ្នាំ២០២៨ ក្នុងគោលបំណងបន្តពង្រីកវិសាលភាព ឥទ្ធិពល និងធានានិរន្តរភាពនៃការអភិវឌ្ឍប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍ក្នុងខេត្ត។
+    ផ្អែកលើលទ្ធផលជោគជ័យ និងមេរៀនបទពិសោធន៍ពីរដូវកាលទី ១ គម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom) បានដាក់ចេញនូវផែនការយុទ្ធសាស្ត្ររយៈពេលមធ្យមសម្រាប់ #kh-em[ឆ្នាំ២០២៦–២០២៨] ដើម្បីពង្រីកវិសាលភាព បង្កើនចំនួនសហគ្រាសគោលដៅ និងកសាងប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍ប្រកបដោយនិរន្តរភាព។
   ]
 
+  #v(6.5mm)
+  #kpi-strip(
+    (
+      (val: "១០០", label: "សហគ្រិនគោលដៅ", sub: "ត្រឹមឆ្នាំ២០២៨", color: c-teal),
+      (val: "៤ រដូវ", label: "វដ្តគម្រោងបន្ត", sub: "២០២៥–២០២៨", color: c-sand-dark),
+      (val: "១១០ រូប", label: "បេក្ខជនរដូវទី ២", sub: "ដាក់ពាក្យស្នើសុំ", color: c-teal),
+      (val: "៣០ រូប", label: "ជម្រើសចុងក្រោយ", sub: "រដូវកាលទី ២", color: c-sand-dark),
+    ),
+    val-size: 18.5pt,
+  )
+
   #v(7mm)
-  #sub-title([មាតិកាផែនការយុទ្ធសាស្ត្រ និងការពង្រីកវិសាលភាព])
+  #clean-title([មាតិកាផែនការយុទ្ធសាស្ត្រ និងការពង្រីកវិសាលភាព], size: 13pt)
   #v(2.5mm)
 
   #let idx-ch5(code, title, period, pg) = block(
     width: 100%,
-    inset: (y: 2.7mm),
-    stroke: (bottom: 0.4pt + c-charcoal.transparentize(82%)),
+    inset: (y: 2.8mm),
+    stroke: (bottom: hairline),
   )[
     #grid(
-      columns: (11mm, 1fr, 34mm, auto),
+      columns: (11mm, 1fr, 38mm, auto),
       gutter: 2mm,
       align: horizon,
-      text(size: 11pt, weight: 600, fill: c-sand-dark)[#code],
-      text(size: 11pt, weight: 500, fill: c-charcoal)[#title],
-      align(right)[#text(size: 9.5pt, fill: c-muted)[#period]],
+      text(size: 10.5pt, weight: 650, fill: c-sand-dark)[#code],
+      text(size: 10.8pt, weight: 500, fill: c-charcoal)[#title],
+      align(right)[#text(size: 9.2pt, fill: c-muted)[#period]],
       align(right)[#text(size: 10.5pt, weight: 600, fill: c-teal)[#pg]],
     )
   ]
 
-  #idx-ch5("៥.១", "ចក្ខុវិស័យឆ្ពោះទៅឆ្នាំ២០២៨", "៤ រដូវកាល · ១០០ SMEs", "៩៣")
+  #idx-ch5("៥.១", "ចក្ខុវិស័យឆ្ពោះទៅឆ្នាំ២០២៨", "៤ រដូវកាល · ១០០ សហគ្រាស", "៩៣")
   #idx-ch5("៥.២", "សភាពការណ៍ និងវឌ្ឍនភាពរដូវកាលទី ២", "១១០ បេក្ខជន → ៣០ រូប", "៩៣")
   #idx-ch5("៥.៣", "ការផ្សព្វផ្សាយ និងកិច្ចសហការស្ថាប័នបន្ត", "វិទ្យាស្ថាន និងស្រុកស្ទោង", "៩៤")
-  #idx-ch5("៥.៤", "យុទ្ធសាស្ត្រពង្រីក ២៥ រាជធានី-ខេត្ត", "ដំណាក់កាល ១ – ៣", "៩៥")
+  #idx-ch5("៥.៤", "យុទ្ធសាស្ត្រពង្រីក ២៥ រាជធានី-ខេត្ត", "ផែនការ ៣ ដំណាក់កាល", "៩៥")
 
-  #v(8mm)
-  #sub-title([គោលដៅគន្លឹះនៃផែនការរយៈពេលមធ្យម ២០២៦–២០២៨])
-  #v(6mm)
-
-  #let kpi-col(val, lbl, accent) = block(
-    width: 100%,
-    stroke: (top: 1.5pt + accent),
-    inset: (top: 2.5mm, bottom: 1.5mm),
-  )[
-    #text(size: 19pt, weight: 650, fill: accent)[#val]\
-    #v(0.6mm)
-    #set par(leading: 7.5pt, justify: false)
-    #text(size: 9.2pt, fill: c-muted)[#lbl]
-  ]
-
-  #grid(
-    columns: (1fr, 1fr, 1fr, 1fr),
-    gutter: 3.5mm,
-    kpi-col("១០០", "គោលដៅសហគ្រិនត្រឹម ២០២៨", c-teal),
-    kpi-col("៤ រដូវ", "វដ្តគម្រោងបន្តបន្ទាប់", c-sand-dark),
-    kpi-col("១១០", "បេក្ខជនរដូវកាលទី ២", c-teal),
-    kpi-col("៣០ រូប", "បេក្ខជនជម្រុះចុងក្រោយ", c-sand-dark),
-  )
-
-  #v(8.5mm)
+  #v(7mm)
   #grid(
     columns: (1fr, 1fr),
     gutter: 5mm,
     focal-photo(
       "/assets/chapters/ch05/ph01_sme_winners.jpg",
-      h: 52mm,
+      h: 72mm,
       y-min: 0.13,
       y-max: 0.79,
       x-center: 0.50,
@@ -364,19 +353,18 @@
     ),
     focal-photo(
       "/assets/chapters/ch05/ph02_kpit_exhibition.jpg",
-      h: 52mm,
+      h: 72mm,
       y-min: 0.02,
       y-max: 0.95,
       x-center: 0.50,
       y-center: 0.42,
     ),
   )
-  #v(3.2mm)
-  #caption-txt[សមិទ្ធផល និងការប្តេជ្ញាចិត្តរួមរបស់សហគ្រិនខេត្តកំពង់ធំ និងក្រុមការងារសម្រាប់ការបន្តដំណើរឆ្ពោះទៅឆ្នាំ២០២៨។]
+  #photo-caption([សមិទ្ធផល និងការប្តេជ្ញាចិត្តរួមរបស់សហគ្រិនខេត្តកំពង់ធំ និងក្រុមការងារសម្រាប់ការបន្តដំណើរឆ្ពោះទៅឆ្នាំ២០២៨។])
 ]
 
 // ==============================================================================
-// SPREAD 02 — FOLIOS ៩៣–៩៤: SECTIONS ៥.១, ៥.២ & ៥.៣
+// PAGE 93–94: SECTIONS 5.1, 5.2 & 5.3
 // ==============================================================================
 
 #page(
@@ -385,83 +373,55 @@
   fill: white,
   foreground: join-rule(),
   header: ch5-header("ជំពូក ០៥ · ផែនការយុទ្ធសាស្ត្រ", "៥.១ – ៥.២ · ចក្ខុវិស័យ ២០២៨ និងរដូវកាលទី ២"),
-  footer: ch5-footer("left", "ចក្ខុវិស័យ ២០២៨ និងរដូវកាលទី ២"),
+  footer: ch5-footer("left", "ចក្ខុវិស័យ ២០២៨ និងវឌ្ឍនភាពរដូវកាលទី ២ (រូបភាពទី១ – ២)"),
 )[
   #section-head("៥.១", [ចក្ខុវិស័យឆ្ពោះទៅឆ្នាំ២០២៨])
-  #v(2.5mm)
+  #v(2.8mm)
   #narrative[
-    យោងតាមអនុសាសន៍ដឹកនាំ និងទិសដៅយុទ្ធសាស្ត្ររយៈពេលវែង គម្រោង InnoLab Kampong Thom នឹងបន្តពង្រីកសកម្មភាពរបស់ខ្លួនដោយរៀបចំឱ្យមានការប្រកួតប្រជែង និងកម្មវិធីបណ្តុះបណ្តាលបន្តបន្ទាប់ រួមមាន #kh-em[រដូវកាលទី ២, ទី ៣ និងទី ៤]។ តាមរយៈការពង្រីកដំណាក់កាលទាំងនេះ គម្រោងមានគោលដៅយ៉ាងមុតមាំក្នុងការបណ្តុះបណ្តាល ពង្រឹងសមត្ថភាព និងគាំទ្រសហគ្រិន និងសហគ្រាសធុនតូច និងមធ្យម (SMEs) សរុបចំនួន #kh-em[១០០ រូប/អាជីវកម្ម] ឱ្យបានសម្រេចជោគជ័យត្រឹមឆ្នាំ២០២៨ ដែលអាចបង្កើតជាសហគមន៍ធុរកិច្ចដ៏រឹងមាំ និងមានកិច្ចសហការគ្នាល្អក្នុងតំបន់។
+    គម្រោងនឹងបន្តរៀបចំការប្រកួតប្រជែង និងកម្មវិធីបណ្តុះបណ្តាល #kh-em[រដូវកាលទី ២, ទី ៣ និងទី ៤] ដោយកំណត់គោលដៅបំប៉នសមត្ថភាព និងគាំទ្រសហគ្រាសធុនតូច និងមធ្យមសរុបចំនួន #kh-em[១០០ សហគ្រាស] ឱ្យសម្រេចជោគជ័យត្រឹមឆ្នាំ២០២៨ ដើម្បីបង្កើតជាសហគមន៍ធុរកិច្ចដ៏រឹងមាំក្នុងតំបន់។
   ]
 
-  #v(7mm)
-  #block(
-    width: 100%,
-    stroke: (
-      top: 0.45pt + c-charcoal.transparentize(72%),
-      bottom: 0.45pt + c-charcoal.transparentize(72%),
-    ),
-    inset: (x: 0mm, y: 3mm),
-  )[
-    #text(size: 10.5pt, weight: 600, fill: c-teal)[ផែនទីកំណើនសហគ្រាសគោលដៅតាមរដូវកាល (២០២៥–២០២៨)]
-    #v(2.8mm)
-    #native-hbar(
+  #v(4.5mm)
+  #chart-card(title: "ផែនទីកំណើនសហគ្រាសគោលដៅតាមរដូវកាល (២០២៥–២០២៨)", fig-num: "១")[
+    #minimal-hbar(
       (
-        (label: "រដូវកាលទី ១ (២០២៥–២០២៦)", sub: "សម្រេច ១០០% · មូលដ្ឋានគ្រឹះគំរូ", val: 20.0, val-kh: "២០ សហគ្រាស", color: c-teal),
-        (label: "រដូវកាលទី ២ (២០២៦–២០២៧)", sub: "កំពុងជ្រើសរើស · បង្កើន +៣០ បន្ថែម", val: 50.0, val-kh: "សរុប ៥០ រូប", color: c-sand-dark),
-        (label: "រដូវកាលទី ៣ – ៤ (ដល់ ២០២៨)", sub: "ពង្រីកជាលំដាប់ · គោលដៅពេញលេញ", val: 100.0, val-kh: "១០០ សហគ្រាស", color: c-teal-mid),
+        (label: "រដូវកាលទី ១ (២០២៥–២០២៦)", val: 20.0, val-kh: "២០ សហគ្រាស", color: c-teal),
+        (label: "រដូវកាលទី ២ (២០២៦–២០២៧)", val: 50.0, val-kh: "សរុប ៥០ រូប", color: c-sand-dark),
+        (label: "រដូវកាលទី ៣ – ៤ (ត្រឹម ២០២៨)", val: 100.0, val-kh: "១០០ សហគ្រាស", color: c-teal),
       ),
       label-w: 56mm,
-      bar-h: 5.5mm,
-      gap: 3.2mm,
-      max-val: 105.0,
-    )
-  ]
-
-  #v(8mm)
-  #section-head("៥.២", [សភាពការណ៍ និងវឌ្ឍនភាពនៃការរៀបចំរដូវកាលទី ២])
-  #v(2.5mm)
-  #narrative[
-    បន្ទាប់ពីទទួលបានការគាំទ្រ និងការចាប់អារម្មណ៍ខ្លាំងលើរដូវកាលទី ១ ដំណើរការរៀបចំរដូវកាលទី ២ ទទួលបានសញ្ញាវិជ្ជមានយ៉ាងខ្លាំង៖ មានសហគ្រាស និងម្ចាស់អាជីវកម្មចាប់អារម្មណ៍ដាក់ពាក្យស្នើសុំរហូតដល់ #kh-em[១១០ រូប] ហើយបច្ចុប្បន្នគម្រោងកំពុងវាយតម្លៃ និងចម្រាញ់យកសហគ្រាសសក្តានុពលខ្ពស់ចំនួន #kh-em[៣០ រូបចុងក្រោយ]។
-  ]
-
-  #v(6.5mm)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 5mm,
-    block(width: 100%, stroke: (top: 1.5pt + c-teal), inset: (top: 2.5mm))[
-      #text(size: 10pt, weight: 600, fill: c-teal)[ការដាក់ពាក្យស្នើសុំរដូវកាលទី ២]\
-      #text(size: 18pt, weight: 650, fill: c-teal)[១១០ រូប]\
-      #text(size: 9pt, fill: c-muted)[កើនឡើងនៃទំនុកចិត្តលើតម្លៃគម្រោង]
-    ],
-    block(width: 100%, stroke: (top: 1.5pt + c-sand-dark), inset: (top: 2.5mm))[
-      #text(size: 10pt, weight: 600, fill: c-sand-dark)[ការជ្រើសរើសបេក្ខជនចុងក្រោយ]\
-      #text(size: 18pt, weight: 650, fill: c-sand-dark)[៣០ រូប (២៧,៣%)]\
-      #text(size: 9pt, fill: c-muted)[ចម្រាញ់សម្រាប់ការបណ្តុះបណ្តាល]
-    ],
-  )
-
-  #v(7mm)
-  #block(
-    width: 100%,
-    stroke: (
-      top: 0.45pt + c-charcoal.transparentize(72%),
-      bottom: 0.45pt + c-charcoal.transparentize(72%),
-    ),
-    inset: (x: 0mm, y: 3mm),
-  )[
-    #text(size: 10pt, weight: 600, fill: c-teal)[អត្រាជម្រុះបេក្ខជនរដូវកាលទី ២ (ពីដាក់ពាក្យ → ៣០ រូបចុងក្រោយ)]
-    #v(2.5mm)
-    #native-hbar(
-      (
-        (label: "បេក្ខជនដាក់ពាក្យស្នើសុំសរុប", val: 100.0, val-kh: "១១០ រូប", color: c-teal),
-        (label: "បេក្ខជនជម្រើសចុងក្រោយ (២៧,៣%)", val: 27.3, val-kh: "៣០ រូប", color: c-sand-dark),
-      ),
-      label-w: 58mm,
       bar-h: 5.2mm,
-      gap: 3mm,
-      max-val: 105.0,
+      gap: 4mm,
+      max-val: 100.0,
     )
   ]
+
+  #v(6mm)
+  #section-head("៥.២", [សភាពការណ៍ និងវឌ្ឍនភាពរដូវកាលទី ២])
+  #v(2.8mm)
+  #narrative[
+    បន្ទាប់ពីភាពជោគជ័យនៃរដូវកាលទី ១ ការបើកទទួលពាក្យសម្រាប់រដូវកាលទី ២ ទទួលបានការចាប់អារម្មណ៍ខ្ពស់ ដោយមានម្ចាស់អាជីវកម្មដាក់ពាក្យស្នើសុំរហូតដល់ #kh-em[១១០ រូប] ហើយគម្រោងកំពុងចម្រាញ់យកសហគ្រាសសក្តានុពលខ្ពស់ចំនួន #kh-em[៣០ រូបចុងក្រោយ]។
+  ]
+
+  #v(4.5mm)
+  #chart-card(title: "អត្រាជម្រុះបេក្ខជនរដូវកាលទី ២ (ពីដាក់ពាក្យដល់ជម្រើសចុងក្រោយ)", fig-num: "២")[
+    #minimal-hbar(
+      (
+        (label: "បេក្ខជនដាក់ពាក្យស្នើសុំសរុប", val: 110.0, val-kh: "១១០ រូប", color: c-teal),
+        (label: "បេក្ខជនជម្រើសចុងក្រោយ (២៧,៣%)", val: 30.0, val-kh: "៣០ រូប", color: c-sand-dark),
+      ),
+      label-w: 60mm,
+      bar-h: 5.2mm,
+      gap: 4mm,
+      max-val: 110.0,
+    )
+  ]
+
+  #v(5.5mm)
+  #key-takeaway(
+    "សញ្ញាណនៃទំនុកចិត្តខ្ពស់ពីសហគមន៍ធុរកិច្ច",
+    "ចំនួនបេក្ខជនដាក់ពាក្យរហូតដល់ ១១០ រូប បង្ហាញពីការទទួលស្គាល់យ៉ាងទូលំទូលាយលើគុណតម្លៃជាក់ស្តែងនៃកម្មវិធីបណ្តុះបណ្តាល និងការគាំទ្របច្ចេកទេសរបស់គម្រោង។",
+  )
 ]
 
 #page(
@@ -472,41 +432,46 @@
   header: ch5-header("៥.៣ · ការផ្សព្វផ្សាយ និងកិច្ចសហការ", "កិច្ចសហប្រតិបត្តិការស្ថាប័នមូលដ្ឋាន"),
   footer: ch5-footer("right", "ការផ្សព្វផ្សាយ និងភាពជាដៃគូស្ថាប័ន"),
 )[
-  #section-head("៥.៣", [សកម្មភាពផ្សព្វផ្សាយ និងការពង្រីកកិច្ចសហការបន្ត])
-  #v(2.5mm)
+  #section-head("៥.៣", [ការផ្សព្វផ្សាយ និងការពង្រីកកិច្ចសហការបន្ត])
+  #v(2.8mm)
   #narrative[
-    ដើម្បីធានាថាព័ត៌មានស្តីពីគម្រោងបានហូរចូលដល់មូលដ្ឋាន និងទាក់ទាញសហគ្រិនដែលស្ថិតនៅស្រុកឆ្ងាយៗ ក្រុមការងារគម្រោងបានចុះអនុវត្តសកម្មភាពផ្សព្វផ្សាយយ៉ាងសកម្ម តាមរយៈកិច្ចសហការជិតស្និទ្ធជាមួយស្ថាប័នរដ្ឋ អាជ្ញាធរមូលដ្ឋាន គ្រឹះស្ថានអប់រំ និងស្ថាប័នពាក់ព័ន្ធ ដើម្បីកសាងប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍ថ្នាក់មូលដ្ឋានឱ្យកាន់តែរស់រវើក និងបរិយាបន្ន។
+    ដើម្បីឱ្យព័ត៌មាននៃគម្រោងបានទៅដល់សហគ្រិននៅតាមមូលដ្ឋាន និងស្រុកឆ្ងាយៗ ក្រុមការងារបានចុះផ្សព្វផ្សាយផ្ទាល់តាមរយៈកិច្ចសហការជិតស្និទ្ធជាមួយស្ថាប័នស្នូលទាំង ៣ ក្នុងខេត្តកំពង់ធំ៖
   ]
 
-  #v(4mm)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 5mm,
-    block(width: 100%, stroke: (top: 1.2pt + c-teal), inset: (top: 2.5mm, bottom: 1mm))[
-      #text(size: 10.5pt, weight: 600, fill: c-teal)[១. វិទ្យាស្ថានពហុបច្ចេកទេសខេត្ត]\
-      #v(1.2mm)
-      #set par(leading: 10pt, justify: false)
-      #text(size: 9.8pt, fill: c-charcoal)[
-        សហការរៀបចំកិច្ចប្រជុំផ្សព្វផ្សាយផ្ទាល់ និងប្រើប្រាស់គ្រឹះស្ថានអប់រំបច្ចេកទេសជាមជ្ឈមណ្ឌលតភ្ជាប់សហគ្រិនក្នុងខេត្ត។
-      ]
-    ],
-    block(width: 100%, stroke: (top: 1.2pt + c-sand-dark), inset: (top: 2.5mm, bottom: 1mm))[
-      #text(size: 10.5pt, weight: 600, fill: c-sand-dark)[២. រដ្ឋបាលស្រុកស្ទោង និងមូលដ្ឋាន]\
-      #v(1.2mm)
-      #set par(leading: 10pt, justify: false)
-      #text(size: 9.8pt, fill: c-charcoal)[
-        ចុះផ្សព្វផ្សាយផ្ទាល់នៅសាលាស្រុកស្ទោង ដើម្បីផ្តល់ឱកាសស្មើភាពដល់ម្ចាស់សិប្បកម្ម និងអាជីវកម្មនៅតាមស្រុកឆ្ងាយៗ។
-      ]
-    ],
+  #v(5mm)
+  #let partner-row(no, title, desc) = block(
+    width: 100%,
+    stroke: (bottom: hairline),
+    inset: (bottom: 3.5mm),
+  )[
+    #grid(
+      columns: (9mm, 1fr),
+      gutter: 3mm,
+      align: top,
+      text(size: 11.5pt, weight: 650, fill: c-sand-dark)[#no],
+      [
+        #text(size: 11pt, weight: 600, fill: c-teal)[#title]\
+        #v(0.8mm)
+        #text(size: 10.2pt, fill: c-charcoal)[#desc]
+      ],
+    )
+  ]
+
+  #stack(
+    dir: ttb,
+    spacing: 3.5mm,
+    partner-row("០១", "រដ្ឋបាលខេត្តកំពង់ធំ", "សម្របសម្រួលគោលនយោបាយ និងតភ្ជាប់បណ្តាញរដ្ឋបាលក្រុង-ស្រុកទូទាំងខេត្តកំពង់ធំ។"),
+    partner-row("០២", "វិទ្យាស្ថានពហុបច្ចេកទេសខេត្តកំពង់ធំ", "ប្រើប្រាស់គ្រឹះស្ថានអប់រំបច្ចេកទេសជាមជ្ឈមណ្ឌលប្រជុំផ្សព្វផ្សាយ និងគាំទ្រជំនាញបច្ចេកទេសដល់សហគ្រិន។"),
+    partner-row("០៣", "រដ្ឋបាលស្រុកស្ទោង និងមូលដ្ឋានជនបទ", "ចុះផ្សព្វផ្សាយផ្ទាល់នៅសាលាស្រុកស្ទោង ដើម្បីផ្តល់ឱកាសស្មើភាពដល់សិប្បកម្ម និងអាជីវកម្មនៅស្រុកឆ្ងាយៗ។"),
   )
 
-  #v(4.5mm)
+  #v(6mm)
   #grid(
     columns: (1fr, 1fr),
     gutter: 5mm,
     focal-photo(
       "/assets/training/fieldVisit/image copy 12.png",
-      h: 52mm,
+      h: 72mm,
       y-min: 0.04,
       y-max: 0.79,
       x-center: 0.50,
@@ -514,49 +479,24 @@
     ),
     focal-photo(
       "/assets/chapters/ch05/ph03_district_outreach.jpg",
-      h: 52mm,
+      h: 72mm,
       y-min: 0.03,
       y-max: 0.96,
       x-center: 0.50,
       y-center: 0.44,
     ),
   )
-  #v(3.2mm)
-  #caption-txt[សកម្មភាពចុះផ្សព្វផ្សាយ និងកិច្ចប្រជុំពិភាក្សាជាមួយអាជ្ញាធរមូលដ្ឋាន គ្រឹះស្ថានអប់រំ និងសហគ្រិនក្នុងខេត្តកំពង់ធំ។]
+  #photo-caption([សកម្មភាពចុះផ្សព្វផ្សាយ និងកិច្ចប្រជុំពិភាក្សាជាមួយអាជ្ញាធរមូលដ្ឋាន គ្រឹះស្ថានអប់រំ និងសហគ្រិនក្នុងខេត្តកំពង់ធំ។])
 
-  #v(5mm)
-  #block(width: 100%, stroke: (left: 2pt + c-teal), inset: (left: 3.5mm, y: 1.8mm))[
-    #narrative(size: 11.2pt, leading: 9.8pt, fill: c-muted)[
-      កិច្ចសហការរវាងរដ្ឋបាលខេត្ត វិទ្យាស្ថានពហុបច្ចេកទេស និងអាជ្ញាធរស្រុក បានក្លាយជាមូលដ្ឋានគ្រឹះសម្រាប់ផ្ទេរបទពិសោធន៍ប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍ទៅកាន់តំបន់ផ្សេងៗទៀតនៅទូទាំងប្រទេស។
-    ]
-  ]
-
-  #v(5mm)
-  #block(width: 100%, stroke: (top: 1.5pt + c-sand-dark), inset: (top: 3mm))[
-    #text(size: 10.5pt, weight: 600, fill: c-teal)[ស្ថាប័ន និងដៃគូស្នូលក្នុងយុទ្ធនាការផ្សព្វផ្សាយមូលដ្ឋាន]\
-    #v(2.5mm)
-    #grid(
-      columns: (1fr, 1fr, 1fr),
-      gutter: 4mm,
-      [
-        #text(size: 9.5pt, weight: 600, fill: c-teal)[រដ្ឋបាលខេត្តកំពង់ធំ]\
-        #text(size: 9.2pt, fill: c-muted)[សម្របសម្រួលគោលនយោបាយ និងបណ្តាញស្រុក]
-      ],
-      [
-        #text(size: 9.5pt, weight: 600, fill: c-sand-dark)[វិទ្យាស្ថាន TVET]\
-        #text(size: 9.2pt, fill: c-muted)[ទីតាំងប្រជុំ និងការគាំទ្រជំនាញបច្ចេកទេស]
-      ],
-      [
-        #text(size: 9.5pt, weight: 600, fill: c-teal)[រដ្ឋបាលស្រុកគោលដៅ]\
-        #text(size: 9.2pt, fill: c-muted)[កៀរគរសហគ្រិន និងសិប្បកម្មជនបទ]
-      ],
-    )
-  ]
+  #v(6mm)
+  #key-takeaway(
+    "គំរូប្រព័ន្ធអេកូឡូស៊ីថ្នាក់មូលដ្ឋានដែលអាចពង្រីកបាន",
+    "កិច្ចសហការរវាងរដ្ឋបាលខេត្ត វិទ្យាស្ថានបច្ចេកទេស និងអាជ្ញាធរស្រុក បានបង្កើតជាគំរូសហប្រតិបត្តិការដ៏មានប្រសិទ្ធភាព សម្រាប់ផ្ទេរបទពិសោធន៍ទៅកាន់បណ្តាខេត្តដទៃទៀត។",
+  )
 ]
 
 // ==============================================================================
-// SPREAD 03 — FOLIOS ៩៥–៩៦: SECTION ៥.៤ NATIONAL EXPANSION & CLOSING KPI SUMMARY
-// Confirmed White Editorial Stat Sheet + 2x2 Lucide Icon Factor Matrix
+// PAGE 95–96: SECTION 5.4 NATIONAL EXPANSION & 4 KEY SUCCESS FACTORS
 // ==============================================================================
 
 #page(
@@ -567,51 +507,77 @@
   header: ch5-header("ជំពូក ០៥ · ផែនការយុទ្ធសាស្ត្រ", "៥.៤ · យុទ្ធសាស្ត្រពង្រីក ២៥ រាជធានី-ខេត្ត"),
   footer: ch5-footer("left", "ផែនការពង្រីក ៣ ដំណាក់កាលទូទាំងប្រទេស"),
 )[
-  #v(1mm)
-  #section-head("៥.៤", [សក្តានុពល និងយុទ្ធសាស្ត្រពង្រីកទៅ ២៥ រាជធានី-ខេត្ត])
-  #v(2.5mm)
+  #section-head("៥.៤", [យុទ្ធសាស្ត្រពង្រីកទៅកាន់ ២៥ រាជធានី-ខេត្ត])
+  #v(2.8mm)
   #narrative[
-    ផ្អែកលើមូលដ្ឋានគ្រឹះ ជោគជ័យ និងមេរៀនបទពិសោធន៍ពីខេត្តកំពង់ធំ គម្រោង InnoLab គឺ «មានសក្តានុពល និងលទ្ធភាពខ្ពស់ក្នុងការពង្រីកខ្លួនទៅកាន់ខេត្តទាំង ២៥ រាជធានី-ខេត្ត» តាមរយៈផែនការ ៣ ដំណាក់កាល៖
+    ផ្អែកលើមូលដ្ឋានគ្រឹះ និងបទពិសោធន៍ជោគជ័យពីខេត្តកំពង់ធំ គម្រោង InnoLab មានសក្តានុពលខ្ពស់ក្នុងការពង្រីកវិសាលភាពទៅកាន់ #kh-em[២៥ រាជធានី-ខេត្ត] តាមរយៈផែនការយុទ្ធសាស្ត្រ ៣ ដំណាក់កាល៖
   ]
 
-  #v(5mm)
-  #let stat-phase(num, yrs, title, desc, accent) = grid(
-    columns: (28mm, 1fr),
-    gutter: 4mm,
-    align: top,
-    [
-      #text(font: font-display, size: 24pt, weight: 650, fill: accent)[#num]\
-      #text(size: 9pt, weight: 600, fill: c-sand-dark)[#yrs]
-    ],
-    [
-      #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[#title]
-      #v(1.2mm)
-      #set par(leading: 10pt, justify: false)
-      #text(size: 10.5pt, fill: c-charcoal)[#desc]
-    ],
+  #v(5.5mm)
+  #let phase-row(target, period, stage-title, desc, accent) = block(
+    width: 100%,
+    stroke: (bottom: hairline),
+    inset: (bottom: 4.5mm),
+  )[
+    #grid(
+      columns: (30mm, 1fr),
+      gutter: 5mm,
+      align: top,
+      block(
+        width: 100%,
+        stroke: (top: 0.6pt + accent),
+        inset: (top: 2mm),
+      )[
+        #align(center)[
+          #text(size: 19pt, weight: 650, fill: accent)[#target]\
+          #v(0.8mm)
+          #text(size: 9pt, weight: 600, fill: c-muted)[#period]
+        ]
+      ],
+      [
+        #text(size: 12.5pt, weight: 600, fill: c-teal)[#stage-title]\
+        #v(1.2mm)
+        #narrative(size: 10.8pt, leading: 9.5pt)[#desc]
+      ],
+    )
+  ]
+
+  #stack(
+    dir: ttb,
+    spacing: 4.5mm,
+    phase-row(
+      "៤ ខេត្ត",
+      "២០២៦–២០២៨",
+      "ដំណាក់កាលទី ១ · ការកសាងមជ្ឈមណ្ឌលតំបន់",
+      "បន្តអនុវត្តរដូវកាលទី ២–៤ នៅខេត្តកំពង់ធំ និងបង្កើតមជ្ឈមណ្ឌលតំបន់ចំនួន ៣–៤ កន្លែងបន្ថែម ដូចជាខេត្តសៀមរាប ព្រះវិហារ និងកំពង់ចាម។",
+      c-teal,
+    ),
+    phase-row(
+      "១៥ ខេត្ត",
+      "២០២៩–២០៣១",
+      "ដំណាក់កាលទី ២ · ការពង្រីកតាមទម្រង់កូនកាត់",
+      "ពង្រីកការគ្របដណ្តប់ដល់ ១០–១៥ ខេត្តបន្ថែម តាមរយៈកម្មវិធីបណ្តុះបណ្តាលរួមគ្នាជាមួយបណ្តាញគ្រឹះស្ថានអប់រំបច្ចេកទេស (TVET) តាមបណ្តាខេត្ត។",
+      c-sand-dark,
+    ),
+    phase-row(
+      "២៥ ខេត្ត",
+      "ក្រោយ ២០៣១",
+      "ដំណាក់កាលទី ៣ · បណ្តាញនវានុវត្តន៍ថ្នាក់ជាតិ",
+      "ធានាវត្តមានគម្រោង InnoLab គ្រប់ ២៥ រាជធានី-ខេត្ត ដើម្បីចងក្រងជាបណ្តាញសហគ្រិននវានុវត្តន៍ជាតិ និងវេទិកាប្រកួតប្រជែងថ្នាក់ជាតិ។",
+      c-teal,
+    ),
   )
 
-  #stat-phase("៤ ខេត្ត", "២០២៦–២០២៨", "ដំណាក់កាលទី ១ · Regional Hubs", "បន្តសម្រេចរដូវកាលទី ២–៤ នៅកំពង់ធំ និងបង្កើតមជ្ឈមណ្ឌលតំបន់ ៣–៤ កន្លែង (សៀមរាប ព្រះវិហារ កំពង់ចាម)។", c-teal)
-  #v(5mm)
-  #line(length: 100%, stroke: 0.4pt + c-charcoal.transparentize(82%))
-  #v(5mm)
-  #stat-phase("១៥ ខេត្ត", "២០២៩–២០៣១", "ដំណាក់កាលទី ២ · Hybrid Expansion", "ពង្រីកការគ្របដណ្តប់ដល់ ១០–១៥ ខេត្តបន្ថែម តាមរយៈកម្មវិធីបណ្តុះបណ្តាលកូនកាត់ជាមួយគ្រឹះស្ថាន TVET។", c-sand-dark)
-  #v(5mm)
-  #line(length: 100%, stroke: 0.4pt + c-charcoal.transparentize(82%))
-  #v(4.5mm)
-  #stat-phase("២៥ ខេត្ត", "ក្រោយ ២០៣១", "ដំណាក់កាលទី ៣ · បណ្តាញជាតិ", "ធានាវត្តមាន InnoLab គ្រប់ ២៥ រាជធានី-ខេត្ត បង្កើតបណ្តាញនវានុវត្តន៍ជាតិ និងការប្រកួតថ្នាក់ជាតិ។", c-teal)
-
-  #v(5mm)
+  #v(6mm)
   #focal-photo(
     "/assets/chapters/ch05/ph04_interprovince_tour.jpg",
-    h: 58mm,
+    h: 82mm,
     y-min: 0.20,
     y-max: 0.76,
     x-center: 0.50,
     y-center: 0.48,
   )
-  #v(3.2mm)
-  #caption-txt[ការផ្លាស់ប្តូរបទពិសោធន៍រវាងសហគ្រាសគំរូក្នុងដំណើរទស្សនកិច្ចសិក្សាអន្តរខេត្ត។]
+  #photo-caption([ការផ្លាស់ប្តូរបទពិសោធន៍រវាងសហគ្រាសគំរូក្នុងដំណើរទស្សនកិច្ចសិក្សាអន្តរខេត្ត។])
 ]
 
 #page(
@@ -622,28 +588,29 @@
   header: ch5-header("៥.៤ · យុទ្ធសាស្ត្រពង្រីក ២៥ រាជធានី-ខេត្ត", "កត្តាគន្លឹះដើម្បីធានាភាពជោគជ័យ"),
   footer: ch5-footer("right", "កត្តាគន្លឹះដើម្បីធានាភាពជោគជ័យ"),
 )[
-  #v(1mm)
-  #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[កត្តាគន្លឹះដើម្បីធានាភាពជោគជ័យ]
-  #v(2.5mm)
+  #clean-title([កត្តាគន្លឹះទាំង ៤ ដើម្បីធានាភាពជោគជ័យ និងនិរន្តរភាព], size: 19pt)
+  #v(3mm)
   #narrative[
-    ដើម្បីឱ្យផែនការពង្រីកវិសាលភាពពីខេត្តកំពង់ធំ ទៅកាន់ខេត្តទាំង ២៥ រាជធានី-ខេត្ត ទទួលបានជោគជ័យ និងនិរន្តរភាព គម្រោងបានកំណត់កត្តាគន្លឹះទាំង ៤ ដូចខាងក្រោម៖
+    ដើម្បីឱ្យផែនការពង្រីកវិសាលភាពពីខេត្តកំពង់ធំ ទៅកាន់ខេត្តទាំង ២៥ រាជធានី-ខេត្ត សម្រេចបានជោគជ័យ និងមាននិរន្តរភាពយូរអង្វែង គម្រោងបានកំណត់កត្តាគន្លឹះចំនួន ៤ ដូចខាងក្រោម៖
   ]
 
-  #v(6mm)
-  #let white-factor(icon-name, num, title, desc, sub-tag, accent) = [
-    #line(length: 100%, stroke: 1.4pt + accent)
-    #v(3mm)
+  #v(5.5mm)
+  #let factor-card(icon-name, num, tag, title, desc, accent) = block(
+    width: 100%,
+    stroke: (top: 0.55pt + accent),
+    inset: (top: 3.5mm),
+  )[
     #grid(
-      columns: (12mm, 1fr),
-      gutter: 3.5mm,
+      columns: (9mm, 1fr),
+      gutter: 3mm,
       align: top,
-      lucide(icon-name, color: accent, size: 22pt),
+      lucide(icon-name, color: accent, size: 18pt),
       [
-        #text(size: 9.2pt, weight: 600, fill: c-sand-dark)[កត្តាទី #num · #sub-tag]
+        #text(size: 9pt, weight: 600, fill: c-sand-dark)[កត្តាទី #num · #tag]\
+        #v(1mm)
+        #text(size: 11.5pt, weight: 650, fill: c-teal)[#title]\
         #v(1.2mm)
-        #text(font: font-display, size: 12.2pt, weight: 650, fill: c-teal)[#title]
-        #v(1.5mm)
-        #set par(leading: 9.2pt, justify: false)
+        #set par(leading: 9pt, justify: false)
         #text(size: 10.2pt, fill: c-charcoal)[#desc]
       ],
     )
@@ -651,22 +618,50 @@
 
   #grid(
     columns: (1fr, 1fr),
-    column-gutter: 8mm,
-    row-gutter: 7mm,
+    column-gutter: 7mm,
+    row-gutter: 6mm,
     align: top,
-    white-factor("handshake", "០១", "ភាពជាដៃគូរដ្ឋ និងឯកជន (PPP)", "សហការជាមួយមន្ទីរឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍ (MISTI) និងរដ្ឋបាលខេត្ត។", "ស្ថាប័ន និងគោលនយោបាយ", c-teal),
-    white-factor("landmark", "០២", "ធនធានហិរញ្ញវត្ថុ", "កៀរគរថវិកាពីដៃគូអភិវឌ្ឍន៍អន្តរជាតិ ឬមូលនិធិអភិវឌ្ឍន៍សហគ្រាស (EDF)។", "និរន្តរភាពហិរញ្ញវត្ថុ", c-sand-dark),
-    white-factor("users", "០៣", "ការបណ្តុះបណ្តាលគ្រូបង្គោល", "បង្កើតក្រុមអ្នកជំនាញប្រចាំតំបន់ (Local Mentors) តាមរយៈ Train-the-Trainer។", "ធនធានមនុស្សមូលដ្ឋាន", c-sand-dark),
-    white-factor("target", "០៤", "ការសម្របតាមបរិបទខេត្ត", "សម្របតាមសក្តានុពល និងអត្តសញ្ញាណជាក់ស្តែងរបស់ខេត្តនីមួយៗ (Localization)។", "អត្តសញ្ញាណតំបន់", c-teal),
+    factor-card(
+      "handshake",
+      "០១",
+      "ស្ថាប័ន និងគោលនយោបាយ",
+      "ភាពជាដៃគូរដ្ឋ និងឯកជន (PPP)",
+      "សហការជិតស្និទ្ធជាមួយមន្ទីរឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍ (MISTI) និងរដ្ឋបាលខេត្ត។",
+      c-teal,
+    ),
+    factor-card(
+      "landmark",
+      "០២",
+      "និរន្តរភាពហិរញ្ញវត្ថុ",
+      "ការកៀរគរធនធានហិរញ្ញវត្ថុ",
+      "កៀរគរការគាំទ្រពីដៃគូអភិវឌ្ឍន៍ និងមូលនិធិអភិវឌ្ឍន៍សហគ្រាស (EDF) សម្រាប់ទ្រទ្រង់ប្រតិបត្តិការ។",
+      c-sand-dark,
+    ),
+    factor-card(
+      "users",
+      "០៣",
+      "ធនធានមនុស្សមូលដ្ឋាន",
+      "ការកសាងក្រុមគ្រូបង្គោលប្រចាំតំបន់",
+      "បណ្តុះបណ្តាលអ្នកជំនាញ និងទីប្រឹក្សាប្រចាំខេត្ត ដើម្បីបន្តផ្ទេរចំណេះដឹងដល់សហគ្រាសមូលដ្ឋាន។",
+      c-sand-dark,
+    ),
+    factor-card(
+      "target",
+      "០៤",
+      "អត្តសញ្ញាណតំបន់",
+      "ការសម្របតាមបរិបទសេដ្ឋកិច្ចខេត្ត",
+      "រៀបចំកម្មវិធីឱ្យស្របតាមសក្តានុពលផលិតផល និងអត្តសញ្ញាណជាក់ស្តែងនៃខេត្តនីមួយៗ។",
+      c-teal,
+    ),
   )
 
-  #v(7mm)
+  #v(6.5mm)
   #grid(
     columns: (1fr, 1fr),
     gutter: 5mm,
     focal-photo(
       "/assets/chapters/ch05/ph05_ecosystem_leaders.jpg",
-      h: 48mm,
+      h: 66mm,
       y-min: 0.14,
       y-max: 0.765,
       x-center: 0.50,
@@ -674,26 +669,25 @@
     ),
     focal-photo(
       "/assets/chapters/ch05/ph06_auditorium_partners.jpg",
-      h: 48mm,
+      h: 66mm,
       y-min: 0.13,
       y-max: 0.79,
       x-center: 0.50,
       y-center: 0.48,
     ),
   )
-  #v(3.2mm)
-  #caption-txt[ក្រុមការងារ មន្ត្រីជំនាញ និងសហគ្រិនក្នុងបរិយាកាសសហប្រតិបត្តិការឆ្ពោះទៅពង្រីកប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍ឆ្នាំ២០២៦–២០២៨។]
+  #photo-caption([ក្រុមការងារ មន្ត្រីជំនាញ និងសហគ្រិនក្នុងបរិយាកាសសហប្រតិបត្តិការឆ្ពោះទៅពង្រីកប្រព័ន្ធអេកូឡូស៊ីនវានុវត្តន៍ឆ្នាំ២០២៦–២០២៨។])
 
-  #v(5mm)
-  #line(length: 100%, stroke: 1.2pt + c-sand-dark)
-  #v(2.8mm)
-  #grid(
-    columns: (1fr, auto),
-    align: horizon,
-    [
-      #text(size: 9pt, weight: 600, fill: c-sand-dark)[ប្រព័ន្ធអេកូឡូស៊ីភាពជាដៃគូយុទ្ធសាស្ត្រ]\
-      #text(size: 11pt, weight: 650, fill: c-teal)[កិច្ចសហការគាំទ្រដោយ SDF, KE, រដ្ឋបាលខេត្តកំពង់ធំ និង ASIP]
-    ],
-    text(size: 11pt, weight: 650, fill: c-sand-dark)[២០២៦–២០២៨],
-  )
+  #v(5.5mm)
+  #block(
+    width: 100%,
+    stroke: (top: 0.55pt + c-sand-dark),
+    inset: (top: 3.2mm),
+  )[
+    #align(center)[
+      #text(size: 9pt, weight: 600, fill: c-sand-dark)[ប្រព័ន្ធអេកូឡូស៊ីភាពជាដៃគូយុទ្ធសាស្ត្រ · ២០២៦–២០២៨]\
+      #v(0.8mm)
+      #text(size: 10.8pt, weight: 650, fill: c-teal)[កិច្ចសហការគាំទ្រដោយ SDF, KE, រដ្ឋបាលខេត្តកំពង់ធំ និង ASIP]
+    ]
+  ]
 ]
