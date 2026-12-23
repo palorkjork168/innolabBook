@@ -4,13 +4,45 @@
 #import "base.typ": *
 #set text(font:"Kantumruy Pro",weight:400,lang:"km",fill:black)
 #set par(justify:false,linebreaks:"optimized",leading:body-leading,spacing:11pt)
+#let stage-bottom-background = place(top + left, dx: -14mm, dy: 190mm)[
+  #block(width: 238mm, height: 107mm, clip: true)[
+    #image("/assets/photos/03.jpg", width: 238mm, height: 159mm, fit: "cover")
+  ]
+  #place(top + left)[
+    #rect(
+      width: 238mm,
+      height: 54mm,
+      stroke: none,
+      fill: gradient.linear(
+        angle: 90deg,
+        (c-paper, 0%),
+        (c-paper.transparentize(75%), 80%),
+        (c-paper.transparentize(100%), 100%),
+      ),
+    )
+  ]
+  #place(top + left, dy: 60mm)[
+    #rect(
+      width: 238mm,
+      height: 47mm,
+      stroke: none,
+      fill: gradient.linear(
+        angle: 90deg,
+        (c-charcoal.transparentize(100%), 0%),
+        (c-teal-dark.transparentize(35%), 100%),
+      ),
+    )
+  ]
+]
+
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
-  foreground: spread-rule(),
+  foreground: spread-rule(on-photo: true),
+  background: stage-bottom-background,
   header: none,
-  footer: ch-footer("left", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០១–០២)", "២១"),
+  footer: ch-footer("left", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០១–០២)", "២១", on-photo: true),
 )[
   // Gold timeline track anchored at dy=28mm -> exits cleanly off right bleed edge at dx=182mm
   #place(top + left, dx: 0mm, dy: 28mm)[
@@ -32,7 +64,7 @@
 
   #v(8mm)
 
-  // Landscape-proportioned 2-column Stage Flow (76x70mm = 1.09 ratio preserves faces while balancing facing p.31!)
+  // Keep the square poster and landscape field photo at a balanced shared image height.
   #grid(
     columns: (1fr, 1fr),
     gutter: 7mm,
@@ -60,17 +92,18 @@
     ],
     [
       #doc-photo(
-        "/assets/training/training1/kimhak_33.jpg",
+        "/assets/chapter1/ការប្រកាសទទួលពាក្យចុះឈ្មោះ 1.7.jpg",
         w: 100%,
-        h: 96mm,
-        cap: "បេក្ខជនសហគ្រិនក្នុងខេត្តកំពង់ធំចូលរួមសិក្ខាសាលា។",
+        h: 70mm,
+        fit-mode: "contain",
+        cap: "ផ្ទាំងប្រកាសទទួលពាក្យចុះឈ្មោះចូលរួមគម្រោង InnoLab កំពង់ធំ។",
       )
     ],
     [
       #doc-photo(
         "/assets/chapter1/ch1_ph07.jpg",
         w: 100%,
-        h: 96mm,
+        h: 70mm,
         cap: "ក្រុមការងារចុះសម្ភាសន៍ និងវាយតម្លៃផ្ទាល់អាជីវកម្មរបស់បេក្ខជន",
       )
     ],
@@ -283,23 +316,29 @@
     gutter: 4.5mm,
     [
       #block(width: 100%, height: 23mm, fill: c-paper.transparentize(4%), stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 2.8mm))[
-        #text(size: 18pt, weight: 600, fill: c-teal)[៤៨ លាន រៀល]
-        #v(1.2mm)
-        #text(size: caption-size, fill: c-muted)[ប្រាក់រង្វាន់ពូជសរុប]
+        #align(center + horizon)[
+          #text(size: 18pt, weight: 600, fill: c-teal)[៤៨ លាន រៀល]
+          #v(1.2mm)
+          #text(size: caption-size, fill: c-muted)[ប្រាក់រង្វាន់ពូជសរុប]
+        ]
       ]
     ],
     [
       #block(width: 100%, height: 23mm, fill: c-paper.transparentize(4%), stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 2.8mm))[
-        #text(size: 18pt, weight: 600, fill: c-sand-dark)[៣ + ២]
-        #v(1.2mm)
-        #text(size: caption-size, fill: c-muted)[ជ័យលាភីកំពូល និងពានពិសេស]
+        #align(center + horizon)[
+          #text(size: 18pt, weight: 600, fill: c-sand-dark)[៣ + ២]
+          #v(1.2mm)
+          #text(size: caption-size, fill: c-muted)[ជ័យលាភីកំពូល និងពានពិសេស]
+        ]
       ]
     ],
     [
       #block(width: 100%, height: 23mm, fill: c-paper.transparentize(4%), stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 2.8mm))[
-        #text(size: 18pt, weight: 600, fill: c-teal)[១៦៣ នាក់]
-        #v(1.2mm)
-        #text(size: caption-size, fill: c-muted)[អ្នកចូលរួមទិវាផ្តាច់ព្រ័ត្រ]
+        #align(center + horizon)[
+          #text(size: 18pt, weight: 600, fill: c-teal)[១៦៣ នាក់]
+          #v(1.2mm)
+          #text(size: caption-size, fill: c-muted)[អ្នកចូលរួមទិវាផ្តាច់ព្រ័ត្រ]
+        ]
       ]
     ],
   )

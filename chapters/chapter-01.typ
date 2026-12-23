@@ -777,9 +777,9 @@
     align: top,
     [
       #doc-photo(
-        "/assets/photos/14.jpg",
+        "/assets/chapter1/ការតភ្ជាប់ពីថ្នាក់ខេត្តទៅថ្នាក់ជាត page 11.jpg",
         w: 100%,
-        h: 96mm,
+        h: 54mm,
         cap: "ការតភ្ជាប់ខ្សែច្រវាក់ផលិតកម្ម ទៅកាន់បណ្តាញទីផ្សារជាតិ។",
       )
       #v(4.5mm)
@@ -794,7 +794,7 @@
       #doc-photo(
         "/assets/photos/09.jpg",
         w: 100%,
-        h: 96mm,
+        h: 54mm,
         cap: "កិច្ចសហការរវាងស្ថាប័នថ្នាក់ជាតិ ដៃគូនិងរដ្ឋបាលខេត្តកំពង់ធំ។",
       )
       #v(4.5mm)
@@ -895,8 +895,8 @@
   ]
   #v(3mm)
   #block(width: 160mm, height: 67mm, clip: true, below: 0pt)[
-    #place(top + left, dy: -8mm)[
-      #image("/assets/training/training4/DSCF0436.jpg", width: 160mm, height: 106.7mm, fit: "cover")
+    #place(top + left, dx: -12mm, dy: -42mm)[
+      #image("/assets/chapter1/វេទិកាផលិតផលកែច្នៃ.jpg", width: 184mm, height: 122.7mm, fit: "cover")
     ]
   ]
   #v(caption-gap)
@@ -951,10 +951,10 @@
     ប្រើប្រាស់ទិន្នន័យដើម្បីធ្វើការសម្រេចចិត្ត (លែងផលិតតាមអារម្មណ៍) និងការបង្កើតម៉ាកយីហោ (Branding) ដែលជួយឱ្យផលិតផលជនបទមានការរចនាបែបទំនើប អាចប្រកួតប្រជែងជាមួយផលិតផលនាំចូលបាន។
   ]
   #v(3mm)
-  // #06 ASIP Collaboration & Digital Promotion (ch1_ph06.jpg: 1422x948 -> dy: -22mm keeps both faces & full ASIP tote visible!)
+  // #06 Data resilience and digital promotion field interview.
   #block(width: 160mm, height: 71mm, clip: true, below: 0pt)[
     #place(top + left, dy: -22mm)[
-      #image("/assets/chapter1/ch1_ph06.jpg", width: 160mm, height: 106.7mm, fit: "cover")
+      #image("/assets/chapter1/ភាពធន់ផ្អែកលើទិន្នន័យ.jpg", width: 160mm, height: 106.7mm, fit: "cover")
     ]
   ]
   #v(caption-gap)
@@ -1122,7 +1122,7 @@
   // ROLE 03: Sweeping Panoramic Ecosystem Forum Photo Band (82mm full width)
   #block(width: 160mm, height: 90mm, clip: true, below: 0pt)[
     #place(top + left, dy: -10mm)[
-      #image("/assets/photos/18.jpg", width: 160mm, height: 106.7mm, fit: "cover")
+      #image("/assets/chapter1/ការកសាងប្រព័ន្ធអេកូឡូស៊ី និងការតភ្ជាប់ទីផ្សារ.jpg", width: 160mm, height: 106.7mm, fit: "cover")
     ]
   ]
   #v(caption-gap)
@@ -1168,10 +1168,10 @@
     ],
     [
       #doc-photo(
-        "/assets/training/training4/DSM09364.jpg",
+        "/assets/chapter1/ការគាំទ្រផ្នែកច្បាប់ និងទំនាក់ទំនងរដ្ឋាភិបាល.jpg",
         w: 100%,
         h: 84mm,
-        cap: "ក្រុមការងារសម្របសម្រួល និងផ្តល់ប្រឹក្សាច្បាប់ជូនសហគមន៍សហគ្រិនក្នុងខេត្តកំពង់ធំ។",
+        cap: "សកម្មភាពសម្ភាសន៍ និងថតវីដេអូនៅទីតាំងអាជីវកម្ម។",
       )
     ],
   )
