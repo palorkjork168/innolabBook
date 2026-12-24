@@ -63,12 +63,11 @@
   let folio = to-khmer-num(counter(page).get().first())
   let fg = if dark { white.transparentize(18%) } else { c-muted }
   let folio-fg = if dark { white } else { c-teal }
-  v(2.5mm)
   if side == "left" {
     grid(
       columns: (auto, 1fr),
       align: (left, right),
-      text(size: 9.5pt, weight: 600, fill: folio-fg)[#folio],
+      text(size: 9.5pt, weight: 400, fill: folio-fg)[#folio],
       text(size: 9pt, fill: fg)[#label],
     )
   } else {
@@ -76,13 +75,13 @@
       columns: (1fr, auto),
       align: (left, right),
       text(size: 9pt, fill: fg)[#label],
-      text(size: 9.5pt, weight: 600, fill: folio-fg)[#folio],
+      text(size: 9.5pt, weight: 400, fill: folio-fg)[#folio],
     )
   }
 }
 
 #let join-rule(right: false, dark: false) = {
-  let col = if dark { c-sand-light } else { c-sand-light.transparentize(25%) }
+  let col = if dark { c-sand-light } else { c-sand-dark.transparentize(40%) }
   let dx = if right { 0mm } else { 22mm }
   place(top + left, dx: dx, dy: 274mm)[
     #line(length: 188mm, stroke: 0.55pt + col)
@@ -303,7 +302,7 @@
             #place(left + horizon, rect(width: pct-w, height: bar-h, fill: bar-col, stroke: none))
           ]
         ],
-        text(size: 10.8pt, weight: 650, fill: if r.val == 0 { c-muted } else { bar-col })[#r.val-kh],
+        text(size: 10.8pt, weight: 650, fill: if r.val == 0 or bar-col == c-pre { c-muted } else { bar-col })[#r.val-kh],
       )
     })
   )
@@ -404,6 +403,9 @@
   )
 }
 
+// Keep the key word whole at line ends
+#show "នវានុវត្តន៍": it => box(it)
+
 #let margin-left-page = (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm)
 #let margin-right-page = (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm)
 
@@ -446,7 +448,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: none,
   footer: ch4-footer("right", "ទិដ្ឋភាពទូទៅនៃទិន្នន័យវិភាគ · ជំពូក ០៤"),
@@ -490,7 +492,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.១ · ទិដ្ឋភាពប្រជាសាស្ត្រ"),
   footer: ch4-footer("left", "វិស័យសេដ្ឋកិច្ចស្នូលទាំង ៤ (រូបភាពទី១)"),
@@ -551,7 +553,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.១ · ទិដ្ឋភាពប្រជាសាស្ត្រ", "ភាពចាស់ទុំនៃអាជីវកម្ម"),
   footer: ch4-footer("right", "រយៈពេលប្រតិបត្តិការអាជីវកម្ម (រូបភាពទី២)"),
@@ -574,7 +576,7 @@
       label-w: 36mm,
       bar-h: 5.5mm,
       gap: 4.5mm,
-      max-val: 40.0,
+      max-val: 100.0,
     )
   ]
 
@@ -590,17 +592,17 @@
     focal-photo(
       "/assets/chapter4/ph02_experience_sharing.png",
       h: 72mm,
-      y-min: 0.03,
-      y-max: 0.96,
-      x-center: 0.50,
-      y-center: 0.48,
+      y-min: 0.1,
+      y-max: 1.0,
+      x-center: 0.31,
+      y-center: 0.55,
     ),
     focal-photo(
       "/assets/chapter4/ph03_partner_network.jpg",
       h: 72mm,
-      y-min: 0.04,
-      y-max: 0.95,
-      x-center: 0.50,
+      y-min: 0.24,
+      y-max: 0.85,
+      x-center: 0.745,
       y-center: 0.45,
     ),
   )
@@ -614,7 +616,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.២ · បណ្តាញដៃគូយុទ្ធសាស្ត្រ"),
   footer: ch4-footer("left", "ភាពជាដៃគូ មុន និងក្រោយគម្រោង (រូបភាពទី៣)"),
@@ -658,7 +660,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.២ · គំរូអាជីវកម្ម", "ការកែលម្អប្រតិបត្តិការជាក់ស្តែង"),
   footer: ch4-footer("right", "ការផ្លាស់ប្តូរ និងកែលម្អសកម្មភាពអាជីវកម្ម"),
@@ -706,18 +708,18 @@
     gutter: 5mm,
     focal-photo(
       "/assets/chapter4/ph04_factory_layout_audit.jpg",
-      h: 68mm,
-      y-min: 0.25,
-      y-max: 0.88,
-      x-center: 0.55,
+      h: 100mm,
+      y-min: 0.16,
+      y-max: 0.95,
+      x-center: 0.75,
       y-center: 0.56,
     ),
     focal-photo(
       "/assets/chapter4/ph05_processing_tanks.jpg",
-      h: 68mm,
-      y-min: 0.02,
-      y-max: 0.96,
-      x-center: 0.50,
+      h: 100mm,
+      y-min: 0,
+      y-max: 1,
+      x-center: 0.42,
       y-center: 0.50,
     ),
   )
@@ -731,7 +733,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.២ · ការប្រែប្រួលទំហំទីផ្សារ"),
   footer: ch4-footer("left", "ទំហំទីផ្សារសហគ្រាស (រូបភាពទី៤)"),
@@ -779,7 +781,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.៣ · ការផ្សព្វផ្សាយ និងធនធានមនុស្ស", "ភាពមើលឃើញទីផ្សារ និង HR"),
   footer: ch4-footer("right", "ការមើលឃើញទីផ្សារ និងធនធានមនុស្ស (រូបភាពទី៥ – ៦)"),
@@ -826,7 +828,7 @@
       label-w: 38mm,
       bar-h: 4.5mm,
       gap: 3.2mm,
-      max-val: 70.0,
+      max-val: 100.0,
     )
   ]
 ]
@@ -838,7 +840,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.៣ · កម្រិតនៃការគ្រប់គ្រងអាជីវកម្ម"),
   footer: ch4-footer("left", "កម្រិតគ្រប់គ្រងអាជីវកម្ម (រូបភាពទី៧)"),
@@ -880,7 +882,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.៣ · ការផ្សព្វផ្សាយ និងការគ្រប់គ្រង", "បណ្តាញសង្គម និងបច្ចេកវិទ្យាទីផ្សារ"),
   footer: ch4-footer("right", "បណ្តាញសង្គម និងទីផ្សារឌីជីថល (រូបភាពទី៨)"),
@@ -913,9 +915,9 @@
     focal-photo(
       "/assets/chapter4/ph06_packaging_session.jpg",
       h: 76mm,
-      y-min: 0.16,
-      y-max: 0.96,
-      x-center: 0.46,
+      y-min: 0.09,
+      y-max: 1.0,
+      x-center: 0.43,
       y-center: 0.54,
     ),
     focal-photo(
@@ -923,7 +925,7 @@
       h: 76mm,
       y-min: 0.18,
       y-max: 0.99,
-      x-center: 0.50,
+      x-center: 0.335,
       y-center: 0.56,
     ),
   )
@@ -937,7 +939,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.៤ · នវានុវត្តន៍ភាព និងការប្រកួតប្រជែង"),
   footer: ch4-footer("left", "វិស័យនវានុវត្តន៍ជាក់ស្តែង (រូបភាពទី៩)"),
@@ -984,7 +986,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.៤ · នវានុវត្តន៍ភាព", "គុណភាព ភាពប្រកួតប្រជែង និងការយល់ដឹង"),
   footer: ch4-footer("right", "គុណភាព ការអនុវត្ត និងការយល់ដឹង (រូបភាពទី១០ – ១១)"),
@@ -1058,7 +1060,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.៥ · បញ្ហាប្រឈមស្នូល"),
   footer: ch4-footer("left", "ចំណុចរារាំងនិរន្តរភាព (រូបភាពទី១២)"),
@@ -1084,7 +1086,7 @@
       label-w: 48mm,
       bar-h: 5.5mm,
       gap: 4.5mm,
-      max-val: 70.0,
+      max-val: 100.0,
     )
   ]
 
@@ -1104,7 +1106,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.៥ · បញ្ហាប្រឈម និងតម្រូវការ", "តម្រូវការគាំទ្រអនាគត"),
   footer: ch4-footer("right", "តម្រូវការជំនួយនាពេលអនាគត (រូបភាពទី១៣)"),
@@ -1128,12 +1130,19 @@
       label-w: 48mm,
       bar-h: 5.2mm,
       gap: 4mm,
-      max-val: 90.0,
+      max-val: 100.0,
     )
   ]
 
   #v(6mm)
-  #doc-photo("/assets/training/fieldVisit/image copy 10.png", h: 92mm)
+  #focal-photo(
+    "/assets/training/fieldVisit/image copy 10.png",
+    h: 80mm,
+    y-min: 0.10,
+    y-max: 0.80,
+    x-center: 0.55,
+    y-center: 0.45,
+  )
   #photo-caption([ការស្តាប់តម្រូវការជាក់ស្តែង និងការប្រឹក្សាយុទ្ធសាស្ត្រអភិវឌ្ឍន៍រវាងក្រុមការងារគម្រោង និងម្ចាស់សហគ្រាស។])
 ]
 
@@ -1144,7 +1153,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch4-header("ជំពូក ០៤ · ការរកឃើញសំខាន់ៗ", "៤.៦ · ការសំយោគលទ្ធផល"),
   footer: ch4-footer("left", "តារាងសំយោគលទ្ធផល និងសសរស្តម្ភទាំង ៣"),
@@ -1215,7 +1224,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch4-header("៤.៦ · សេចក្តីសន្និដ្ឋាន", "ឆ្ពោះទៅរកផែនការយុទ្ធសាស្ត្រ ២០២៦–២០២៨"),
   footer: ch4-footer("right", "សេចក្តីសន្និដ្ឋាន និងជំហានបន្ទាប់"),
@@ -1224,11 +1233,11 @@
   #v(4mm)
   #focal-photo(
     "/assets/chapter4/ph08_cohort_completion.jpg",
-    h: 104mm,
-    y-min: 0.02,
-    y-max: 0.98,
-    x-center: 0.50,
-    y-center: 0.50,
+    h: 106.5mm,
+    y-min: 0,
+    y-max: 1.0,
+    x-center: 0.80,
+    y-center: 0.62,
   )
   #photo-caption([សមិទ្ធផល និងការជួបជុំបញ្ចប់វគ្គបណ្តុះបណ្តាលសហគ្រាសឆ្នើមទាំង ២០ នៃមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ រដូវកាលទី ១។])
 

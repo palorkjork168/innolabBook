@@ -6,7 +6,7 @@
 #set par(justify:false,linebreaks:"optimized",leading:body-leading,spacing:11pt)
 #let stage-bottom-background = place(top + left, dx: -14mm, dy: 190mm)[
   #block(width: 238mm, height: 107mm, clip: true)[
-    #image("/assets/photos/03.jpg", width: 238mm, height: 159mm, fit: "cover")
+    #image("/assets/training/training4/DSCF0436.jpg", width: 238mm, height: 159mm, fit: "cover")
   ]
   #place(top + left)[
     #rect(
@@ -37,16 +37,16 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
+  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
   foreground: spread-rule(on-photo: true),
   background: stage-bottom-background,
-  header: none,
+  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ដំណាក់កាលស្នូលទាំង ៧"),
   footer: ch-footer("left", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០១–០២)", "២១", on-photo: true),
 )[
   // Gold timeline track anchored at dy=28mm -> exits cleanly off right bleed edge at dx=182mm
   #place(top + left, dx: 0mm, dy: 28mm)[
-    #line(start: (0mm, 0mm), end: (182mm, 0mm), stroke: 1.2pt + c-sand-dark)
+    #line(start: (0mm, 0mm), end: (188mm, 0mm), stroke: 1.2pt + c-sand-dark)
   ]
   #place(top + left, dx: 4mm, dy: 25.5mm)[
     #circle(radius: 2.5mm, fill: c-teal)
@@ -75,7 +75,7 @@
       #sub-title("០១", [ការប្រកាសទទួលពាក្យចុះឈ្មោះ], size: 13pt)
       #v(heading-gap)
       #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
+      #body-paragraph(narrow: false)[
         យុទ្ធនាការផ្សព្វផ្សាយទូលំទូលាយទូទាំង ៨ ស្រុក-ក្រុង និងបើកទទួលពាក្យចុះឈ្មោះ ដោយទទួលបានសហគ្រិនដាក់ពាក្យសរុប #kh-em[១១១ នាក់] មកពីគ្រប់វិស័យស្នូលក្នុងខេត្តកំពង់ធំ។
       ]
     ],
@@ -86,18 +86,15 @@
       #sub-title("០២", [ការចុះវាយតម្លៃ និងសម្ពោធគម្រោង], size: 13pt)
       #v(heading-gap)
       #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
+      #body-paragraph(narrow: false)[
         ក្រុមការងារចុះវាយតម្លៃផ្ទាល់ដល់ទីតាំងអាជីវកម្មនៅតាមស្រុក-ក្រុង និងរៀបចំពិធីសម្ពោធគម្រោងជាផ្លូវការ ដោយបានជ្រើសរើសសហគ្រាសឆ្នើមចំនួន #kh-em[២០ សហគ្រាស] ចូលរួមកម្មវិធី។
       ]
     ],
     [
-      #doc-photo(
-        "/assets/chapter1/ការប្រកាសទទួលពាក្យចុះឈ្មោះ 1.7.jpg",
-        w: 100%,
-        h: 70mm,
-        fit-mode: "contain",
-        cap: "ផ្ទាំងប្រកាសទទួលពាក្យចុះឈ្មោះចូលរួមគម្រោង InnoLab កំពង់ធំ។",
-      )
+      #image("/assets/chapter1/ការប្រកាសទទួលពាក្យចុះឈ្មោះ 1.7.jpg", width: 70mm)
+      #v(caption-gap, weak: true)
+      #set par(leading: caption-leading, justify: false)
+      #text(size: caption-size, fill: c-muted)[ផ្ទាំងប្រកាសទទួលពាក្យចុះឈ្មោះចូលរួមគម្រោង InnoLab #box[កំពង់ធំ។]]
     ],
     [
       #doc-photo(
@@ -118,14 +115,14 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ដំណាក់កាលស្នូលទាំង ៧"),
   footer: ch-footer("right", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០៣–០៤)", "២២"),
 )[
   // Continuous Horizontal Track anchored at EXACT same dy=28mm (y=53mm from page top!)
-  #place(top + left, dx: -22mm, dy: 28mm)[
+  #place(top + left, dx: -28mm, dy: 28mm)[
     #line(start: (0mm, 0mm), end: (210mm, 0mm), stroke: 1.2pt + c-sand-dark)
   ]
   #place(top + left, dx: 2mm, dy: 25.5mm)[
@@ -139,8 +136,8 @@
   #text(size: 19pt, weight: 650, fill: c-teal)[វគ្គបណ្តុះបណ្តាលសមត្ថភាព និងពិសោធន៍នវានុវត្តន៍]
   #v(heading-gap)
   #set par(leading: compact-leading, justify: false)
-  #body-paragraph(narrow: true)[
-    ដំណាក់កាលប្រតិបត្តិការស៊ីជម្រៅក្នុងមន្ទីរពិសោធន៍ ដើម្បីផ្លាស់ប្តូរផ្នត់គំនិត និងបង្កើតគំរូផលិតផលសាកល្បងថ្មី។
+  #text(size: body-size, fill: c-charcoal)[
+    ដំណាក់កាលប្រតិបត្តិការស៊ីជម្រៅក្នុងមន្ទីរពិសោធន៍ ដើម្បីផ្លាស់ប្តូរផ្នត់គំនិត និងបង្កើតគំរូផលិតផល#box[សាកល្បងថ្មី។]
   ]
 
   #v(8mm)
@@ -156,7 +153,7 @@
       #sub-title("០៣", [វគ្គបណ្តុះបណ្តាលសមត្ថភាពស្នូល], size: 13pt)
       #v(heading-gap)
       #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
+      #body-paragraph(narrow: false)[
         វគ្គបណ្តុះបណ្តាលធំៗទាំង ៣ ផ្តោតលើការផ្លាស់ប្តូរផ្នត់គំនិត Design Thinking គំរូអាជីវកម្ម ការគ្រប់គ្រងធនធានមនុស្ស ហិរញ្ញវត្ថុ និងយុទ្ធសាស្ត្រទីផ្សារទំនើបសម្រាប់ម្ចាស់សហគ្រាសទាំង ២០។
       ]
     ],
@@ -166,27 +163,23 @@
       #sub-title("០៤", [វគ្គពិសោធន៍នវានុវត្តន៍ និងបង្កើតគំរូ], size: 13pt)
       #v(heading-gap)
       #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
+      #body-paragraph(narrow: false)[
         ដំណើរការពិសោធន៍នវានុវត្តន៍ និងការកែច្នៃបង្កើតផលិតផលគំរូសាកល្បងថ្មី (Prototyping) ដោយមានការគាំទ្របច្ចេកទេស និងការបង្វឹក ១-ទល់-១ ដើម្បីត្រៀមដាក់លក់លើទីផ្សារ។
       ]
     ],
-    [
-      #doc-photo(
-        "/assets/training/training1/kimhak_98.jpg",
-        w: 100%,
-        h: 90mm,
-        cap: "ម្ចាស់សហគ្រាសចូលរួមសិក្សា និងពិភាក្សាក្នុងវគ្គបណ្តុះបណ្តាលសមត្ថភាពស្នូលទាំង ៣។",
-      )
-    ],
-    [
-      #doc-photo(
-        "/assets/training/training4/DSCF0230.jpg",
-        w: 100%,
-        h: 90mm,
-        cap: "ការបង្ហាញគំរូអាជីវកម្ម និងគំនិតកែច្នៃផលិតផលថ្មីៗនៅក្នុងវគ្គពិសោធន៍នវានុវត្តន៍។",
-      )
-    ],
   )
+
+  // Two full 3:2 frames step down the page, with captions in the open column beside them.
+  #let step-cap(body) = [
+    #line(length: 14mm, stroke: 0.9pt + c-sand-dark)
+    #v(1mm)
+    #set par(leading: caption-leading, justify: false)
+    #text(size: caption-size, fill: c-muted, body)
+  ]
+  #place(top + left, dy: 93mm)[#image("/assets/training/training1/kimhak_98.jpg", width: 105mm, height: 70mm)]
+  #place(top + left, dx: 110mm, dy: 93mm)[#block(width: 50mm)[#step-cap[ម្ចាស់សហគ្រាសចូលរួមសិក្សា និងពិភាក្សាក្នុងវគ្គបណ្តុះបណ្តាលសមត្ថភាពស្នូល#box[ទាំង ៣។]]]]
+  #place(top + left, dx: 55mm, dy: 167mm)[#image("/assets/training/training1/kimhak_81.jpg", width: 105mm, height: 70mm)]
+  #place(top + left, dy: 167mm)[#block(width: 50mm)[#step-cap[ការបង្ហាញគំរូអាជីវកម្ម និងគំនិតកែច្នៃផលិតផលថ្មីៗនៅក្នុងវគ្គពិសោធន៍នវានុវត្តន៍។]]]
 ]
 
 // ==============================================================================
@@ -197,19 +190,19 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
+  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
   foreground: spread-rule(),
   background: finale-background(),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "ដំណាក់កាលស្នូលទាំង ៧"),
   footer: ch-footer("left", "១.៧ ដំណាក់កាលស្នូលទាំង ៧ (០៥–០៦)", "២៣"),
 )[
-  #place(top + left, dx: -28mm, dy: 12mm)[
-    #image("/assets/chapter1/approved/section-17/bridge.svg", width: 28mm, height: 17mm)
+  #place(top + left, dx: -22mm, dy: 12mm)[
+    #image("/assets/chapter1/approved/section-17/bridge.svg", width: 22mm, height: 17mm, fit: "stretch")
   ]
   // Continuous Horizontal Track anchored at dy=13mm (y=38mm from page top)
   #place(top + left, dx: 0mm, dy: 13mm)[
-    #line(start: (0mm, 0mm), end: (182mm, 0mm), stroke: 1.2pt + c-sand-dark)
+    #line(start: (0mm, 0mm), end: (188mm, 0mm), stroke: 1.2pt + c-sand-dark)
   ]
   #place(top + left, dx: 4mm, dy: 10.5mm)[
     #circle(radius: 2.5mm, fill: c-teal)
@@ -245,7 +238,7 @@
       #sub-title("០៥", [ដំណើរទស្សនកិច្ចសិក្សា InnoTour], size: 13pt)
       #v(heading-gap)
       #set par(leading: body-leading, justify: false)
-      #body-paragraph(narrow: true)[
+      #body-paragraph(narrow: false)[
         ដំណើរទស្សនកិច្ចសិក្សាដកពិសោធន៍ InnoTour រយៈពេល ២ ថ្ងៃនៅខេត្តសៀមរាប ដើម្បីឱ្យសហគ្រិនបានទស្សនារោងចក្រកែច្នៃគំរូ ការវេចខ្ចប់ស្តង់ដារ និងផ្លាស់ប្តូរបទពិសោធន៍ដោយផ្ទាល់។
       ]
     ],
@@ -275,7 +268,7 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
   background: finale-background(right: true),
@@ -283,8 +276,8 @@
   footer: ch-footer("right", "១.៧ ដំណាក់កាលទី ៧ · ទិវាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ", "២៤"),
 )[
   // Continuous Horizontal Track anchored at EXACT same dy=13mm arriving from Left Gutter
-  #place(top + left, dx: -22mm, dy: 13mm)[
-    #line(start: (0mm, 0mm), end: (24mm, 0mm), stroke: 1.4pt + c-sand-dark)
+  #place(top + left, dx: -28mm, dy: 13mm)[
+    #line(start: (0mm, 0mm), end: (30mm, 0mm), stroke: 1.4pt + c-sand-dark)
   ]
   #place(top + left, dx: 2mm, dy: 9.5mm)[
     #circle(radius: 3.5mm, fill: c-teal, stroke: 1.2pt + c-sand-dark)
@@ -343,7 +336,7 @@
     ],
   )
 
-  #place(top + left, dy: 231mm)[
+  #place(top + left, dy: 227.5mm)[
     #block(width: 160mm)[
       #set par(leading: caption-leading, justify: false)
       #text(size: caption-size, fill: c-muted)[ម្ចាស់សហគ្រាសបង្ហាញផលិតផលនវានុវត្តន៍ និងគំរូអាជីវកម្មជាក់ស្តែងនៅលើវេទិកាប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ ថ្ងៃទី ២១ ខែមីនា ឆ្នាំ២០២៦។]

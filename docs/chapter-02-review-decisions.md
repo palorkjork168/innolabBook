@@ -21,3 +21,11 @@ The user-approved Chapter 2 revisions were integrated on 2026-12-17.
 - All 49 image references resolve.
 - `tools/verify_pdf.py` confirms the expected 106-page PDF.
 - Production renders were checked for the revised opener, portraits, selection/candidate pages, and evaluation boxes.
+
+## Image revision, 2026-12-24
+
+The user approved an image review of Chapter 2, now integrated in production.
+
+- Folios ៤៩–៥២: six previously unused final-day photographs added (guests of honour, audience, hall, trophies, plaques, three champions).
+- Folio ៣៩: wider trainer photograph. Folios ៤៥–៤៦: focus adjusted in three gallery frames; layout unchanged. Folio ៤៧: left panorama edge fades into the paper. Folio ៣៣: selection boxes clear the footer rule.
+- Open items: ៣៧ photographs exceed the right margin by 15 mm; ៤៤ caption does not match its photograph; ៤៧–៤៨ panorama is about 93 dpi.

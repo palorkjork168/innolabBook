@@ -107,7 +107,8 @@
       align: top,
       text(font: font-display, size: 10.5pt, weight: 600, fill: c-teal)[#role],
       [
-        #narrative[#entity]
+        #set par(justify: false, linebreaks: "simple", leading: 10.5pt)
+        #text(size: 12pt, fill: c-charcoal)[#entity]
       ],
     )
   ]

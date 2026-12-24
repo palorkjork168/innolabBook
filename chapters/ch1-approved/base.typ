@@ -105,15 +105,15 @@
 
 #let finale-background(right: false) = {
   if right {
-    place(top + left, dx: 16.5mm, dy: 135mm)[
-      #image("/assets/finalPitch.jpg", width: 177mm, height: 118mm, fit: "contain")
+    place(top + left, dx: 28mm, dy: 142mm)[
+      #image("/assets/finalPitch.jpg", width: 160mm, height: 106.7mm, fit: "contain")
     ]
   }
 }
 
 // A shared footer rule meets at the gutter on every facing pair.
-#let spread-rule(right: false, on-photo: false) = place(top + left, dx: if right { 0mm } else { 28mm }, dy: 274mm)[
-  #line(length: 182mm, stroke: 0.55pt + if on-photo { c-sand-light } else { c-sand-dark.transparentize(40%) })
+#let spread-rule(right: false, on-photo: false) = place(top + left, dx: if right { 0mm } else { 22mm }, dy: 274mm)[
+  #line(length: 188mm, stroke: 0.55pt + if on-photo { c-sand-light } else { c-sand-dark.transparentize(40%) })
 ]
 
 #let bleed-photo(path, width: 210mm, height: 74mm, shift: 0mm, cap: none) = {
@@ -134,12 +134,12 @@
 ]
 
 #let ecosystem-band(right: false, first, second) = {
-  let inset = if right { 22mm } else { 28mm }
+  let inset = if right { 28mm } else { 22mm }
   place(top + left, dx: inset, dy: 245mm)[
     #grid(columns: (76mm, 76mm), gutter: 8mm, first, second)
   ]
   place(top + left, dx: if right { 0mm } else { inset }, dy: 270mm)[
-    #line(length: 182mm, stroke: 0.6pt + c-sand-light)
+    #line(length: 188mm, stroke: 0.6pt + c-sand-light)
   ]
   for offset in (0mm, 84mm) {
     place(top + left, dx: inset + offset, dy: 268.9mm)[

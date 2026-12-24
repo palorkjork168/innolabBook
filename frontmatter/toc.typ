@@ -80,13 +80,13 @@
       let header-grid = grid(
         columns: (30mm, 1fr, auto),
         gutter: 3mm,
-        align: top,
+        align: horizon,
         text(size: chapter-size, weight: 650, fill: c-teal)[#chapter-marker],
         block(stroke: (left: 0.55pt + c-sand-dark), inset: (left: 3mm), width: 100%)[
           #set par(leading: 6pt, justify: false)
           #text(size: chapter-size, weight: 650, fill: c-teal)[#title-kh]
         ],
-        text(size: 10pt, weight: 500, fill: c-muted)[#p-str],
+        text(size: 9.5pt, fill: c-muted)[#p-str],
       )
       if target-loc != none {
         link(target-loc)[#header-grid]
@@ -99,12 +99,12 @@
       #pad(left: 36mm)[
         #stack(
           dir: ttb,
-          spacing: 3.6mm,
+          spacing: 3.1mm,
           ..items.map(((sub-t, sub-p)) => grid(
             columns: (1fr, auto),
             gutter: 4mm,
             align: horizon,
-            text(font: font-body, size: 12pt, fill: c-charcoal)[#sub-t],
+            text(font: font-body, size: 11.5pt, fill: c-charcoal)[#sub-t],
             text(font: font-display, size: 9.5pt, fill: c-muted)[#sub-p],
           ))
         )
@@ -161,9 +161,9 @@
   header: none,
   footer: none,
 )[
-  #place(top + left, dx: 22mm, dy: 25mm)[
+  #place(top + left, dx: 22mm, dy: 21mm)[
     #box(width: 160mm)[
-      #text(size: 38pt, weight: 650, fill: c-teal)[មាតិកា]
+      #text(size: 32pt, weight: 650, fill: c-teal)[មាតិកា]
       #v(2.4mm)
       #contents-rule()
       #v(2.6mm)
@@ -189,7 +189,7 @@
         ),
       )
 
-      #v(3.8mm)
+      #v(7mm)
       #toc-chapter-entry(
         "០២",
         "យុទ្ធសាស្ត្រ និងដំណាក់កាលនៃគម្រោង",

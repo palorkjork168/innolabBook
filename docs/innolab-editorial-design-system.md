@@ -227,7 +227,7 @@ To guide design decisions clearly, every rule in this specification is categoriz
 
 | Governance Category | Status | Rules & Parameters |
 | :--- | :--- | :--- |
-| **1. Approved Rules** | **Firm Standards** (Mandatory across all pages) | • Permanent Cover Lock (`cover.typ` and `cover-front-art.svg` never modified).<br>• Khmer sovereign language (no unnecessary English words or translated headings).<br>• Khmer numerals (`០`–`៩`) across all folios, statistics, and tables.<br>• Face-First portrait framing.<br>• Typst 0.15.1 compatibility (`block(clip: true)`, never `rect(clip: true)`).<br>• Primary Body Font: **`Kantumruy Pro Regular (400)`** at **10.0pt** / `14.2pt` leading. Non-default weights (`500+`) are avoided due to Typst PDF ActualText cluster boundary splitting.<br>• Display & Heading Font: **`Kdam Thmor Pro Bold (700)`** (true bold outlines, 100% clean).<br>• Supporting typography floor: **Minimum 8.5pt** (no micro-text; specimen annotations are diagnostic lab metadata only).<br>• Zero-Box: No rounded cards or saturated container boxes.<br>• Font Ban: **`Khmer OS Battambang`, `Khmer OS Siemreap`, and `Khmer OS Muol` are banned** due to Typst HarfBuzz glyph stuttering. |
+| **1. Approved Rules** | **Firm Standards** (Mandatory across all pages) | • Permanent Cover Lock (Cover B "Golden sun": `cov-*` in `styles.typ` and `cover-panorama-night.png` never modified).<br>• Khmer sovereign language (no unnecessary English words or translated headings).<br>• Khmer numerals (`០`–`៩`) across all folios, statistics, and tables.<br>• Face-First portrait framing.<br>• Typst 0.15.1 compatibility (`block(clip: true)`, never `rect(clip: true)`).<br>• Primary Body Font: **`Kantumruy Pro Regular (400)`** at **10.0pt** / `14.2pt` leading. Non-default weights (`500+`) are avoided due to Typst PDF ActualText cluster boundary splitting.<br>• Display & Heading Font: **`Kdam Thmor Pro Bold (700)`** (true bold outlines, 100% clean).<br>• Supporting typography floor: **Minimum 8.5pt** (no micro-text; specimen annotations are diagnostic lab metadata only).<br>• Zero-Box: No rounded cards or saturated container boxes.<br>• Font Ban: **`Khmer OS Battambang`, `Khmer OS Siemreap`, and `Khmer OS Muol` are banned** due to Typst HarfBuzz glyph stuttering. |
 | **2. Recommended Defaults** | **Primary Baseline** (Standard implementation) | • Palette: Primary Teal (`#114554`), Accent Gold (`#B39246`), Paper Cream (`#FBFBFA`).<br>• Alignment: Justified (`justify: true`) on standard 2-column body narrative ($\ge 70\text{mm}$).<br>• Recto hero photo placement on documentary openers. |
 | **3. Conditional Exceptions** | **Contextual Allowances** (Permitted when justified) | • Compact Body: **9.2pt** with `12.8pt` leading (only on tight 2-column pages).<br>• Left-Aligned Body: Allowed on narrow columns ($< 65\text{mm}$) to eliminate loose word gaps.<br>• Subtle Architectural Tonal Panels: Permitted where thematic grouping benefits from soft paper fills (`#F7F7F3`).<br>• Ceremonial Font: **`AKbalthom Moul 1`** strictly permitted for 1-line ceremonial headings only (prohibited for narrative copy; legacy `Khmer OS Muol` is prohibited). |
 | **4. Values Requiring Further Testing** | **Empirical Validation** (Validate during chapter work) | • Large multi-column financial and SME tables in Chapters 4 & 5 (test 9.0pt vs 9.5pt data cells).<br>• Multi-phase circular economy and value-chain diagrams (ensure vector line labels do not collide).<br>• Multi-tier bilingual institutional partner signature blocks. |
@@ -249,7 +249,7 @@ Before finalizing any chapter or spread, verify against this pre-flight checklis
 - [ ] **Zero-Box Audit**: No arbitrary rounded cards or saturated pill buttons.
 - [ ] **Image Clipping**: Implemented via `block(..., clip: true)` (never `rect(..., clip: true)`).
 - [ ] **Asset Quality**: All embedded photography $\ge 150$ DPI for print reproduction.
-- [ ] **Cover Lock**: `frontmatter/cover.typ` and `cover-front-art.svg` remain permanently untouched.
+- [ ] **Cover Lock**: Cover B (`frontmatter/cover.typ`, `cov-*` in `styles.typ`, `cover-panorama-night.png`) remains permanently untouched.
 
 ---
 
@@ -283,7 +283,7 @@ INNOLAB EDITORIAL DESIGN SYSTEM — AI ASSISTANT CHEAT SHEET (V2.1)
    Charcoal (#2B2D2F), Muted Slate (#5A5E63).
 8. PHOTOS: Natural color only (no dark full-page tinting). Face-first vertical portraits.
 9. MARGINS: A4 vertical, top 22mm, bottom 20mm, inside/gutter 24mm, outside 20mm.
-10. PERMANENT LOCK: Never modify frontmatter/cover.typ or cover-front-art.svg.
+10. PERMANENT LOCK: Never modify frontmatter/cover.typ, the cov-* definitions in styles.typ, or cover-panorama-night.png.
 ================================================================================
 ```
 

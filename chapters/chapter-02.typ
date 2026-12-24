@@ -313,18 +313,18 @@
       inset: (left: 5mm, top: 1mm, bottom: 1mm),
     )[
       #text(font: font-display, size: 9.5pt, weight: 600, fill: c-sand-dark)[#eyebrow]
-      #v(1.8mm)
-      #set par(leading: 11pt, justify: false)
-      #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[#quote-txt]
+      #v(3.2mm)
+      #set par(leading: 14pt, justify: false)
+      #text(font: font-display, size: 16pt, weight: 600, fill: c-teal)[#quote-txt]
     ]
-    #v(4.5mm)
+    #v(8mm)
     #line(length: 100%, stroke: 0.45pt + c-sand-dark.transparentize(40%))
   ]
 }
 
 #let leader-pillar-card(num, title, desc, accent: c-teal) = block(
   width: 100%,
-  height: 54mm,
+  height: 60mm,
   fill: white,
   stroke: kpi-stroke,
   inset: (x: 3.8mm, y: 3.8mm),
@@ -336,8 +336,8 @@
   #v(2mm)
   #line(length: 12mm, stroke: 0.85pt + c-sand-dark)
   #v(2.2mm)
-  #set par(leading: 8.8pt, justify: false)
-  #text(font: font-body, size: 10.2pt, fill: c-charcoal)[#desc]
+  #set par(leading: 9.6pt, justify: false)
+  #text(font: font-body, size: 11.2pt, fill: c-charcoal)[#desc]
 ]
 
 #let leader-text-page(
@@ -352,6 +352,7 @@
   lead-eyebrow: "",
   lead-body: [],
   body-content: [],
+  lead-gap: 12mm,
 ) = {
   let is-right = side == "right"
   let page-m = if is-right {
@@ -370,12 +371,12 @@
     footer: ch2-footer(side, footer-label),
   )[
     #leader-editorial-top(title, quote-eyebrow, quote-txt)
-    #v(4.5mm)
+    #v(lead-gap)
     #text(font: font-display, size: 11pt, weight: 600, fill: c-sand-dark)[#lead-eyebrow]
     #v(2mm)
     #set par(leading: 10pt, justify: false, linebreaks: "simple")
-    #text(font: font-body, size: 11.5pt, fill: c-charcoal)[#lead-body]
-    #v(4.5mm)
+    #text(font: font-body, size: 12pt, fill: c-charcoal)[#lead-body]
+    #v(lead-gap)
     #body-content
   ]
 }
@@ -447,6 +448,16 @@
       ),
     )
   ]
+  if not right {
+    place(top + left, dx: 34.5mm, dy: vis - 0.5mm)[
+      #rect(width: 34mm, height: 297.5mm - vis, stroke: none, fill: gradient.linear(
+        (c-paper, 0%),
+        (c-paper.transparentize(35%), 45%),
+        (c-paper.transparentize(100%), 100%),
+      ))
+    ]
+  }
+  place(top + left, dy: vis - 0.6mm)[#rect(width: 210mm, height: 1.2mm, stroke: none, fill: c-paper)]
   place(top + left, dy: 244mm)[
     #rect(width: 210mm, height: 53mm, stroke: none, fill: gradient.linear(
       angle: 90deg,
@@ -528,7 +539,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: c-paper,
   foreground: place(top + left, dy: 274mm)[
     #line(length: 188mm, stroke: 0.55pt + c-sand-dark.transparentize(40%))
   ],
@@ -610,7 +621,7 @@
   footer-label: "សសរស្តម្ភទាំងបីនៃនវានុវត្តន៍",
   title: "ប្រសាសន៍គន្លឹះថ្នាក់ជាតិ",
   quote-eyebrow: "ខ្លឹមសារសង្ខេបនៃប្រសាសន៍គន្លឹះ",
-  quote-txt: "«នវានុវត្តន៍សម្រាប់សហគ្រាសធុនតូច និងមធ្យម ត្រូវពឹងផ្អែកលើសសរស្តម្ភគន្លឹះទាំងបី គឺបច្ចេកវិទ្យា គំរូអាជីវកម្ម និងផ្នត់គំនិតសហគ្រិន។»",
+  quote-txt: "«នវានុវត្តន៍សម្រាប់សហគ្រាសធុនតូច និងមធ្យម ត្រូវពឹងផ្អែកលើ\u{200B}សសរ\u{2060}ស្តម្ភគន្លឹះទាំងបី គឺបច្ចេកវិទ្យា គំរូអាជីវកម្ម និងផ្នត់គំនិតសហគ្រិន។»",
   top-height: 46mm,
   lead-eyebrow: "ទិសដៅយុទ្ធសាស្ត្រ",
   lead-body: [ក្នុងឱកាសអញ្ជើញជាអធិបតីពិធីបើកដំណើរការ\u{200B}ជាផ្លូវការ ឯកឧត្តមបានលើកឡើងពីការរួមបញ្ចូលគ្នានៃធាតុសំខាន់ទាំងបី ដើម្បីប្រែក្លាយគំនិតច្នៃប្រឌិតឱ្យទៅជាតម្លៃសេដ្ឋកិច្ចប្រកបដោយចីរភាព។],
@@ -681,6 +692,7 @@
   header-left: "ភាពជាដៃគូអភិវឌ្ឍន៍ជំនាញ",
   header-right: "ឯកឧត្ដម គី សុខគីម",
   footer-label: "ការអភិវឌ្ឍធនធានមនុស្ស និងសម្ព័ន្ធភាពស្ថាប័ន",
+  lead-gap: 4.5mm,
   title: "ទស្សនវិស័យអភិវឌ្ឍន៍ជំនាញ និងសមត្ថភាព",
   quote-eyebrow: "សមត្ថភាព និងធនធានមនុស្សសម្រាប់នវានុវត្តន៍",
   quote-txt: "«ការអភិវឌ្ឍជំនាញ និងការស្ថាបនាសមត្ថភាព គឺជារឿងខ្វះមិនបានសម្រាប់សហគ្រាស ដើម្បីរក្សាភាពប្រកួតប្រជែង និងក្លាយជាកម្លាំងចលករនៃនវានុវត្តន៍ និងការលូតលាស់សេដ្ឋកិច្ចប្រកបដោយចីរ\u{2060}ភាព។»",
@@ -692,8 +704,8 @@
     #focal-photo(
       "/assets/chapters/ch02/ph02_partners_stage.jpg",
       w: 100%,
-      h: 118mm,
-      y-min: 0.08,
+      h: 106mm,
+      y-min: 0.29,
       y-max: 0.75,
       x-center: 0.50,
       y-center: 0.42,
@@ -740,14 +752,14 @@
 
   #let funnel-card(num, title, date-txt, desc) = block(
     width: 100%,
-    height: 46mm,
+    height: 43mm,
     stroke: kpi-stroke,
     radius: 0pt,
     inset: (x: 4mm, y: 3.5mm),
   )[
     #align(center + horizon)[
     #grid(
-      columns: (auto, 1fr),
+      columns: (auto, ),
       gutter: 3mm,
       align: horizon,
       text(font: font-display, size: 18pt, weight: 650, fill: c-teal)[#num],
@@ -1061,7 +1073,7 @@
     "/assets/chapters/ch02/ph06_top20_launch.jpg",
     w: 160mm,
     h: 98mm,
-    y-min: 0.02,
+    y-min: 0.12,
     y-max: 0.79,
     x-center: 0.50,
     y-center: 0.45,
@@ -1210,13 +1222,13 @@
   #v(4.5mm)
 
   #focal-photo(
-    "/assets/chapters/ch02/ph08_trainer_module1.jpg",
+    "/assets/chapter1/ch1_ph01.jpg",
     w: 160mm,
-    h: 72mm,
+    h: 70mm,
     y-min: 0.02,
-    y-max: 0.96,
+    y-max: 0.98,
     x-center: 0.50,
-    y-center: 0.36,
+    y-center: 0.60,
     cap: [គ្រូបង្គោលជំរុញឱ្យសហគ្រិនពិនិត្យឡើងវិញលើទម្លាប់ផលិតកម្មចាស់ និងកំណត់គំនិតច្នៃប្រឌិតថ្មី។],
   )
 
@@ -1225,7 +1237,7 @@
   #focal-photo(
     "/assets/chapters/ch02/ph09_swot_exercise.jpg",
     w: 160mm,
-    h: 74mm,
+    h: 70mm,
     y-min: 0.02,
     y-max: 0.96,
     x-center: 0.50,
@@ -1276,7 +1288,7 @@
     "/assets/chapters/ch02/ph10_kosoma_module2.jpg",
     w: 100%,
     h: 92mm,
-    y-min: 0.04,
+    y-min: 0.14,
     y-max: 0.795,
     x-center: 0.50,
     y-center: 0.42,
@@ -1341,12 +1353,13 @@
     ],
     [
       #block(width: 100%, stroke: kpi-stroke, radius: 0pt, inset: (x: 3.5mm, y: 3.2mm))[
+        #align(center + horizon)[
         #text(font: font-display, size: 9.5pt, weight: 600, fill: c-sand-dark)[កំណើនការគ្រប់គ្រងគម្រោង]
         #v(1.8mm)
         #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[២,៥៣ → ៣,៨៨]
         #v(1.2mm)
         #text(font: font-body, size: 9pt, fill: c-muted)[មធ្យមភាគលើមាត្រដ្ឋាន ៤ ពិន្ទុ]
-      ]
+      ]]
     ],
   )
 
@@ -1384,7 +1397,7 @@
       #v(2.5mm)
       #set par(leading: 10.5pt, justify: false)
       #list(indent: 0pt, body-indent: 2mm,
-        [#kh-em[កំណត់គោលដៅ៖] បែងចែកសកម្មភាពសំខាន់ៗជាជំហានច្បាស់លាស់។],
+        [#kh-em[កំណត់គោលដៅ៖] បែងចែកសកម្មភាព#box[សំខាន់ៗ]ជាជំហានច្បាស់លាស់។],
         [#kh-em[កាលវិភាគ៖] កំណត់ពេលវេលាអនុវត្តជាក់លាក់នៃគម្រោង។],
         [#kh-em[ធនធាន៖] វិភាជន៍ថវិកា និងសម្ភារៈចាំបាច់សម្រាប់គំរូសាក\u{2060}ល្បង។],
       )
@@ -1551,7 +1564,7 @@
     "/assets/chapters/ch02/ph13_innotour_buses.jpg",
     w: 100%,
     h: 84mm,
-    y-min: 0.04,
+    y-min: 0.14,
     y-max: 0.79,
     x-center: 0.50,
     y-center: 0.44,
@@ -1651,20 +1664,20 @@
 
 #page(
   paper: "a4",
-  margin: (top: 18mm, bottom: 24mm, left: 16mm, right: 10mm),
+  margin: margin-left-page,
   fill: c-paper,
-  foreground: place(top + left, dx: 16mm, dy: 274mm)[#line(length: 194mm, stroke: 0.55pt + c-sand-dark.transparentize(40%))],
-  header: none,
-  footer: pad(right: 10mm)[#ch2-footer("left", "២.៥ · ការផលិតវីដេអូឯកសារសហគ្រាសទាំង ២០")],
+  foreground: join-rule(),
+  header: ch2-header("២.៥ · ដំណាក់កាលទី ៥", "សកម្មភាពផលិតវីដេអូឯកសារ"),
+  footer: ch2-footer("left", "២.៥ · ការផលិតវីដេអូឯកសារសហគ្រាសទាំង ២០"),
 )[
-  #block(height: 15mm, below: 0pt)[
+  #block(height: 12mm, below: 0pt)[
     #section-head("២.៥", "កម្រងរូបភាពឯកសារសហគ្រាស")
   ]
 
   #focal-photo(
     "/assets/chapters/ch02/ph15_istories_warehouse.jpg",
     w: 100%,
-    h: 92mm,
+    h: 88mm,
     y-min: 0.02,
     y-max: 0.98,
     x-center: 0.50,
@@ -1679,7 +1692,7 @@
     gutter: 3.5mm,
     focal-photo(
       "/assets/chapters/ch02/ph16_istories_shop1.jpg",
-      h: 58mm,
+      h: 54mm,
       y-min: 0.13,
       y-max: 0.79,
       x-center: 0.50,
@@ -1687,7 +1700,7 @@
     ),
     focal-photo(
       "/assets/chapters/ch02/ph17_istories_shop2.jpg",
-      h: 58mm,
+      h: 54mm,
       y-min: 0.13,
       y-max: 0.79,
       x-center: 0.46,
@@ -1700,10 +1713,10 @@
   #grid(
     columns: (0.85fr, 1.2fr, 0.95fr),
     gutter: 3.5mm,
-    doc-photo("/assets/training/fieldVisit/image copy 4.png", w: 100%, h: 53mm, align-pos: top + center),
+    focal-photo("/assets/training/fieldVisit/image copy 4.png", h: 54mm, x-center: 0.70),
     focal-photo(
       "/assets/chapters/ch02/ph18_istories_mic.jpg",
-      h: 53mm,
+      h: 54mm,
       y-min: 0.13,
       y-max: 0.79,
       x-center: 0.50,
@@ -1711,7 +1724,7 @@
     ),
     focal-photo(
       "/assets/chapters/ch02/ph19_istories_vendor.jpg",
-      h: 53mm,
+      h: 54mm,
       y-min: 0.13,
       y-max: 0.79,
       x-center: 0.50,
@@ -1719,29 +1732,29 @@
     ),
   )
   #v(caption-gap)
-  #text(font: font-body, size: 9pt, fill: c-muted)[
+  #text(font: font-body, size: 9.5pt, fill: c-muted)[
     សកម្មភាពចុះថតវីដេអូឯកសារចំនួន ២០ ភាគ ដើម្បីចងក្រងឬសគល់នៃការតស៊ូ និងភាពជោគជ័យរបស់សហគ្រាសនៅទីតាំងពិតប្រាកដ។
   ]
 ]
 
 #page(
   paper: "a4",
-  margin: (top: 18mm, bottom: 24mm, left: 10mm, right: 16mm),
+  margin: margin-right-page,
   fill: c-paper,
-  foreground: place(top + left, dx: 0mm, dy: 274mm)[#line(length: 194mm, stroke: 0.55pt + c-sand-dark.transparentize(40%))],
-  header: none,
-  footer: pad(left: 10mm)[#ch2-footer("right", "បណ្ណសាររស់នៃផលិតកម្មកសិ-ឧស្សាហកម្ម និងសិប្បកម្ម")],
+  foreground: join-rule(right: true),
+  header: ch2-header("២.៥ · ដំណាក់កាលទី ៥", "សកម្មភាពផលិតវីដេអូឯកសារ"),
+  footer: ch2-footer("right", "បណ្ណសាររស់នៃផលិតកម្មកសិ-ឧស្សាហកម្ម និងសិប្បកម្ម"),
 )[
-  #block(height: 15mm, below: 0pt)[
-    #align(right)[
-      #text(font: font-display, size: 13pt, weight: 600, fill: c-teal)[ទិដ្ឋភាពសហគ្រាសទាំង ១៦ រូបភាពឯកសារពិតប្រាកដ]
+  #block(height: 12mm, below: 0pt)[
+    #align(left)[
+      #text(font: font-display, size: 13.5pt, weight: 600, fill: c-teal)[ទិដ្ឋភាពសហគ្រាសទាំង ១៦ រូបភាពឯកសារពិតប្រាកដ]
     ]
   ]
 
   #focal-photo(
     "/assets/chapters/ch02/ph20_istories_oil_founder.jpg",
     w: 100%,
-    h: 92mm,
+    h: 88mm,
     y-min: 0.04,
     y-max: 0.795,
     x-center: 0.50,
@@ -1754,10 +1767,10 @@
   #grid(
     columns: (0.8fr, 1.3fr, 0.9fr),
     gutter: 3.5mm,
-    doc-photo("/assets/training/fieldVisit/image copy 5.png", w: 100%, h: 58mm, align-pos: top + center),
+    focal-photo("/assets/training/fieldVisit/image copy 5.png", h: 54mm, x-center: 0.60),
     focal-photo(
       "/assets/chapters/ch02/ph21_greenhouse.jpg",
-      h: 58mm,
+      h: 54mm,
       y-min: 0.02,
       y-max: 0.98,
       x-center: 0.50,
@@ -1765,7 +1778,7 @@
     ),
     focal-photo(
       "/assets/chapters/ch02/ph22_bottling_worker.jpg",
-      h: 58mm,
+      h: 54mm,
       y-min: 0.02,
       y-max: 0.98,
       x-center: 0.56,
@@ -1780,7 +1793,7 @@
     gutter: 3.5mm,
     focal-photo(
       "/assets/chapters/ch02/ph23_sacha_seeds.jpg",
-      h: 25.5mm,
+      h: 28mm,
       y-min: 0.14,
       y-max: 0.86,
       x-center: 0.50,
@@ -1788,7 +1801,7 @@
     ),
     focal-photo(
       "/assets/chapters/ch02/ph24_bottling_line.jpg",
-      h: 25.5mm,
+      h: 28mm,
       y-min: 0.24,
       y-max: 0.88,
       x-center: 0.50,
@@ -1796,11 +1809,11 @@
     ),
     focal-photo(
       "/assets/chapters/ch02/ph25_field_filming.jpg",
-      h: 25.5mm,
-      y-min: 0.08,
+      h: 28mm,
+      y-min: 0.0,
       y-max: 0.74,
       x-center: 0.50,
-      y-center: 0.41,
+      y-center: 0.22,
     ),
   )
   #v(3mm)
@@ -1809,17 +1822,17 @@
     gutter: 3.5mm,
     focal-photo(
       "/assets/chapters/ch02/ph26_floating_restaurant.jpg",
-      h: 24.5mm,
+      h: 21.5mm,
       y-min: 0.20,
       y-max: 0.86,
       x-center: 0.50,
       y-center: 0.52,
     ),
-    cropped-photo("/assets/photos/DSC_8462.jpg", w: 59mm, aspect: 1.5, y-start-frac: 0.14, y-end-frac: 0.76),
-    cropped-photo("/assets/photos/DSC_8464.jpg", w: 59mm, aspect: 1.5, y-start-frac: 0.14, y-end-frac: 0.76),
+    cropped-photo("/assets/photos/DSC_8462.jpg", w: 51mm, aspect: 1.5, y-start-frac: 0.14, y-end-frac: 0.76),
+    cropped-photo("/assets/photos/DSC_8464.jpg", w: 51mm, aspect: 1.5, y-start-frac: 0.14, y-end-frac: 0.76),
   )
   #v(caption-gap)
-  #text(font: font-body, size: 9pt, fill: c-muted)[
+  #text(font: font-body, size: 9.5pt, fill: c-muted)[
     ទិដ្ឋភាពផលិតកម្មជាក់ស្តែង (ឃ្លាំងវេចខ្ចប់ ខ្សែសង្វាក់ច្រកដប ផ្ទះសំណាញ់ ស្វាយចន្ទី និងសហគមន៍ទេសចរណ៍)។
   ]
 ]
@@ -1967,7 +1980,7 @@
     "/assets/chapters/ch02/final_pitch.png",
     w: 160mm,
     aspect: 1.44,
-    y-start-frac: 0.0,
+    y-start-frac: 0.24,
     y-end-frac: 1.0,
     x-start-frac: 0.04,
     x-end-frac: 1.0,
@@ -1976,7 +1989,7 @@
 
   #v(5.5mm)
   #grid(
-    columns: (1.05fr, 0.95fr),
+    columns: (1fr, auto),
     gutter: 6mm,
     align: top,
     [
@@ -1995,17 +2008,12 @@
         លោក គង់ មាន · លោក តាន់ វិជ្ជា
       ]
     ],
-    cropped-photo(
-      "/assets/training/fieldVisit/image copy 11.png",
-      w: 73mm,
-      aspect: 1.38,
-      y-start-frac: 0.14,
-      y-end-frac: 0.85,
-      cap: [ថ្នាក់ដឹកនាំ និងតំណាងស្ថាប័នរៀបចំវគ្គផ្តាច់ព្រ័ត្រ។],
-    ),
+    focal-photo("/assets/chapters/ch02/គណៈអធិបតី និងគណៈកម្មការវាយតម្លៃ] pic1.jpg", w: 73mm, h: 48.7mm),
   )
 
-  #v(7mm)
+  #place(top + left, dy: 191mm)[
+    #focal-photo("/assets/chapters/ch02/គណៈអធិបតី និងគណៈកម្មការវាយតម្លៃ]pic2.jpg", w: 160mm, h: 44mm, y-center: 0.58, cap: [ថ្នាក់ដឹកនាំ និងតំណាងស្ថាប័នរៀបចំវគ្គផ្តាច់ព្រ័ត្រ។])
+  ]
 ]
 
 // PAGE 22 (RIGHT · FOLIO ៤៦) — TWO-ROUND MECHANISM & TOP 7 SHORTLIST
@@ -2013,9 +2021,26 @@
   paper: "a4",
   margin: margin-right-page,
   fill: c-paper,
-  foreground: join-rule(right: true),
+  background: [
+    #place(top + left, dy: 226mm)[
+      #block(width: 210mm, height: 71mm, clip: true)[
+        #place(top + left, dy: -40mm)[#image("/assets/chapters/ch02/២.៧ \"ថ្ងៃប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ pic1.jpg", width: 210mm, height: 140mm)]
+      ]
+    ]
+    #place(top + left, dy: 225.5mm)[
+      #rect(width: 210mm, height: 26mm, stroke: none, fill: gradient.linear(
+        angle: 90deg, (c-paper, 0%), (c-paper.transparentize(30%), 40%), (c-paper.transparentize(100%), 100%),
+      ))
+    ]
+    #place(top + left, dy: 252mm)[
+      #rect(width: 210mm, height: 45mm, stroke: none, fill: gradient.linear(
+        angle: 90deg, (c-teal-dark.transparentize(100%), 0%), (c-teal-dark.transparentize(12%), 58%), (c-teal-dark, 100%),
+      ))
+    ]
+  ],
+  foreground: join-rule(right: true, dark: true),
   header: ch2-header("យន្តការប្រកួតប្រជែង ២ ជុំ", "បេក្ខជនឆ្នើមទាំង ៧ រូប"),
-  footer: ch2-footer("right", "២.៧ ថ្ងៃប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ · វគ្គជម្រុះ"),
+  footer: ch2-footer("right", "២.៧ ថ្ងៃប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ · វគ្គជម្រុះ", dark: true),
 )[
   #text(font: font-display, size: 19pt, weight: 650, fill: c-teal)[
     យន្តការប្រកួតប្រជែង ២ ជុំ និងការជម្រុះចុងក្រោយ
@@ -2088,7 +2113,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: c-paper,
   background: [
     #place(top + left, dy: 50mm)[
       #block(width: 210mm, height: 84mm, clip: true)[
@@ -2142,12 +2167,21 @@
   #text(size: 11pt, fill: c-charcoal)[
     ជោគជ័យនៅថ្ងៃប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ គឺជាសមិទ្ធផលនៃការខិតខំប្រឹងប្រែង និងការផ្លាស់ប្តូរផ្នត់គំនិតរបស់សហគ្រិនខេត្តកំពង់ធំអស់រយៈពេលជាច្រើនខែ ដើម្បីកសាងដំណោះស្រាយអាជីវកម្មថ្មីៗប្រកបដោយ\u{200B}មោទនភាព។
   ]
+
+  #place(top + left, dy: 196mm)[
+    #grid(
+      columns: (1fr, 1fr),
+      gutter: 5mm,
+      focal-photo("/assets/chapters/ch02/២.៧ \"ថ្ងៃប្រកួតប្រជែងផ្តាច់ព្រ័ត្រ pic2.jpg", h: 44mm, y-center: 0.48),
+      focal-photo("/assets/chapters/ch02/២.៧ \"ថ្ងៃប្រកួតប្រជែងផ្តាច់ព្រ័ត្រpic3.jpg", h: 44mm, y-center: 0.55),
+    )
+  ]
 ]
 
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: c-paper,
   foreground: join-rule(right: true),
   header: ch2-header("ជ័យលាភីឆ្នើមរដូវកាលទី ១", "កំពូលទាំង ៣ និងពានពិសេស"),
   footer: ch2-footer("right", "មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · រដូវកាលទី ១"),
@@ -2159,13 +2193,15 @@
   ]
   #v(2mm)
   #text(size: 10.5pt, fill: c-muted)[សហគ្រាសឆ្នើមប្រចាំរដូវកាលទី ១ និងពានរង្វាន់លើកទឹកចិត្តពិសេស]
-  #v(6mm)
+  #v(4.5mm)
+  #focal-photo("/assets/chapters/ch02/ម្ចាស់ជ័យលាភីឆ្នើមទាំង ៣ រូប.jpg", w: 160mm, h: 60mm, y-center: 0.51)
+  #v(5mm)
 
   #let champ-col(fname, rank, person, org, accent) = block(width: 100%)[
     #line(length: 100%, stroke: 1.5pt + accent)
     #v(2.5mm)
-    #normalized-studio-portrait(fname, 50mm, 57mm, accent: c-sand-dark)
-    #v(3.5mm)
+    #normalized-studio-portrait(fname, 50mm, 44mm, accent: c-sand-dark)
+    #v(2.5mm)
     #set par(leading: 9.5pt, justify: false)
     #text(size: 10pt, weight: 600, fill: c-sand-dark)[#rank]
     #v(1mm)
@@ -2187,17 +2223,17 @@
     champ-col("6oulChomNab.png", "ជ័យលាភីលេខ ៣", "លោក អុល ចំណាប់", "បច្ចេកវិទ្យាគ្រឿងយន្ត 007 AI", c-teal),
   )
 
-  #v(11mm)
-  #line(length: 100%, stroke: 0.6pt + c-sand-dark.transparentize(35%))
-  #v(4.5mm)
-  #text(font: font-display, size: 13.5pt, weight: 650, fill: c-teal)[ពានរង្វាន់ពិសេសលើកទឹកចិត្ត]
   #v(5mm)
+  #line(length: 100%, stroke: 0.6pt + c-sand-dark.transparentize(35%))
+  #v(3.5mm)
+  #text(font: font-display, size: 13.5pt, weight: 650, fill: c-teal)[ពានរង្វាន់ពិសេសលើកទឹកចិត្ត]
+  #v(3.5mm)
 
   #let special-col(fname, badge, person, org) = grid(
     columns: (34mm, 1fr),
     gutter: 4.5mm,
     align: horizon,
-    normalized-studio-portrait(fname, 34mm, 38.5mm, accent: c-sand-dark),
+    normalized-studio-portrait(fname, 34mm, 30mm, accent: c-sand-dark),
     [
       #set par(leading: 9.5pt, justify: false)
       #text(size: 9pt, weight: 600, fill: c-sand-dark)[#badge]

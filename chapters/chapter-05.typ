@@ -72,12 +72,11 @@
   let folio = to-khmer-num(counter(page).get().first())
   let fg = if dark { white.transparentize(18%) } else { c-muted }
   let folio-fg = if dark { white } else { c-teal }
-  v(2.5mm)
   if side == "left" {
     grid(
       columns: (auto, 1fr),
       align: (left, right),
-      text(size: 9.5pt, weight: 600, fill: folio-fg)[#folio],
+      text(size: 9.5pt, weight: 400, fill: folio-fg)[#folio],
       text(size: 9pt, fill: fg)[#label],
     )
   } else {
@@ -85,13 +84,13 @@
       columns: (1fr, auto),
       align: (left, right),
       text(size: 9pt, fill: fg)[#label],
-      text(size: 9.5pt, weight: 600, fill: folio-fg)[#folio],
+      text(size: 9.5pt, weight: 400, fill: folio-fg)[#folio],
     )
   }
 }
 
 #let join-rule(right: false, dark: false) = {
-  let col = if dark { c-sand-light } else { c-sand-light.transparentize(25%) }
+  let col = if dark { c-sand-light } else { c-sand-dark.transparentize(40%) }
   let dx = if right { 0mm } else { 22mm }
   place(top + left, dx: dx, dy: 274mm)[
     #line(length: 188mm, stroke: 0.55pt + col)
@@ -249,6 +248,9 @@
   )
 }
 
+// Keep the key word whole at line ends
+#show "នវានុវត្តន៍": it => box(it)
+
 #let margin-left-page = (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm)
 #let margin-right-page = (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm)
 
@@ -291,7 +293,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: none,
   footer: ch5-footer("right", "ទិដ្ឋភាពផែនការយុទ្ធសាស្ត្រ · ជំពូក ០៥"),
@@ -355,9 +357,9 @@
       "/assets/chapters/ch05/ph02_kpit_exhibition.jpg",
       h: 72mm,
       y-min: 0.02,
-      y-max: 0.95,
+      y-max: 0.85,
       x-center: 0.50,
-      y-center: 0.42,
+      y-center: 1.42,
     ),
   )
   #photo-caption([សមិទ្ធផល និងការប្តេជ្ញាចិត្តរួមរបស់សហគ្រិនខេត្តកំពង់ធំ និងក្រុមការងារសម្រាប់ការបន្តដំណើរឆ្ពោះទៅឆ្នាំ២០២៨។])
@@ -370,7 +372,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch5-header("ជំពូក ០៥ · ផែនការយុទ្ធសាស្ត្រ", "៥.១ – ៥.២ · ចក្ខុវិស័យ ២០២៨ និងរដូវកាលទី ២"),
   footer: ch5-footer("left", "ចក្ខុវិស័យ ២០២៨ និងវឌ្ឍនភាពរដូវកាលទី ២ (រូបភាពទី១ – ២)"),
@@ -427,7 +429,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch5-header("៥.៣ · ការផ្សព្វផ្សាយ និងកិច្ចសហការ", "កិច្ចសហប្រតិបត្តិការស្ថាប័នមូលដ្ឋាន"),
   footer: ch5-footer("right", "ការផ្សព្វផ្សាយ និងភាពជាដៃគូស្ថាប័ន"),
@@ -471,7 +473,7 @@
     gutter: 5mm,
     focal-photo(
       "/assets/training/fieldVisit/image copy 12.png",
-      h: 72mm,
+      h: 88mm,
       y-min: 0.04,
       y-max: 0.79,
       x-center: 0.50,
@@ -479,11 +481,11 @@
     ),
     focal-photo(
       "/assets/chapters/ch05/ph03_district_outreach.jpg",
-      h: 72mm,
-      y-min: 0.03,
-      y-max: 0.96,
-      x-center: 0.50,
-      y-center: 0.44,
+      h: 88mm,
+      y-min: 0.0,
+      y-max: 1.0,
+      x-center: 0.575,
+      y-center: 0.5,
     ),
   )
   #photo-caption([សកម្មភាពចុះផ្សព្វផ្សាយ និងកិច្ចប្រជុំពិភាក្សាជាមួយអាជ្ញាធរមូលដ្ឋាន គ្រឹះស្ថានអប់រំ និងសហគ្រិនក្នុងខេត្តកំពង់ធំ។])
@@ -502,7 +504,7 @@
 #page(
   paper: "a4",
   margin: margin-left-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(),
   header: ch5-header("ជំពូក ០៥ · ផែនការយុទ្ធសាស្ត្រ", "៥.៤ · យុទ្ធសាស្ត្រពង្រីក ២៥ រាជធានី-ខេត្ត"),
   footer: ch5-footer("left", "ផែនការពង្រីក ៣ ដំណាក់កាលទូទាំងប្រទេស"),
@@ -571,7 +573,7 @@
   #v(6mm)
   #focal-photo(
     "/assets/chapters/ch05/ph04_interprovince_tour.jpg",
-    h: 82mm,
+    h: 106mm,
     y-min: 0.20,
     y-max: 0.76,
     x-center: 0.50,
@@ -583,7 +585,7 @@
 #page(
   paper: "a4",
   margin: margin-right-page,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: join-rule(right: true),
   header: ch5-header("៥.៤ · យុទ្ធសាស្ត្រពង្រីក ២៥ រាជធានី-ខេត្ត", "កត្តាគន្លឹះដើម្បីធានាភាពជោគជ័យ"),
   footer: ch5-footer("right", "កត្តាគន្លឹះដើម្បីធានាភាពជោគជ័យ"),
@@ -662,10 +664,10 @@
     focal-photo(
       "/assets/chapters/ch05/ph05_ecosystem_leaders.jpg",
       h: 66mm,
-      y-min: 0.14,
-      y-max: 0.765,
+      y-min: 0.215,
+      y-max: 0.8,
       x-center: 0.50,
-      y-center: 0.45,
+      y-center: 0.5,
     ),
     focal-photo(
       "/assets/chapters/ch05/ph06_auditorium_partners.jpg",

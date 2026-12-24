@@ -69,7 +69,7 @@
 #page(
   paper: "a4",
   margin: margin-right,
-  fill: white,
+  fill: rgb("#FBFBFA"),
   foreground: paired-rule(right: true),
   header: none,
   footer: folio("right", "vi", [សេចក្តីថ្លែងអំណរគុណ · ស្ថាប័នដៃគូ និងសហគ្រិន]),

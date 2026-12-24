@@ -333,318 +333,139 @@
 // COVER & WRAPAROUND SYSTEM
 // ------------------------------------------------------------
 
-#let cover-front-content(show-bg: true) = {
-  let c-cov-teal = rgb("#114554")
-  let c-cov-sand = rgb("#B39246")
-  let c-cov-paper = rgb("#F5F5F1")
-  let c-cov-charcoal = rgb("#2B2D2F")
-  block(
-    width: 210mm,
-    height: 297mm,
-    clip: true,
-  )[
-    #if show-bg {
-      place(top + left)[
-        #block(width: 210mm, height: 271mm, clip: true)[
-          #place(top + left, dx: -222mm)[
-            #image("/assets/cover/cover-panorama-v2.jpg", width: 432mm, height: 271mm)
-          ]
-        ]
-      ]
-    }
+// Cover B "Golden sun", approved 2026-12-24. Back, spine and front share one 432 mm scene.
+// Artwork: assets/cover/cover-panorama-night.png, built from cover-panorama-v2.jpg by tools/build_cover_art.py.
+#let cov-teal = rgb("#114554")
+#let cov-deep = rgb("#0A2B35")
+#let cov-sand = rgb("#B39246")
+#let cov-light = rgb("#D8B86C")
+#let cov-paper = rgb("#F7F7F3")
+#let cov-ink = rgb("#2B2D2F")
 
-    // Subtle cream sky clarity veil at very top edge (maximizes text legibility while preserving sky grain)
-    #place(top + left)[
-      #rect(
-        width: 210mm,
-        height: 145mm,
-        stroke: none,
-        fill: gradient.linear(
-          angle: 90deg,
-          (c-cov-paper.transparentize(18%), 0%),
-          (c-cov-paper.transparentize(35%), 72%),
-          (c-cov-paper.transparentize(100%), 100%),
-        ),
-      )
-    ]
+#let cov-edition = [របាយការណ៍ផ្លូវការនៃសមិទ្ធផលគម្រោង · រដូវកាលទី ១ (២០២៥–២០២៦)]
+#let cov-title = [មន្ទីរពិសោធន៍\ នវានុវត្តន៍កំពង់ធំ]
+#let cov-motto = [ផ្សារភ្ជាប់សហគ្រាស និងនវានុវត្តន៍ភាព]
+#let cov-motto-en = [Connect SMEs, Connect Innovations]
+#let cov-scope = [ការកត់ត្រាសកម្មភាព សមិទ្ធផល និងមេរៀនដែលទទួលបាន]
+#let cov-honour = [ឯកឧត្តម វង្សី វិស្សុត]
+#let cov-honour-role = [ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ\ រដ្ឋមន្ត្រីទទួលបន្ទុកទីស្តីការគណៈរដ្ឋមន្ត្រី]
+#let cov-credit = [រៀបចំ និងអនុវត្តដោយ ASIP · គាំទ្រថវិកាដោយ SDF & KE · សហការជាមួយរដ្ឋបាលខេត្តកំពង់ធំ]
+#let cov-at(x, y, w, body) = place(top + left, dx: x, dy: y, block(width: w, body))
+#let cov-logos(with-innolab: false) = place(top + left, dy: 271mm, block(width: 210mm, height: 26mm, fill: white, stroke: (top: 0.75pt + cov-sand))[
+  #align(center + horizon, grid(
+    columns: if with-innolab { 4 } else { 3 }, align: horizon, gutter: if with-innolab { 12mm } else { 16mm },
+    ..if with-innolab { (image(resolve-logo("innolab"), height: 13mm),) },
+    image(resolve-logo("asip"), height: 11.5mm), image(resolve-logo("sdf"), height: 11mm), image(resolve-logo("ke"), height: 10mm),
+  ))
+])
+#let cov-dedication(label, name, role) = [
+  #set par(leading: 6.5pt)
+  #text(size: 9.5pt, weight: 600, fill: label)[គោរពជូន៖]
+  #v(2.6mm)
+  #text(size: 12.5pt, weight: 650, fill: name, cov-honour)
+  #v(2.8mm)
+  #text(size: 9.5pt, fill: role, cov-honour-role)
+]
 
-    // 1. Official InnoLab Emblem
-    #place(top + center, dy: 14mm)[
-      #image(resolve-logo("innolab"), height: 20mm, fit: "contain")
-    ]
 
-    // 2. Bold Editorial Monograph Typography Stack (Kantumruy Pro hierarchy, clear above Sambor Prei Kuk)
-    #place(top + center, dy: 38mm)[
-      #block(width: 174mm)[
-        #align(center)[
-          #text(font: "Kantumruy Pro", size: 10.5pt, weight: 600, fill: c-cov-sand)[
-            របាយការណ៍ផ្លូវការនៃសមិទ្ធផលគម្រោង · រដូវកាលទី ១ (២០២៥–២០២៦)
-          ]
-          #v(3mm)
-          #set par(leading: 9pt, justify: false)
-          #text(font: "Kantumruy Pro", size: 30pt, weight: 700, fill: c-cov-teal)[
-            មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ
-          ]
-          #v(2.4mm)
-          #text(font: "Kantumruy Pro", size: 14.5pt, weight: 700, fill: c-cov-sand, tracking: 0.14em)[
-            INNOLAB KAMPONG THOM
-          ]
-          #v(3.5mm)
-          #line(length: 50mm, stroke: 1.1pt + c-cov-sand)
-          #v(3.5mm)
-          #text(font: "Kantumruy Pro", size: 11.8pt, weight: 600, fill: c-cov-teal)[
-            ផ្សារភ្ជាប់សហគ្រាស និងនវានុវត្តន៍ភាព · Connect SMEs, Connect Innovations
-          ]
-          #v(2mm)
-          #text(font: "Kantumruy Pro", size: 10.2pt, weight: 400, fill: c-cov-charcoal)[
-            ការកត់ត្រាសកម្មភាព សមិទ្ធផល និងមេរៀនដែលទទួលបាន
-          ]
-          #v(4mm)
-          #text(font: "Kantumruy Pro", size: 10pt, weight: 600, fill: c-cov-sand)[គោរពជូន៖ ]
-          #text(font: "Kantumruy Pro", size: 10pt, weight: 600, fill: c-cov-teal)[
-            ឯកឧត្តម វង្សី វិស្សុត ឧបនាយករដ្ឋមន្ត្រីប្រចាំការ រដ្ឋមន្ត្រីទទួលបន្ទុកទីស្តីការគណៈរដ្ឋមន្ត្រី
-          ]
-        ]
-      ]
-    ]
+// One continuous 432 mm scene: cov-back 0–210, cov-spine 210–222, cov-front 222–432.
+#let cov-scene(dx, w) = place(top + left, block(width: w, height: 297mm, clip: true, fill: cov-deep)[
+  #place(top + left, rect(width: w, height: 271mm, fill: gradient.linear(angle: 90deg, (rgb("#07222B"), 0%), (rgb("#0E3A47"), 45%), (rgb("#2A5A5C"), 68%), (rgb("#6E7350"), 78%), (rgb("#6E7350"), 100%))))
+  #place(top + left, dx: 320mm - dx, dy: 116mm, circle(radius: 54mm, fill: gradient.linear(angle: 90deg, rgb("#EBCF8A"), rgb("#B39246"))))
+  #place(top + left, dx: -dx, dy: 12mm, image("/assets/cover/cover-panorama-night.png", width: 432mm, height: 271mm))
+  #place(top + left, dy: 271mm, rect(width: w, height: 26mm, fill: white))
+])
 
-    // 3. Crisp Attribution Line nestled right above white footer bar
-    #place(top + center, dy: 263mm)[
-      #block(width: 174mm)[
-        #align(center)[
-          #text(font: "Kantumruy Pro", size: 8.2pt, weight: 500, fill: white)[
-            រៀបចំ និងអនុវត្តដោយ ASIP · គាំទ្រថវិកាដោយ SDF & KE · សហការជាមួយរដ្ឋបាលខេត្តកំពង់ធំ
-          ]
-        ]
-      ]
-    ]
-
-    // 4. Clean Architectural Full-Bleed White Footer Band (271mm..297mm)
-    #place(top + left, dy: 271mm)[
-      #block(
-        width: 210mm,
-        height: 26mm,
-        fill: white,
-        stroke: (top: 0.75pt + c-cov-sand),
-      )[
-        #align(center + horizon)[
-          #grid(
-            columns: (auto, auto, auto),
-            align: horizon + center,
-            gutter: 16mm,
-            image(resolve-logo("asip"), height: 11.5mm, fit: "contain"),
-            image(resolve-logo("sdf"), height: 11mm, fit: "contain"),
-            image(resolve-logo("ke"), height: 10mm, fit: "contain"),
-          )
-        ]
-      ]
-    ]
+#let cov-front = block(width: 210mm, height: 297mm)[
+  #cov-at(22mm, 24mm, 166mm)[
+    #text(size: 10.5pt, weight: 600, fill: cov-light, cov-edition)
+    #v(13mm)
+    #set par(leading: 20pt)
+    #text(size: 53pt, weight: 700, fill: white, cov-title)
+    #v(9mm)
+    #text(size: 14pt, weight: 700, fill: cov-light, tracking: 0.14em)[INNOLAB KAMPONG THOM]
   ]
-}
-
-#let cover-back-content(show-bg: true) = {
-  let c-cov-teal = rgb("#114554")
-  let c-cov-sand = rgb("#B39246")
-  let c-cov-paper = rgb("#F5F5F1")
-  let c-cov-charcoal = rgb("#2B2D2F")
-  let c-cov-muted = rgb("#5A5E63")
-  block(
-    width: 210mm,
-    height: 297mm,
-    clip: true,
-  )[
-    #if show-bg {
-      place(top + left)[
-        #block(width: 210mm, height: 271mm, clip: true)[
-          #place(top + left, dx: 0mm)[
-            #image("/assets/cover/cover-panorama-v2.jpg", width: 432mm, height: 271mm)
-          ]
-        ]
-      ]
-    }
-
-    // Soft editorial cream scrim across upper 0..136mm so ALL 4 stages stay razor-sharp above palms & Elephant monument
-    #place(top + left)[
-      #rect(
-        width: 210mm,
-        height: 172mm,
-        stroke: none,
-        fill: gradient.linear(
-          angle: 90deg,
-          (c-cov-paper.transparentize(3%), 0%),
-          (c-cov-paper.transparentize(5%), 78%),
-          (c-cov-paper.transparentize(45%), 90%),
-          (c-cov-paper.transparentize(100%), 100%),
-        ),
-      )
-    ]
-
-    // 1. Strict Left/Right Margin Alignment (22mm..188mm = 166mm width matching rest of book)
-    #place(top + left, dx: 22mm, dy: 17mm)[
-      #block(width: 166mm)[
-        #text(font: "Kantumruy Pro", size: 10pt, weight: 600, fill: c-cov-sand)[
-          មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · សេចក្តីសង្ខេបប្រតិបត្តិ
-        ]
-        #v(2mm)
-        #set par(leading: 11pt, justify: false)
-        #text(font: "Kantumruy Pro", size: 19pt, weight: 650, fill: c-cov-teal)[
-          ដំណើរនៃនវានុវត្តន៍ និងការរីកចម្រើននៃសហគ្រាសខេត្តកំពង់ធំ
-        ]
-        #v(2.5mm)
-        #line(length: 44mm, stroke: 1.1pt + c-cov-sand)
-        #v(3mm)
-        #set par(leading: 10.5pt, justify: true, linebreaks: "simple")
-        #text(font: "Kantumruy Pro", size: 12pt, weight: 400, fill: c-cov-charcoal)[
-          មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom) គឺជាគំនិតផ្តួចផ្តើមនវានុវត្តន៍ថ្នាក់ក្រោមជាតិដំបូងគេបង្អស់ ដែលអនុវត្តដោយឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP) ក្រោមការគាំទ្រថវិកាពីមូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF) និងសហគ្រិនខ្មែរ (KE) សហការជាមួយរដ្ឋបាលខេត្តកំពង់ធំ ដើម្បីបណ្តុះបណ្តាលសហគ្រាសឆ្នើម ២០ រូប ឱ្យកែលម្អផលិតផល និងពង្រីកទីផ្សារប្រកបដោយចីរភាព។
-        ]
-      ]
-    ]
-
-    // 2. Guideline-Scale 4-Stage Editorial Grid (Zero-Box Hairlines)
-    #place(top + left, dx: 22mm, dy: 84mm)[
-      #block(width: 166mm)[
-        #text(font: "Kantumruy Pro", size: 13.5pt, weight: 600, fill: c-cov-teal)[
-          កម្មវិធីបណ្តុះបណ្តាលស្នូលទាំង ៤ ដំណាក់កាល
-        ]
-        #v(2.5mm)
-        #let stage-row(num, title, desc) = block(
-          width: 100%,
-          stroke: (top: 0.5pt + c-cov-sand.transparentize(30%)),
-          inset: (top: 1.8mm, bottom: 1.8mm),
-        )[
-          #text(font: "Kantumruy Pro", size: 9.5pt, weight: 600, fill: c-cov-sand)[#num]
-          #v(0.6mm)
-          #text(font: "Kantumruy Pro", size: 11pt, weight: 600, fill: c-cov-teal)[#title]
-          #v(0.6mm)
-          #set par(leading: 6.5pt, justify: false)
-          #text(font: "Kantumruy Pro", size: 9.5pt, fill: c-cov-charcoal)[#desc]
-        ]
-        #grid(
-          columns: (1fr, 1fr),
-          column-gutter: 8mm,
-          row-gutter: 2.2mm,
-          stage-row("ដំណាក់កាលទី ០១", "ការច្នៃគំនិត និងយល់ចិត្តអតិថិជន", "ស្វែងយល់ពីតម្រូវការទីផ្សារ និងបញ្ហាប្រឈមពិតប្រាកដ"),
-          stage-row("ដំណាក់កាលទី ០២", "ការអភិវឌ្ឍគំរូផលិតផលថ្មី", "ការបង្កើតគំរូសាកល្បង និងការផ្ទៀងផ្ទាត់ទីផ្សារ"),
-          stage-row("ដំណាក់កាលទី ០៣", "ការគ្រប់គ្រងគម្រោងនវានុវត្តន៍", "ប្រតិបត្តិការ ហិរញ្ញវត្ថុ និងយុទ្ធសាស្ត្រទីផ្សារឌីជីថល"),
-          stage-row("ដំណាក់កាលទី ០៤", "ទស្សនកិច្ចសិក្សា និងប្រកួតប្រជែង", "InnoTour ខេត្តសៀមរាប និងទិវាប្រកួតផ្តាច់ព្រ័ត្រ"),
-        )
-      ]
-    ]
-
-    // 3. Clean Architectural Full-Bleed White Footer Band matching Front Cover across Spine
-    #place(top + left, dy: 271mm)[
-      #block(
-        width: 210mm,
-        height: 26mm,
-        fill: white,
-        stroke: (top: 0.75pt + c-cov-sand),
-        inset: (left: 22mm, right: 22mm),
-      )[
-        #align(horizon)[
-          #grid(
-            columns: (auto, auto, auto, 1fr),
-            column-gutter: 7mm,
-            align: horizon,
-            [
-              #text(font: "Kantumruy Pro", size: 14pt, weight: 700, fill: c-cov-teal)[១០០%]\
-              #text(font: "Kantumruy Pro", size: 8.2pt, fill: c-cov-muted)[នវានុវត្តន៍ផលិតផល]
-            ],
-            [
-              #text(font: "Kantumruy Pro", size: 14pt, weight: 700, fill: c-cov-sand)[៤៨ លាន]\
-              #text(font: "Kantumruy Pro", size: 8.2pt, fill: c-cov-muted)[ប្រាក់រង្វាន់ពូជ (រៀល)]
-            ],
-            [
-              #text(font: "Kantumruy Pro", size: 14pt, weight: 700, fill: c-cov-teal)[២០]\
-              #text(font: "Kantumruy Pro", size: 8.2pt, fill: c-cov-muted)[ករណីសិក្សាសហគ្រាស]
-            ],
-            align(right)[
-              #text(font: "Kantumruy Pro", size: 8.5pt, weight: 600, fill: c-cov-teal)[បោះពុម្ពផ្សាយដោយ ASIP]\
-              #text(font: "Kantumruy Pro", size: 8pt, weight: 600, fill: c-cov-sand)[PUB-ID: INNOLAB-KPT-S1-2026]
-            ],
-          )
-        ]
-      ]
-    ]
+  #cov-at(22mm, 134mm, 66mm, cov-dedication(cov-light, white, white.transparentize(15%)))
+  #cov-at(22mm, 238mm, 166mm)[
+    #text(size: 13pt, weight: 600, fill: white)[#cov-motto #h(1.5mm)#text(fill: cov-light)[·]#h(1.5mm) #text(size: 11.5pt, cov-motto-en)]
+    #v(4mm)
+    #text(size: 10pt, fill: white.transparentize(8%), cov-scope)
+    #v(4mm)
+    #text(size: 8.2pt, fill: cov-light, cov-credit)
   ]
-}
+  #cov-logos(with-innolab: true)
+]
 
-#let cover-spine-content(spine-width: 12mm) = {
-  let c-cov-teal = rgb("#114554")
-  let c-cov-sand = rgb("#B39246")
-  block(
-    width: spine-width,
-    height: 297mm,
-  )[
-    #place(top + center, dy: 14mm)[
-      #text(font: "Kantumruy Pro", size: 6pt, weight: 700, fill: c-cov-teal)[ASIP]
-    ]
-    #place(top + center, dy: 28mm)[
-      #rotate(-90deg, reflow: true)[
-        #box(width: 96mm)[
-          #align(center)[
-            #text(font: "Kantumruy Pro", size: 8.2pt, weight: 650, fill: c-cov-teal)[
-              មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · រដូវកាលទី ១ (២០២៥–២០២៦)
-            ]
-          ]
-        ]
-      ]
-    ]
-    #place(top + left, dy: 271mm)[
-      #block(
-        width: spine-width,
-        height: 26mm,
-        fill: white,
-        stroke: (top: 0.75pt + c-cov-sand),
-      )[
-        #align(center + horizon)[
-          #text(font: "Kantumruy Pro", size: 7.2pt, weight: 700, fill: c-cov-teal)[២០២៦]
-        ]
-      ]
-    ]
+#let cov-soft = white.transparentize(10%)
+#let cov-stage(num, cov-title, desc) = block(width: 100%, stroke: (top: 0.5pt + cov-light.transparentize(35%)), inset: (top: 3mm))[
+  #text(size: 9.5pt, weight: 600, fill: cov-light, num)
+  #v(2.6mm)
+  #text(size: 11.5pt, weight: 600, fill: white, cov-title)
+  #v(2.8mm)
+  #set par(leading: 6.5pt)
+  #text(size: 9.5pt, fill: cov-soft, desc)
+]
+#let cov-stat(val, label, col) = [
+  #text(size: 15pt, weight: 700, fill: col, val)
+  #v(2mm)
+  #text(size: 8.2pt, fill: rgb("#5A5E63"), label)
+]
+#let cov-back = block(width: 210mm, height: 297mm)[
+  #cov-at(22mm, 24mm, 166mm)[
+    #text(size: 10.5pt, weight: 600, fill: cov-light)[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · សេចក្តីសង្ខេបប្រតិបត្តិ]
+    #v(8mm)
+    #set par(leading: 13pt)
+    #text(size: 23pt, weight: 700, fill: white)[ដំណើរនៃនវានុវត្តន៍ និងការរីកចម្រើន\ នៃសហគ្រាសខេត្តកំពង់ធំ]
+    #v(8mm)
+    #line(length: 26mm, stroke: 1.8pt + cov-light)
+    #v(7mm)
+    #show "នវានុវត្តន៍": it => box(it)
+    #set par(leading: 10.5pt, justify: true, linebreaks: "simple")
+    #text(size: 12pt, fill: cov-soft)[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom) គឺជាគំនិតផ្តួចផ្តើមនវានុវត្តន៍ថ្នាក់ក្រោមជាតិដំបូងគេបង្អស់ ដែលអនុវត្តដោយឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP) ក្រោមការគាំទ្រថវិកាពីមូលនិធិអភិវឌ្ឍន៍ជំនាញ (SDF) និងសហគ្រិនខ្មែរ (KE) សហការជាមួយរដ្ឋបាលខេត្តកំពង់ធំ ដើម្បីបណ្តុះបណ្តាលសហគ្រាសឆ្នើម ២០ រូប ឱ្យកែលម្អផលិតផល និងពង្រីកទីផ្សារប្រកបដោយចីរភាព។]
   ]
-}
-
-#let cover-page() = {
-  page(
-    paper: "a4",
-    margin: 0mm,
-    header: none,
-    footer: none,
-  )[
-    #cover-front-content(show-bg: true)
-  ]
-}
-
-#let back-cover-page() = {
-  page(
-    paper: "a4",
-    margin: 0mm,
-    header: none,
-    footer: none,
-  )[
-    #cover-back-content(show-bg: true)
-  ]
-}
-
-#let cover-spread(spine-width: 12mm) = {
-  let spread-width = 210mm * 2 + spine-width
-  page(
-    width: spread-width,
-    height: 297mm,
-    margin: 0mm,
-    header: none,
-    footer: none,
-  )[
-    #place(top + left, image("/assets/cover/cover-panorama-v2.jpg", width: spread-width, height: 271mm, fit: "cover"))
-    #grid(
-      columns: (210mm, spine-width, 210mm),
-      rows: 297mm,
-      cover-back-content(show-bg: false),
-      cover-spine-content(spine-width: spine-width),
-      cover-front-content(show-bg: false),
+  #cov-at(22mm, 104mm, 166mm)[
+    #text(size: 13.5pt, weight: 600, fill: cov-light)[កម្មវិធីបណ្តុះបណ្តាលស្នូលទាំង ៤ ដំណាក់កាល]
+    #v(4.5mm)
+    #grid(columns: (1fr, 1fr), column-gutter: 8mm, row-gutter: 5mm,
+      cov-stage([ដំណាក់កាលទី ០១], [ការច្នៃគំនិត និងយល់ចិត្តអតិថិជន], [ស្វែងយល់ពីតម្រូវការទីផ្សារ និងបញ្ហាប្រឈមពិតប្រាកដ]),
+      cov-stage([ដំណាក់កាលទី ០២], [ការអភិវឌ្ឍគំរូផលិតផលថ្មី], [ការបង្កើតគំរូសាកល្បង និងការផ្ទៀងផ្ទាត់ទីផ្សារ]),
+      cov-stage([ដំណាក់កាលទី ០៣], [ការគ្រប់គ្រងគម្រោងនវានុវត្តន៍], [ប្រតិបត្តិការ ហិរញ្ញវត្ថុ និងយុទ្ធសាស្ត្រទីផ្សារឌីជីថល]),
+      cov-stage([ដំណាក់កាលទី ០៤], [ទស្សនកិច្ចសិក្សា និងប្រកួតប្រជែង], [InnoTour ខេត្តសៀមរាប និងទិវាប្រកួតផ្តាច់ព្រ័ត្រ]),
     )
   ]
-}
+  #place(top + left, dy: 271mm, block(width: 210mm, height: 26mm, fill: white, stroke: (top: 0.75pt + cov-sand), inset: (x: 22mm))[
+    #align(horizon, grid(columns: (auto, auto, auto, 1fr), column-gutter: 9mm, align: horizon,
+      cov-stat([១០០%], [នវានុវត្តន៍ផលិតផល], cov-teal),
+      cov-stat([៤៨ លាន], [ប្រាក់រង្វាន់ពូជ (រៀល)], cov-sand),
+      cov-stat([២០], [ករណីសិក្សាសហគ្រាស], cov-teal),
+      align(right)[
+        #text(size: 8.5pt, weight: 600, fill: cov-teal)[បោះពុម្ពផ្សាយដោយ ASIP]
+        #v(2.4mm)
+        #text(size: 8pt, weight: 600, fill: cov-sand)[PUB-ID: INNOLAB-KPT-S1-2026]
+      ],
+    ))
+  ])
+]
+
+#let cov-spine = block(width: 12mm, height: 297mm)[
+  #place(top + center, dy: 24mm, text(size: 7pt, weight: 700, fill: cov-light)[ASIP])
+  #place(top + center, dy: 40mm, rotate(-90deg, reflow: true, box(width: 130mm, align(right, text(size: 10pt, weight: 650, fill: white)[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ #text(fill: cov-light, weight: 500)[· រដូវកាលទី ១ (២០២៥–២០២៦)]]))))
+  #place(top + left, dy: 271mm, block(width: 12mm, height: 26mm, fill: white, stroke: (top: 0.75pt + cov-sand), align(center + horizon, text(size: 7.5pt, weight: 700, fill: cov-teal)[២០២៦])))
+]
+
+#let cover-sheet(width, body) = page(width: width, height: 297mm, margin: 0mm, header: none, footer: none)[
+  #set text(font: "Kantumruy Pro", lang: "km")
+  #set par(justify: false, spacing: 0pt)
+  #body
+]
+#let cover-page() = cover-sheet(210mm)[#cov-scene(222mm, 210mm)#cov-front]
+#let back-cover-page() = cover-sheet(210mm)[#cov-scene(0mm, 210mm)#cov-back]
+#let cover-spread() = cover-sheet(432mm)[
+  #cov-scene(0mm, 432mm)
+  #place(top + left, cov-back)
+  #place(top + left, dx: 210mm, cov-spine)
+  #place(top + left, dx: 222mm, cov-front)
+]
 
 
 // ------------------------------------------------------------

@@ -111,8 +111,8 @@
 }
 
 // A shared footer rule meets at the gutter on every facing pair.
-#let spread-rule(right: false, on-photo: false) = place(top + left, dx: if right { 0mm } else { 28mm }, dy: 274mm)[
-  #line(length: 182mm, stroke: 0.55pt + if on-photo { c-sand-light } else { c-sand-dark.transparentize(40%) })
+#let spread-rule(right: false, on-photo: false) = place(top + left, dx: if right { 0mm } else { 22mm }, dy: 274mm)[
+  #line(length: 188mm, stroke: 0.55pt + if on-photo { c-sand-light } else { c-sand-dark.transparentize(40%) })
 ]
 
 #let bleed-photo(path, width: 210mm, height: 74mm, shift: 0mm, cap: none) = {
@@ -133,12 +133,12 @@
 ]
 
 #let ecosystem-band(right: false, first, second) = {
-  let inset = if right { 22mm } else { 28mm }
+  let inset = if right { 28mm } else { 22mm }
   place(top + left, dx: inset, dy: 245mm)[
     #grid(columns: (76mm, 76mm), gutter: 8mm, first, second)
   ]
   place(top + left, dx: if right { 0mm } else { inset }, dy: 270mm)[
-    #line(length: 182mm, stroke: 0.6pt + c-sand-light)
+    #line(length: 188mm, stroke: 0.6pt + c-sand-light)
   ]
   for offset in (0mm, 84mm) {
     place(top + left, dx: inset + offset, dy: 268.9mm)[
@@ -360,14 +360,17 @@
 #page(
   paper: "a4",
   margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
-  fill: white,
+  fill: c-paper,
+  background: place(top + left, dy: 174mm)[
+    #image("/assets/frontmatter/contents-landscape-paper.jpg", width: 210mm)
+  ],
   foreground: place(top + left, dy: 274mm)[
     #line(length: 188mm, stroke: 0.55pt + c-sand-dark.transparentize(40%))
   ],
   header: none,
   footer: ch-footer("right", "ខេត្តកំពង់ធំ · និមិត្តរូប និងទីតាំងយុទ្ធសាស្ត្រ", "០២"),
 )[
-  #v(14mm)
+  #v(6mm)
 
   #body-paragraph[
     ជំពូកទី ១ នេះ គឺជាការបង្ហាញអំពីបរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ចខេត្តកំពង់ធំ ព្រមទាំងការដាក់ចេញនូវក្របខ័ណ្ឌយុទ្ធសាស្ត្រ និងសសរស្តម្ភគន្លឹះទាំង ៥ នៃគម្រោង #kh-em[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab)] ក្នុងគោលបំណងដោះស្រាយបញ្ហាប្រឈមជាប្រព័ន្ធ និងពង្រឹងសមត្ថភាពសហគ្រាសធុនតូច និងមធ្យម ឆ្ពោះទៅរកការអភិវឌ្ឍប្រកបដោយចីរភាព។
@@ -420,14 +423,14 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 23mm, bottom: 23mm, left: 28mm, right: 22mm),
+  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
   foreground: spread-rule(),
-  header: none,
+  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "បរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ច"),
   footer: ch-footer("left", "១.១ បរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ចខេត្តកំពង់ធំ", "០៣"),
 )[
   #ch-section-title("១.១", [បរិបទភូមិសាស្ត្រ និងសេដ្ឋកិច្ចខេត្តកំពង់ធំ])
-  #v(2.2mm)
+  #v(heading-gap)
 
   #set par(leading: compact-leading, justify: false)
   #body-paragraph[
@@ -549,7 +552,7 @@
       #text(size: 8.6pt, fill: c-muted)[មជ្ឈមណ្ឌលកសិឧស្សាហកម្មឈានមុខ]
     ],
   )
-  #v(10mm)
+  #v(3mm)
 ]
 
 // ==============================================================================
@@ -557,20 +560,20 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 0mm, bottom: 20mm, left: 24mm, right: 20mm),
+  margin: (top: 0mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
   header: none,
   footer: ch-footer("right", "១.១ ឧត្តមភាពសេដ្ឋកិច្ច និងចក្ខុវិស័យ ២០២៩", "០៤"),
 )[
   // Upper Edge-Bleed Documentary Field Visit Photo (Agro-innovation)
-  #place(top + left, dx: -24mm, dy: 0mm)[
-    #block(width: 210mm, height: 152mm, clip: true)[
+  #place(top + left, dx: -28mm, dy: 0mm)[
+    #block(width: 210mm, height: 140mm, clip: true)[
       #image("/assets/photos/08.jpg", width: 100%, height: 100%, fit: "cover")
     ]
   ]
 
-  #v(155.2mm)
+  #v(143.2mm)
 
   #text(size: caption-size, fill: c-muted)[
     ការចុះសិក្សាសក្តានុពលផលិតកម្មកសិកម្មទំនើប និងប្រព័ន្ធដាំដុះបច្ចេកវិទ្យានៅក្នុងខេត្តកំពង់ធំ។
@@ -601,10 +604,10 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
-  header: none,
+  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "យុទ្ធសាស្ត្របញ្ចកោណ"),
   footer: ch-footer("right", "១.៣ គម្រោង InnoLab និងយុទ្ធសាស្ត្របញ្ចកោណ", "០៨"),
 )[
   #atlas-section-head("១.៣", [គម្រោង InnoLab និងការផ្សារភ្ជាប់យុទ្ធសាស្ត្របញ្ចកោណ])
@@ -615,9 +618,9 @@
     #kh-em[មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ (InnoLab Kampong Thom)] គឺជាមជ្ឈមណ្ឌលកណ្ដាលជំរុញសហគ្រាសធុនតូច និងមធ្យមឱ្យមានការបង្កើតថ្មីប្រកបដោយនវានុវត្តន៍ភាពទៅលើផលិតផល ឬសេវាកម្ម និងផ្សារភ្ជាប់ប្រព័ន្ធអេកូឡូស៊ីលើវិស័យធំៗ ៤ គឺ #kh-em[ទេសចរណ៍ កម្មន្តសាល កសិកម្ម និងសិប្បកម្ម] ក្រោមពាក្យស្លោក «ផ្សារភ្ជាប់សហគ្រាស និងនវានុវត្តន៍ភាព»។
   ]
 
-  #v(2.5mm)
+  #v(6mm)
 
-  #block(width: 100%, height: 112mm, clip: true)[
+  #block(width: 100%, height: 90mm, clip: true)[
     #image("/assets/photos/innolabPoster.jpg", width: 100%, height: 100%, fit: "contain")
   ]
   #v(caption-gap)
@@ -626,7 +629,7 @@
     ផ្ទាំងផ្សព្វផ្សាយផ្លូវការនៃគម្រោងមន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ រដូវកាលទី១ សម្រាប់សហគ្រិនក្នុងខេត្តកំពង់ធំ។
   ]
 
-  #v(group-gap)
+  #v(9mm)
 
   #grid(
     columns: (52mm, 1fr),
@@ -665,7 +668,7 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "មូលហេតុបង្កើតគម្រោង"),
@@ -751,7 +754,7 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
+  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
   background: ecosystem-background,
   foreground: ecosystem-band(
@@ -779,7 +782,7 @@
       #doc-photo(
         "/assets/chapter1/ការតភ្ជាប់ពីថ្នាក់ខេត្តទៅថ្នាក់ជាត page 11.jpg",
         w: 100%,
-        h: 54mm,
+        h: 62mm,
         cap: "ការតភ្ជាប់ខ្សែច្រវាក់ផលិតកម្ម ទៅកាន់បណ្តាញទីផ្សារជាតិ។",
       )
       #v(4.5mm)
@@ -794,7 +797,7 @@
       #doc-photo(
         "/assets/photos/09.jpg",
         w: 100%,
-        h: 54mm,
+        h: 62mm,
         cap: "កិច្ចសហការរវាងស្ថាប័នថ្នាក់ជាតិ ដៃគូនិងរដ្ឋបាលខេត្តកំពង់ធំ។",
       )
       #v(4.5mm)
@@ -814,7 +817,7 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   background: ecosystem-background,
   foreground: ecosystem-band(
@@ -859,7 +862,7 @@
   #doc-photo(
     "/assets/training/fieldVisit/image copy 6.png",
     w: 100%,
-    h: 78mm,
+    h: 75mm,
     cap: "សហគ្រិនបង្ហាញដំណោះស្រាយអាជីវកម្មប្រកបដោយភាពបត់បែន និងកិច្ចសហការជាក្រុម។",
   )
 
@@ -877,7 +880,7 @@
 
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
+  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
   foreground: spread-rule(),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "វិមាត្រនវានុវត្តន៍ទាំង ៤"),
@@ -936,7 +939,7 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "វិមាត្រនវានុវត្តន៍ទាំង ៤"),
@@ -974,7 +977,7 @@
     ដោះស្រាយបញ្ហាប្រកបដោយរចនាសម្ព័ន្ធ (Structured Problem Solving) តាមរយៈវិធីសាស្ត្រ Design Thinking បំបែកបញ្ហាធំៗឱ្យទៅជាកិច្ចការតូចៗ និងមានផែនការច្បាស់លាស់ (Gantt Chart) ព្រមទាំងមានកញ្ចប់ថវិកាបម្រុងសម្រាប់ហានិភ័យ។
   ]
   #v(3mm)
-  #block(width: 160mm, height: 76mm, clip: true, below: 0pt)[
+  #block(width: 160mm, height: 73mm, clip: true, below: 0pt)[
     #place(top + left, dy: -10mm)[
       #image("/assets/training/training4/DSM09112.jpg", width: 160mm, height: 106.7mm, fit: "cover")
     ]
@@ -992,10 +995,10 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
+  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
   fill: c-paper,
   foreground: spread-rule(),
-  header: none,
+  header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "តួនាទីស្នូលរបស់ ASIP"),
   footer: ch-footer("left", "១.៦ តួនាទីរបស់ឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP)", "១៩"),
 )[
   #atlas-section-head("១.៦", [តួនាទីរបស់ឧទ្យាននវានុវត្តន៍សង្គមអង្គរ (ASIP)])
@@ -1111,7 +1114,7 @@
 // ==============================================================================
 #page(
   paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 22mm, right: 28mm),
+  margin: (top: 25mm, bottom: 25mm, left: 28mm, right: 22mm),
   fill: c-paper,
   foreground: spread-rule(right: true),
   header: ch-header("មន្ទីរពិសោធន៍នវានុវត្តន៍កំពង់ធំ · ជំពូក ០១", "តួនាទីស្នូលរបស់ ASIP"),
@@ -1147,8 +1150,8 @@
 
   // ROLE 04 + Core Mission stacked cleanly alongside right consultation plate -> EXACT matched height (0 dead pockets!)
   #grid(
-    columns: (76mm, 1fr),
-    gutter: 6.5mm,
+    columns: (66mm, 1fr),
+    gutter: 6mm,
     align: top,
     [
       #sub-title("០៤", [ការគាំទ្រផ្នែកច្បាប់ និងទំនាក់ទំនងរដ្ឋាភិបាល], size: 13pt)
@@ -1170,7 +1173,7 @@
       #doc-photo(
         "/assets/chapter1/ការគាំទ្រផ្នែកច្បាប់ និងទំនាក់ទំនងរដ្ឋាភិបាល.jpg",
         w: 100%,
-        h: 84mm,
+        h: 64mm,
         cap: "សកម្មភាពសម្ភាសន៍ និងថតវីដេអូនៅទីតាំងអាជីវកម្ម។",
       )
     ],

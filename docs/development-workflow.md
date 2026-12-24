@@ -84,7 +84,7 @@ The following categories are permanently protected from deletion or arbitrary mo
    - `chapters/*.typ` (all chapter files)
    - `components/*.typ` (all reusable layout functions)
    - `frontmatter/*.typ` and `backmatter/*.typ`
-   - **`frontmatter/cover.typ` and `cover-front-art.svg`**: Approved and permanently locked.
+   - **`frontmatter/cover.typ`, the `cov-*` definitions in `styles.typ`, and `cover-panorama-night.png`**: Cover B "Golden sun", approved and permanently locked.
 2. **Official Source Materials**:
    - `sources/original-docx-searchable.txt` (the primary textual source of truth)
    - `sources/innolab_full_source.txt` and modular chapter texts

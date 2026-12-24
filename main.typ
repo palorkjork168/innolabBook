@@ -9,6 +9,8 @@
 
 #include "frontmatter/cover.typ"
 
+#show "នវានុវត្តន៍": it => box(it)
+
 #include "frontmatter/credits.typ"
 
 #include "frontmatter/toc.typ"

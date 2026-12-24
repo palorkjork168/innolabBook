@@ -13,7 +13,7 @@ description: Authoritative editorial design system, typography guidelines, and z
 - **Pure White**: `rgb("#FFFFFF")` — Contrast cards or reversed text on dark teal backgrounds.
 
 ## 2. Creative Director Mandatory Directives
-- **Permanent Cover Lock (Highest Priority)**: The production cover (`frontmatter/cover.typ`) and its original vector artwork (`cover-front-art.svg`) as compiled in `main.pdf` are permanent and approved. Never alter, replace, or redesign the cover. Do not use the building photograph or any alternative image as a replacement. Exclude the cover from all future redesign and refactoring scopes.
+- **Permanent Cover Lock (Highest Priority)**: Cover B "Golden sun" (approved 2026-12-24: the `cov-*` definitions in `styles.typ` and `assets/cover/cover-panorama-night.png`) is permanent and approved for the front, spine and back. Never alter, replace, or redesign the cover unless the user explicitly asks. Do not use the building photograph or any alternative image as a replacement. Exclude the cover from all future redesign and refactoring scopes.
 - **Khmer Primary Language & Numbering**: NEVER translate Khmer headings, section names, chapter indicators, or labels into English (e.g. keep `ជំពូក ០២`, never "CHAPTER TWO"). Preserve Khmer numerals (`០១`, `០២`, `១០០%`) and institutional terms exactly as written in `sources/original-docx-searchable.txt`.
 - **Face-First Portrait Rule**: All profile and winner photographs must prioritize the human head and face. Never crop off the head. Vertical portraits must align to the top of the container (`place(top + center)[#image(..., width: 100%)]`).
 - **Compositional Balance**: Avoid large dead voids at the lower margins of pages. Use intentional, balanced vertical spacing and unboxed content flow.
